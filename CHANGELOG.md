@@ -1,5 +1,7 @@
 ### 0.8.7 (Upcoming release)
 
+- Fix Electre Inf and NaN errors
+
 
 ### 0.8.6 
 
