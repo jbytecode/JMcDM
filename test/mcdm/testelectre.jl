@@ -43,5 +43,5 @@ end
     e = electre(decmat, ws, fns)
 
     @test e isa ElectreResult
-    @test e.bestIndex == (2, 1)
+    @test e.bestIndex == (2, 4)
 end

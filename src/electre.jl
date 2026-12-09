@@ -165,7 +165,7 @@ function electre(
             dom = maximum(abs.(r_ik_full - r_jk_full))
             nonfitnessmatrix[i, j] = nom / dom
         else
-            nonfitnessmatrix[i, j] = Inf64
+            nonfitnessmatrix[i, j] = zerotype(0)
         end  # end if 
 
     end # end for 
