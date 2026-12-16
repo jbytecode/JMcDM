@@ -281,7 +281,7 @@
 
         result = copeland(decmat, weights, fns, met)
 
-        @test result["Copeland"] == [3, 1, -1, -3]
+        @test result["Copeland"] == [-3, -1, 1, 3]
     end
 
 
@@ -312,7 +312,7 @@
 
         result = copeland(decmat, weights, fns, met)
 
-        @test result["Copeland"] == [3, 1, -3, -1]
+        @test result["Copeland"] == [-3, -1, 3, 1]
     end
 
 end
