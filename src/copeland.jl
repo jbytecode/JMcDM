@@ -66,15 +66,17 @@ end
         copeland(ordering_mat)
 
 # Arguments
- - `ordering_mat`::Array{Int, 2}`: Ordering matrix.
+ - `ordering_mat`::Array{Int, 2}`: Matrix of ranks, one column per method; rank 1 is the best.
 
 # Description 
-The function takes an ordering matrix as input. Different ordering results are in columns.
-Orderings are in ascending order. The function returns the ranks. The alternative with rank 
-1 is the winner. 
+The function takes a matrix of ranks as input. Each column holds the ranks of the alternatives
+under one method, with rank 1 for the best alternative. For every pair of alternatives, the
+methods that rank one above the other are counted, and the function returns the Copeland score
+of each alternative (number of pairwise wins minus number of pairwise losses). The alternative 
+with the highest score is the winner. 
 
 # Output 
-- `::Array{Int, 1}`: Vector of ranks.
+- `::Array{Int, 1}`: Vector of Copeland scores.
 """
 function copeland(ordering_mat::Array{Int,2})::Array{Int,1}
     winlosses = ordering_mat |> dominance_scores |> winloss_scores
@@ -109,17 +111,25 @@ julia> met = [
     WPMMethod(),
 ]
 
-julia> result = copeland(Matrix(df), w, fns, met)
+julia> result = copeland(Matrix(df), weights, fns, met);
 
-4×8 DataFrame
- Row │ Piv    Psi    Rov    Saw    Vikor  Waspas  Wpm    Copeland 
-     │ Int64  Int64  Int64  Int64  Int64  Int64   Int64  Int64    
-─────┼────────────────────────────────────────────────────────────
-   1 │     1      1      1      1      1       1      1         3
-   2 │     2      2      2      2      2       2      2         1
-   3 │     3      3      3      3      3       3      3        -1
-   4 │     4      4      4      4      4       4      4        -3
+julia> result["Saw"]
+4-element Vector{Int64}:
+ 4
+ 3
+ 2
+ 1
+
+julia> result["Copeland"]
+4-element Vector{Int64}:
+ -3
+ -1
+  1
+  3
 ```
+
+The result holds the ranks given by each method (rank 1 is the best) and the Copeland scores;
+the fourth alternative, which has the largest value on every criterion, gets the highest score.
 
 """
 function copeland(
@@ -135,43 +145,43 @@ function copeland(
 
     for i = 1:nmethods
         if methods[i] isa TopsisMethod
-            dictt["Topsis"] = topsis(df, w, fns).scores |> sortperm |> invperm
+            dictt["Topsis"] = topsis(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
         elseif methods[i] isa ArasMethod
-            dictt["Aras"] = aras(df, w, fns).scores |> sortperm |> invperm
+            dictt["Aras"] = aras(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
         elseif methods[i] isa CocosoMethod
-            dictt["Cocoso"] = cocoso(df, w, fns).scores |> sortperm |> invperm
+            dictt["Cocoso"] = cocoso(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
         elseif methods[i] isa CodasMethod
-            dictt["Codas"] = codas(df, w, fns).scores |> sortperm |> invperm
+            dictt["Codas"] = codas(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
         elseif methods[i] isa CoprasMethod
-            dictt["Copras"] = copras(df, w, fns).scores |> sortperm |> invperm
+            dictt["Copras"] = copras(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
         elseif methods[i] isa EdasMethod
-            dictt["Edas"] = edas(df, w, fns).scores |> sortperm |> invperm
+            dictt["Edas"] = edas(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
         elseif methods[i] isa MabacMethod
-            dictt["Mabac"] = mabac(df, w, fns).scores |> sortperm |> invperm
+            dictt["Mabac"] = mabac(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
         elseif methods[i] isa MaircaMethod
-            dictt["Mairca"] = mairca(df, w, fns).scores |> x -> sortperm(x, rev = true)
+            dictt["Mairca"] = mairca(df, w, fns).scores |> x -> sortperm(x) |> invperm
         elseif methods[i] isa MarcosMethod
-            dictt["Marcos"] = marcos(df, w, fns).scores |> sortperm |> invperm
+            dictt["Marcos"] = marcos(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
         elseif methods[i] isa MooraMethod
-            dictt["Moora"] = moora(df, w, fns).scores |> x -> sortperm(x, rev = true)
+            dictt["Moora"] = moora(df, w, fns).scores |> x -> sortperm(x) |> invperm
         elseif methods[i] isa MoosraMethod
-            dictt["Moosra"] = moosra(df, w, fns).scores |> sortperm |> invperm
+            dictt["Moosra"] = moosra(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
         elseif methods[i] isa PIVMethod
-            dictt["Piv"] = piv(df, w, fns).scores |> x -> sortperm(x, rev = true)
+            dictt["Piv"] = piv(df, w, fns).scores |> x -> sortperm(x) |> invperm
         elseif methods[i] isa PSIMethod
-            dictt["Psi"] = psi(df, fns).scores |> sortperm |> invperm
+            dictt["Psi"] = psi(df, fns).scores |> x -> sortperm(x, rev = true) |> invperm
         elseif methods[i] isa ROVMethod
-            dictt["Rov"] = rov(df, w, fns).scores |> sortperm |> invperm
+            dictt["Rov"] = rov(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
         elseif methods[i] isa SawMethod
-            dictt["Saw"] = saw(df, w, fns).scores |> sortperm |> invperm
+            dictt["Saw"] = saw(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
         elseif methods[i] isa VikorMethod
-            dictt["Vikor"] = vikor(df, w, fns).scores |> x -> sortperm(x, rev = true)
+            dictt["Vikor"] = vikor(df, w, fns).scores |> x -> sortperm(x) |> invperm
         elseif methods[i] isa WaspasMethod
-            dictt["Waspas"] = waspas(df, w, fns).scores |> sortperm |> invperm
+            dictt["Waspas"] = waspas(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
         elseif methods[i] isa WPMMethod
-            dictt["Wpm"] = wpm(df, w, fns).scores |> sortperm |> invperm
+            dictt["Wpm"] = wpm(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
         elseif methods[i] isa RAMMethod
-            dictt["Ram"] = ram(df, w, fns).scores |> sortperm |> invperm 
+            dictt["Ram"] = ram(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm 
         else
             error("Method not implemented")
         end
