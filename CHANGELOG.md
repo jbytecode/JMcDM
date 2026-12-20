@@ -1,5 +1,7 @@
 ### 0.8.7 (Upcoming release)
 
+- Implement WISP (Simple Weighted Sum Product) method
+- Add `Normalizations.dividebycolumnmaxnormalization`
 - Fix Electre Inf and NaN errors
 - Fix `copeland(decisionMat, weights, fns, methods)`: the ranks of the methods are passed with rank 1 for the best alternative, so the alternative that the methods rank first gets the highest Copeland score (MAIRCA, MOORA, PIV and VIKOR, where a lower score is better, now give ranks instead of orderings)
 

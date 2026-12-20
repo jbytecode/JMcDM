@@ -136,6 +136,7 @@ include("piv.jl")
 include("cilos.jl")
 include("idocriw.jl")
 include("ram.jl")
+include("wisp.jl")
 include("rim.jl")
 
 include("copeland.jl")
@@ -186,6 +187,7 @@ import .TODIM: todim, TODIMResult, TODIMMethod
 import .CILOS: cilos, CILOSResult
 import .IDOCRIW: idocriw, IDOCRIWResult
 import .RAM: ram, RAMResult, RAMMethod
+import .WISP: wisp, WISPResult, WISPMethod
 import .RIM: rim, RIMResult, RimMethod
 import .CRADIS: cradis, CRADISMethod, CRADISResult
 import .Borda: borda
@@ -236,6 +238,7 @@ export OCRAMethod
 export LMAWMethod
 export TODIMMethod
 export RAMMethod
+export WISPMethod
 export RimMethod
 export CradisMethod
 export SpotisMethod
@@ -285,6 +288,7 @@ export CILOSResult
 export IDOCRIWResult
 export SPOTISResult
 export RAMResult
+export WISPResult
 export CRADISResult
 export RIMResult
 
@@ -350,6 +354,7 @@ export todim
 export cilos
 export idocriw
 export ram
+export wisp
 export rim
 export borda
 export cradis

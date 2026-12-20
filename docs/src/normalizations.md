@@ -36,6 +36,11 @@ JMcDM.Normalizations.maxminrangenormalization
 JMcDM.Normalizations.inversemaxminrangenormalization
 ```
 
+## Divide by Column Maximum Normalization
+```@docs
+JMcDM.Normalizations.dividebycolumnmaxnormalization
+```
+
 ## Grouped Max-Min Range Normalization
 ```@docs
 JMcDM.Normalizations.groupeddividebymaxminnormalization

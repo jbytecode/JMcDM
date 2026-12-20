@@ -125,6 +125,17 @@ end
 
 
 """
+    dividebycolumnmaxnormalization(mat::Matrix, fns)
+
+Divides each column by its maximum regardless of the direction of the criterion. 
+Default normalization method for Wisp.
+"""
+function dividebycolumnmaxnormalization(mat::Matrix, fns)
+    return mat ./ colmaxs(mat)'
+end 
+
+
+"""
     groupeddividebymaxminnormalization(mat::Matrix, fns)
 
     Default normalization method for seca.

@@ -46,6 +46,7 @@ julia> subtypes(MCDMMethod)
  TopsisMethod
  VikorMethod
  WaspasMethod
+ WISPMethod
  WPMMethod
 
 
@@ -132,6 +133,8 @@ function mcdm(
         lmaw(df, w, fns)
     elseif method isa PIVMethod
         piv(df, w, fns)
+    elseif method isa WISPMethod
+        wisp(df, w, fns, normalization=method.normalization)
     elseif method isa SpotisMethod
         spotis(df, w, fns, lowerbounds=method.lowerbounds, upperbounds=method.upperbounds)
     elseif method isa RimMethod

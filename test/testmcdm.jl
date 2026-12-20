@@ -1,6 +1,7 @@
 @testset "MCDM functions" verbose = true begin
 
 include("mcdm/testram.jl")
+include("mcdm/testwisp.jl")
 include("mcdm/testrim.jl")
 include("mcdm/testbestworst.jl")
 include("mcdm/testidocriw.jl")

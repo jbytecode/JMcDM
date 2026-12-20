@@ -146,6 +146,7 @@ Please check out the reference manual [here](https://jbytecode.github.io/JMcDM/)
 - ERVD (Election based on Relative Value Distances)
 - FUCA (Faire Un Choix Adéquat)
 - AROMAN (Alternative Ranking Order Method Accounting for Two-Step Normalization)
+- WISP (Simple Weighted Sum Product)
 
 ### Fuzzy MCDM Tools
 
