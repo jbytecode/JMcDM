@@ -259,6 +259,11 @@ JMcDM.syai
 JMcDM.probid
 ```
 
+## WEDBA
+```@docs
+JMcDM.wedba
+```
+
 ## RIM
 ```@docs
 JMcDM.rim    

@@ -146,6 +146,7 @@ include("rams.jl")
 include("ratmi.jl")
 include("syai.jl")
 include("probid.jl")
+include("wedba.jl")
 
 include("copeland.jl")
 include("borda.jl")
@@ -205,6 +206,7 @@ import .RAMS: rams, RAMSResult, RAMSMethod
 import .RATMI: ratmi, RATMIResult, RATMIMethod
 import .SYAI: syai, SYAIResult, SYAIMethod
 import .PROBID: probid, PROBIDResult, PROBIDMethod
+import .WEDBA: wedba, WEDBAResult, WEDBAMethod
 import .CRADIS: cradis, CRADISMethod, CRADISResult
 import .Borda: borda
 
@@ -266,6 +268,7 @@ export RAMSMethod
 export RATMIMethod
 export SYAIMethod
 export PROBIDMethod
+export WEDBAMethod
 
 export MCDMSetting
 
@@ -322,6 +325,7 @@ export RAMSResult
 export RATMIResult
 export SYAIResult
 export PROBIDResult
+export WEDBAResult
 
 #  export SCDM types
 export SCDMResult
@@ -398,6 +402,7 @@ export rams
 export ratmi
 export syai
 export probid
+export wedba
 
 #  export SCDM tools
 export laplace
