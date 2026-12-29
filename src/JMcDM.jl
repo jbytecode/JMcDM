@@ -145,6 +145,7 @@ include("rawec.jl")
 include("rams.jl")
 include("ratmi.jl")
 include("syai.jl")
+include("probid.jl")
 
 include("copeland.jl")
 include("borda.jl")
@@ -203,6 +204,7 @@ import .RAWEC: rawec, RAWECResult, RAWECMethod
 import .RAMS: rams, RAMSResult, RAMSMethod
 import .RATMI: ratmi, RATMIResult, RATMIMethod
 import .SYAI: syai, SYAIResult, SYAIMethod
+import .PROBID: probid, PROBIDResult, PROBIDMethod
 import .CRADIS: cradis, CRADISMethod, CRADISResult
 import .Borda: borda
 
@@ -263,6 +265,7 @@ export RAWECMethod
 export RAMSMethod
 export RATMIMethod
 export SYAIMethod
+export PROBIDMethod
 
 export MCDMSetting
 
@@ -318,6 +321,7 @@ export RAWECResult
 export RAMSResult
 export RATMIResult
 export SYAIResult
+export PROBIDResult
 
 #  export SCDM types
 export SCDMResult
@@ -393,6 +397,7 @@ export rawec
 export rams
 export ratmi
 export syai
+export probid
 
 #  export SCDM tools
 export laplace

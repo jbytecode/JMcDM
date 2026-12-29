@@ -1,5 +1,6 @@
 ### 0.8.7 (Upcoming release)
 
+- Implement PROBID (Preference Ranking On the Basis of Ideal-average Distance) method
 - Implement SYAI (Simplified Yielded Aggregation Index) method
 - Add `Normalizations.targetrangenormalization`
 - Implement RAMS (Ranking Alternatives by Median Similarity) and RATMI (Ranking the Alternatives based on the Trace to Median Index) methods
