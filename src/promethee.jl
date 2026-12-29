@@ -15,13 +15,6 @@ struct PrometheeMethod <: MCDMMethod
     ps::Array{Union{Nothing,Float64},1}
 end
 
-PrometheeMethod(
-    pref::Array{<:Function,1},
-    qs::Array{Float64,1},
-    ps::Array{Float64,1},
-)::PrometheeMethod = PrometheeMethod(pref, qs, ps)
-
-
 struct PrometheeResult <: MCDMResult
     decisionMatrix::Matrix
     weights::Array{Float64,1}

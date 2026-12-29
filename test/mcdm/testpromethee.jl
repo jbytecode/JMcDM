@@ -115,5 +115,11 @@
         @test result.ranking == [1, 2, 3]
         @test isapprox(result.scores, [-0.7125, -0.075, 0.7875], atol = 1e-10)
         @test isapprox(sum(result.scores), 0.0, atol = 1e-10)
+
+        # PrometheeMethod with Float64 parameters
+        method = PrometheeMethod(prefs, zeros(3), [2.0, 6.0, 4.0])
+        result2 = mcdm(decmat, weights, fns, method)
+        @test result2.scores == result.scores
+        @test result2.bestIndex == result.bestIndex
     end
 end
