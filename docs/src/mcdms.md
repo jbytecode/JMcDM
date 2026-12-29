@@ -239,6 +239,16 @@ JMcDM.cobra
 JMcDM.rawec
 ```
 
+## RAMS
+```@docs
+JMcDM.rams
+```
+
+## RATMI
+```@docs
+JMcDM.ratmi
+```
+
 ## RIM
 ```@docs
 JMcDM.rim    

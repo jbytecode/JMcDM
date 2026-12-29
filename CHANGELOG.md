@@ -1,5 +1,6 @@
 ### 0.8.7 (Upcoming release)
 
+- Implement RAMS (Ranking Alternatives by Median Similarity) and RATMI (Ranking the Alternatives based on the Trace to Median Index) methods
 - Implement RAWEC (Ranking Alternatives with Weights of Criterion) method
 - Implement COBRA (COmprehensive Distance Based RAnking) method
 - Implement MCRAT (Multiple Criteria Ranking by Alternative Trace) method
