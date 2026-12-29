@@ -138,6 +138,7 @@ include("idocriw.jl")
 include("ram.jl")
 include("wisp.jl")
 include("rim.jl")
+include("raps.jl")
 
 include("copeland.jl")
 include("borda.jl")
@@ -189,6 +190,7 @@ import .IDOCRIW: idocriw, IDOCRIWResult
 import .RAM: ram, RAMResult, RAMMethod
 import .WISP: wisp, WISPResult, WISPMethod
 import .RIM: rim, RIMResult, RimMethod
+import .RAPS: raps, RAPSResult, RAPSMethod
 import .CRADIS: cradis, CRADISMethod, CRADISResult
 import .Borda: borda
 
@@ -242,7 +244,7 @@ export WISPMethod
 export RimMethod
 export CradisMethod
 export SpotisMethod
-
+export RAPSMethod
 
 export MCDMSetting
 
@@ -291,6 +293,7 @@ export RAMResult
 export WISPResult
 export CRADISResult
 export RIMResult
+export RAPSResult
 
 #  export SCDM types
 export SCDMResult
@@ -359,6 +362,7 @@ export rim
 export borda
 export cradis
 export spotis
+export raps
 
 #  export SCDM tools
 export laplace

@@ -1,5 +1,6 @@
 ### 0.8.7 (Upcoming release)
 
+- Implement RAPS (Ranking Alternatives by Perimeter Similarity) method
 - Implement WISP (Simple Weighted Sum Product) method
 - Add `Normalizations.dividebycolumnmaxnormalization`
 - Fix Electre Inf and NaN errors

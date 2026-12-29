@@ -147,6 +147,7 @@ Please check out the reference manual [here](https://jbytecode.github.io/JMcDM/)
 - FUCA (Faire Un Choix Adéquat)
 - AROMAN (Alternative Ranking Order Method Accounting for Two-Step Normalization)
 - WISP (Simple Weighted Sum Product)
+- RAPS (Ranking Alternatives by Perimeter Similarity)
 
 ### Fuzzy MCDM Tools
 
