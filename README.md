@@ -101,6 +101,7 @@ Please check out the reference manual [here](https://jbytecode.github.io/JMcDM/)
 - IDOCRIW (Integrated Determination of Objective Criteria Weights)
 - LOPCOW (LOgarithmic Percentage Change-driven Objective Weighting)
 - MEREC (MEthod based on the Removal Effects of Criteria) for determining weights
+- MPSI (Modified Preference Selection Index)
 - SD Method for determining weights of criteria
 - GINI Coefficient Method
 
