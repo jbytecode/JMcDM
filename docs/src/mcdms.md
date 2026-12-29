@@ -168,6 +168,11 @@ JMcDM.seca
 JMcDM.lmaw
 ```
 
+## MPSI
+```@docs
+JMcDM.mpsi
+```
+
 ## LOPCOW
 ```@docs
 JMcDM.lopcow

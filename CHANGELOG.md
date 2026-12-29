@@ -1,5 +1,6 @@
 ### 0.8.7 (Upcoming release)
 
+- Implement MPSI (Modified Preference Selection Index) method for determining weights
 - Implement sPROBID (simplified PROBID) method
 - Implement WEDBA (Weighted Euclidean Distance Based Approach) method
 - Implement PROBID (Preference Ranking On the Basis of Ideal-average Distance) method

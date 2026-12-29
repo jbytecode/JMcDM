@@ -121,6 +121,7 @@ include("psi.jl")
 include("moosra.jl")
 include("merec.jl")
 include("lopcow.jl")
+include("mpsi.jl")
 include("ocra.jl")
 include("lmaw.jl")
 include("todim.jl")
@@ -191,6 +192,7 @@ import .AHP: ahp, ahp_consistency, ahp_RI, AHPResult, AHPConsistencyResult
 import .MEREC: merec, MERECResult, MERECMethod
 import .PIV: piv, PIVResult, PIVMethod
 import .LOPCOW: lopcow, LOPCOWResult, LOPCOWMethod
+import .MPSI: mpsi, MPSIResult, MPSIMethod
 import .OCRA: ocra, OCRAResult, OCRAMethod
 import .LMAW: lmaw, LMAWResult, LMAWMethod
 import .TODIM: todim, TODIMResult, TODIMMethod
@@ -254,6 +256,7 @@ export ROVMethod
 export MERECMethod
 export PIVMethod
 export LOPCOWMethod
+export MPSIMethod
 export OCRAMethod
 export LMAWMethod
 export TODIMMethod
@@ -310,6 +313,7 @@ export MoosraResult
 export MERECResult
 export PIVResult
 export LOPCOWResult
+export MPSIResult
 export OCRAResult
 export LMAWResult
 export TODIMResult
@@ -387,6 +391,7 @@ export moosra
 export merec
 export piv
 export lopcow
+export mpsi
 export ocra
 export lmaw
 export todim

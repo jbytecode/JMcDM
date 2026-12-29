@@ -20,7 +20,7 @@ The method is one of the subtypes of MCDMMethod type. See examples.
 ```julia-repl
 
 julia> subtypes(MCDMMethod)
-37-element Vector{Any}:
+38-element Vector{Any}:
  ArasMethod
  COBRAMethod
  CocosoMethod
@@ -39,6 +39,7 @@ julia> subtypes(MCDMMethod)
  MERECMethod
  MooraMethod
  MoosraMethod
+ MPSIMethod
  OCRAMethod
  PIVMethod
  PROBIDMethod
@@ -137,6 +138,8 @@ function mcdm(
         merec(df, fns)
     elseif method isa LOPCOWMethod
         lopcow(df, fns)
+    elseif method isa MPSIMethod
+        mpsi(df, fns, normalization=method.normalization)
     elseif method isa OCRAMethod
         ocra(df, w, fns)
     elseif method isa LMAWMethod
