@@ -15,7 +15,7 @@ end
 """
     vectornormnormalization(data::Matrix, fns)::Matrix
 
-Default normalization method for Topsis, Moora, Moosra, and Probid
+Default normalization method for Topsis, Moora, Moosra, Probid, and sProbid
 """
 function vectornormnormalization(data::Matrix, fns)::Matrix
     return normalize(data)

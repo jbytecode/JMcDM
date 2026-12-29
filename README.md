@@ -155,6 +155,7 @@ Please check out the reference manual [here](https://jbytecode.github.io/JMcDM/)
 - SYAI (Simplified Yielded Aggregation Index)
 - PROBID (Preference Ranking On the Basis of Ideal-average Distance)
 - WEDBA (Weighted Euclidean Distance Based Approach)
+- sPROBID (simplified PROBID)
 
 ### Fuzzy MCDM Tools
 
