@@ -150,6 +150,8 @@ Please check out the reference manual [here](https://jbytecode.github.io/JMcDM/)
 - MCRAT (Multiple Criteria Ranking by Alternative Trace)
 - COBRA (COmprehensive Distance Based RAnking)
 - RAWEC (Ranking Alternatives with Weights of Criterion)
+- RAMS (Ranking Alternatives by Median Similarity)
+- RATMI (Ranking the Alternatives based on the Trace to Median Index)
 
 ### Fuzzy MCDM Tools
 

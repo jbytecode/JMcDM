@@ -142,6 +142,8 @@ include("raps.jl")
 include("mcrat.jl")
 include("cobra.jl")
 include("rawec.jl")
+include("rams.jl")
+include("ratmi.jl")
 
 include("copeland.jl")
 include("borda.jl")
@@ -197,6 +199,8 @@ import .RAPS: raps, RAPSResult, RAPSMethod
 import .MCRAT: mcrat, MCRATResult, MCRATMethod
 import .COBRA: cobra, COBRAResult, COBRAMethod
 import .RAWEC: rawec, RAWECResult, RAWECMethod
+import .RAMS: rams, RAMSResult, RAMSMethod
+import .RATMI: ratmi, RATMIResult, RATMIMethod
 import .CRADIS: cradis, CRADISMethod, CRADISResult
 import .Borda: borda
 
@@ -254,6 +258,8 @@ export RAPSMethod
 export MCRATMethod
 export COBRAMethod
 export RAWECMethod
+export RAMSMethod
+export RATMIMethod
 
 export MCDMSetting
 
@@ -306,6 +312,8 @@ export RAPSResult
 export MCRATResult
 export COBRAResult
 export RAWECResult
+export RAMSResult
+export RATMIResult
 
 #  export SCDM types
 export SCDMResult
@@ -378,6 +386,8 @@ export raps
 export mcrat
 export cobra
 export rawec
+export rams
+export ratmi
 
 #  export SCDM tools
 export laplace
