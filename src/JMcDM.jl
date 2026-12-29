@@ -123,6 +123,7 @@ include("merec.jl")
 include("lopcow.jl")
 include("mpsi.jl")
 include("lodeci.jl")
+include("multimoora.jl")
 include("ocra.jl")
 include("lmaw.jl")
 include("todim.jl")
@@ -195,6 +196,7 @@ import .PIV: piv, PIVResult, PIVMethod
 import .LOPCOW: lopcow, LOPCOWResult, LOPCOWMethod
 import .MPSI: mpsi, MPSIResult, MPSIMethod
 import .LODECI: lodeci, LODECIResult, LODECIMethod
+import .MULTIMOORA: multimoora, MULTIMOORAResult, MULTIMOORAMethod
 import .OCRA: ocra, OCRAResult, OCRAMethod
 import .LMAW: lmaw, LMAWResult, LMAWMethod
 import .TODIM: todim, TODIMResult, TODIMMethod
@@ -260,6 +262,7 @@ export PIVMethod
 export LOPCOWMethod
 export MPSIMethod
 export LODECIMethod
+export MULTIMOORAMethod
 export OCRAMethod
 export LMAWMethod
 export TODIMMethod
@@ -318,6 +321,7 @@ export PIVResult
 export LOPCOWResult
 export MPSIResult
 export LODECIResult
+export MULTIMOORAResult
 export OCRAResult
 export LMAWResult
 export TODIMResult
@@ -397,6 +401,7 @@ export piv
 export lopcow
 export mpsi
 export lodeci
+export multimoora
 export ocra
 export lmaw
 export todim
