@@ -1,5 +1,6 @@
 ### 0.8.7 (Upcoming release)
 
+- Implement MCRAT (Multiple Criteria Ranking by Alternative Trace) method
 - Implement RAPS (Ranking Alternatives by Perimeter Similarity) method
 - Implement WISP (Simple Weighted Sum Product) method
 - Add `Normalizations.dividebycolumnmaxnormalization`

@@ -148,6 +148,7 @@ Please check out the reference manual [here](https://jbytecode.github.io/JMcDM/)
 - AROMAN (Alternative Ranking Order Method Accounting for Two-Step Normalization)
 - WISP (Simple Weighted Sum Product)
 - RAPS (Ranking Alternatives by Perimeter Similarity)
+- MCRAT (Multiple Criteria Ranking by Alternative Trace)
 
 ### Fuzzy MCDM Tools
 
