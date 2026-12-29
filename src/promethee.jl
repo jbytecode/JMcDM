@@ -144,17 +144,17 @@ julia> result = promethee(decmat, weights, fns, prefs, qs, ps);
 
 julia> result.scores
 8-element Array{Float64,1}:
-  0.0698938775510204
- -0.148590956382553
- -0.061361984793917565
- -0.04780408163265306
-  0.09859591836734694
- -0.0006389755902360891
-  0.03236974789915966
-  0.057536454581832736
+ -0.0698938775510204
+  0.148590956382553
+  0.061361984793917565
+  0.04780408163265306
+ -0.09859591836734694
+  0.0006389755902360891
+ -0.03236974789915966
+ -0.057536454581832736
 
 julia> result.bestIndex
-5
+2
 ```
 
 # References
@@ -192,7 +192,8 @@ function promethee(
     negSum = sum(flows, dims = 1)[1, :] / (actionCount - 1)
     posSum = sum(flows, dims = 2)[:, 1] / (actionCount - 1)
 
-    scores = negSum - posSum
+    # Net flow: leaving flow (posSum) minus entering flow (negSum), larger is better
+    scores = posSum - negSum
 
     rankings = scores |> sortperm
 

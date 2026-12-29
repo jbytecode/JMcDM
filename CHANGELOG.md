@@ -1,5 +1,6 @@
 ### 0.8.8 (Upcoming release)
 
+- Fix PROMETHEE, which returned the net flows with the opposite sign and selected the worst alternative as the best
 
 ### 0.8.7
 
