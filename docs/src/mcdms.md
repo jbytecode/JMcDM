@@ -254,6 +254,11 @@ JMcDM.ratmi
 JMcDM.syai
 ```
 
+## PROBID
+```@docs
+JMcDM.probid
+```
+
 ## RIM
 ```@docs
 JMcDM.rim    
