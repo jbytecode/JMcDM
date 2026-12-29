@@ -7,6 +7,8 @@ makedocs(
          format = Documenter.HTML(
                                   prettyurls = get(ENV, "CI", nothing) == "true",
                                   collapselevel = 2,
+                                  # The method reference grows with each new method.
+                                  size_threshold_ignore = ["mcdms.md"],
                                   # assets = ["assets/favicon.ico", "assets/extra_styles.css"],
                                  ),
          sitename="JMcDM: Julia package for multiple-criteria decision making",
