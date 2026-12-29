@@ -103,6 +103,8 @@ end
     dividebycolumnmaxminnormalization(mat::Matrix, fns)
 
 Default normalization method for Codas, Psi, Raps, Mcrat, Rawec, Rams, Ratmi, Wedba, Mpsi, and Lodeci.
+The values are x / max(x) for the maximized and min(x) / x for the minimized criteria, so an `ArgumentError` 
+is thrown if a minimized criterion has zero values or the maximum of a maximized criterion is zero.
 """
 function dividebycolumnmaxminnormalization(mat::Matrix, fns)
     
@@ -115,8 +117,10 @@ function dividebycolumnmaxminnormalization(mat::Matrix, fns)
 
     for i = 1:ncols
         if fns[i] == maximum
+            iszero(colMax[i]) && throw(ArgumentError("criterion $i is maximized and its maximum must not be zero"))
             @inbounds A[:, i] = mat[:, i] ./ colMax[i]
         elseif fns[i] == minimum
+            any(iszero, mat[:, i]) && throw(ArgumentError("criterion $i is minimized and must not have zero values"))
             @inbounds A[:, i] = colMin[i] ./ mat[:, i]
         end
     end
@@ -190,11 +194,20 @@ end
 """
     inversedividebycolumnmaxminnormalization(mat::Matrix, fns)
 
-Default normalization method by Merec, and the second normalization of Rawec.
+Default normalization method by Merec, and the second normalization of Rawec. The values are min(x) / x 
+for the maximized and x / max(x) for the minimized criteria, so an `ArgumentError` is thrown if a maximized 
+criterion has zero values or the maximum of a minimized criterion is zero.
 """
 function inversedividebycolumnmaxminnormalization(mat::Matrix, fns)
     NormalizeMatrix = similar(mat)
     row, col = size(mat)
+    for j = 1:col
+        if fns[j] == maximum
+            any(iszero, mat[:, j]) && throw(ArgumentError("criterion $j is maximized and must not have zero values"))
+        elseif fns[j] == minimum
+            iszero(maximum(mat[:, j])) && throw(ArgumentError("criterion $j is minimized and its maximum must not be zero"))
+        end
+    end
     @inbounds for i = 1:row
         for j = 1:col
             if fns[j] == maximum

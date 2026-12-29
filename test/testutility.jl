@@ -50,6 +50,24 @@
         @test euclidean([0, 0, 0, 0], [1.0, 0, 0, 0]) isa Float64
     end
 
+    @testset "Ratio normalizations with zero values" begin
+        ratio = JMcDM.Normalizations.dividebycolumnmaxminnormalization
+        inverseratio = JMcDM.Normalizations.inversedividebycolumnmaxminnormalization
+        fns = [maximum, minimum]
+
+        # A zero is allowed where it is not a divisor
+        @test ratio([0.0 2; 4 1], fns) == [0.0 0.5; 1.0 1.0]
+        @test inverseratio([2.0 0; 1 4], fns) == [0.5 0.0; 1.0 1.0]
+
+        @test_throws ArgumentError ratio([1.0 0; 2 3], fns)
+        @test_throws ArgumentError ratio([0.0 1; 0 3], fns)
+        @test_throws ArgumentError inverseratio([0.0 1; 2 3], fns)
+        @test_throws ArgumentError inverseratio([1.0 0; 2 0], fns)
+
+        @test_throws ArgumentError raps([1.0 0; 2 3; 3 5], [0.5, 0.5], fns)
+        @test_throws ArgumentError rawec([0.0 1; 2 3; 3 5], [0.5, 0.5], fns)
+    end
+
     @testset "Normalization" begin
         tol = 0.00001
         nz = normalize([1.0, 2.0, 3.0, -1.0, 0.0])
