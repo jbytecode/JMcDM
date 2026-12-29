@@ -34,8 +34,9 @@ function dividebycolumnsumnormalization(data::Matrix, fns)::Matrix
     nrows, ncols = size(data)
 
     for col = 1:ncols
+        columnsum = sum(data[:, col])
         for row = 1:nrows
-            normalizedMat[row, col] = data[row, col] ./ sum(data[:, col])
+            normalizedMat[row, col] = data[row, col] ./ columnsum
         end
     end
 
