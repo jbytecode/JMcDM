@@ -20,7 +20,7 @@ The method is one of the subtypes of MCDMMethod type. See examples.
 ```julia-repl
 
 julia> subtypes(MCDMMethod)
-33-element Vector{Any}:
+34-element Vector{Any}:
  ArasMethod
  COBRAMethod
  CocosoMethod
@@ -49,6 +49,7 @@ julia> subtypes(MCDMMethod)
  RAWECMethod
  ROVMethod
  SawMethod
+ SYAIMethod
  TopsisMethod
  VikorMethod
  WaspasMethod
@@ -153,6 +154,8 @@ function mcdm(
         rams(df, w, fns, normalization=method.normalization)
     elseif method isa RATMIMethod
         ratmi(df, w, fns, v=method.v, normalization=method.normalization)
+    elseif method isa SYAIMethod
+        syai(df, w, fns, beta=method.beta, normalization=method.normalization)
     elseif method isa SpotisMethod
         spotis(df, w, fns, lowerbounds=method.lowerbounds, upperbounds=method.upperbounds)
     elseif method isa RimMethod

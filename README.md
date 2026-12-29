@@ -152,6 +152,7 @@ Please check out the reference manual [here](https://jbytecode.github.io/JMcDM/)
 - RAWEC (Ranking Alternatives with Weights of Criterion)
 - RAMS (Ranking Alternatives by Median Similarity)
 - RATMI (Ranking the Alternatives based on the Trace to Median Index)
+- SYAI (Simplified Yielded Aggregation Index)
 
 ### Fuzzy MCDM Tools
 

@@ -1,5 +1,7 @@
 ### 0.8.7 (Upcoming release)
 
+- Implement SYAI (Simplified Yielded Aggregation Index) method
+- Add `Normalizations.targetrangenormalization`
 - Implement RAMS (Ranking Alternatives by Median Similarity) and RATMI (Ranking the Alternatives based on the Trace to Median Index) methods
 - Implement RAWEC (Ranking Alternatives with Weights of Criterion) method
 - Implement COBRA (COmprehensive Distance Based RAnking) method
