@@ -1,5 +1,6 @@
 ### 0.8.7 (Upcoming release)
 
+- Implement LODECI (LOgarithmic DEcomposition of Criteria Importance) method for determining weights
 - Implement MPSI (Modified Preference Selection Index) method for determining weights
 - Implement sPROBID (simplified PROBID) method
 - Implement WEDBA (Weighted Euclidean Distance Based Approach) method

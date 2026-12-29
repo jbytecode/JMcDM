@@ -101,7 +101,7 @@ end
 """
     dividebycolumnmaxminnormalization(mat::Matrix, fns)
 
-Default normalization method for Codas, Psi, Raps, Mcrat, Rawec, Rams, Ratmi, Wedba, and Mpsi.
+Default normalization method for Codas, Psi, Raps, Mcrat, Rawec, Rams, Ratmi, Wedba, Mpsi, and Lodeci.
 """
 function dividebycolumnmaxminnormalization(mat::Matrix, fns)
     

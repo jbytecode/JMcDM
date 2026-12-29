@@ -173,6 +173,11 @@ JMcDM.lmaw
 JMcDM.mpsi
 ```
 
+## LODECI
+```@docs
+JMcDM.lodeci
+```
+
 ## LOPCOW
 ```@docs
 JMcDM.lopcow

@@ -99,6 +99,7 @@ Please check out the reference manual [here](https://jbytecode.github.io/JMcDM/)
 - CRITIC (CRiteria Importance Through Intercriteria Correlation)
 - Entropy
 - IDOCRIW (Integrated Determination of Objective Criteria Weights)
+- LODECI (LOgarithmic DEcomposition of Criteria Importance)
 - LOPCOW (LOgarithmic Percentage Change-driven Objective Weighting)
 - MEREC (MEthod based on the Removal Effects of Criteria) for determining weights
 - MPSI (Modified Preference Selection Index)
