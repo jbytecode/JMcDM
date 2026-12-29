@@ -149,6 +149,7 @@ Please check out the reference manual [here](https://jbytecode.github.io/JMcDM/)
 - RAPS (Ranking Alternatives by Perimeter Similarity)
 - MCRAT (Multiple Criteria Ranking by Alternative Trace)
 - COBRA (COmprehensive Distance Based RAnking)
+- RAWEC (Ranking Alternatives with Weights of Criterion)
 
 ### Fuzzy MCDM Tools
 
