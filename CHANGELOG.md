@@ -1,5 +1,6 @@
 ### 0.8.7 (Upcoming release)
 
+- Implement RAWEC (Ranking Alternatives with Weights of Criterion) method
 - Implement COBRA (COmprehensive Distance Based RAnking) method
 - Implement MCRAT (Multiple Criteria Ranking by Alternative Trace) method
 - Implement RAPS (Ranking Alternatives by Perimeter Similarity) method

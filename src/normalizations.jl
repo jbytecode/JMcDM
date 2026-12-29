@@ -101,7 +101,7 @@ end
 """
     dividebycolumnmaxminnormalization(mat::Matrix, fns)
 
-Default normalization method for Codas, Psi, Raps, and Mcrat.
+Default normalization method for Codas, Psi, Raps, Mcrat, and Rawec.
 """
 function dividebycolumnmaxminnormalization(mat::Matrix, fns)
     
@@ -162,7 +162,7 @@ end
 """
     inversedividebycolumnmaxminnormalization(mat::Matrix, fns)
 
-Default normalization method by Merec.
+Default normalization method by Merec, and the second normalization of Rawec.
 """
 function inversedividebycolumnmaxminnormalization(mat::Matrix, fns)
     NormalizeMatrix = similar(mat)

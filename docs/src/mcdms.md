@@ -234,6 +234,11 @@ JMcDM.mcrat
 JMcDM.cobra
 ```
 
+## RAWEC
+```@docs
+JMcDM.rawec
+```
+
 ## RIM
 ```@docs
 JMcDM.rim    
