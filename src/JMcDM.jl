@@ -140,6 +140,7 @@ include("wisp.jl")
 include("rim.jl")
 include("raps.jl")
 include("mcrat.jl")
+include("cobra.jl")
 
 include("copeland.jl")
 include("borda.jl")
@@ -193,6 +194,7 @@ import .WISP: wisp, WISPResult, WISPMethod
 import .RIM: rim, RIMResult, RimMethod
 import .RAPS: raps, RAPSResult, RAPSMethod
 import .MCRAT: mcrat, MCRATResult, MCRATMethod
+import .COBRA: cobra, COBRAResult, COBRAMethod
 import .CRADIS: cradis, CRADISMethod, CRADISResult
 import .Borda: borda
 
@@ -248,6 +250,7 @@ export CradisMethod
 export SpotisMethod
 export RAPSMethod
 export MCRATMethod
+export COBRAMethod
 
 export MCDMSetting
 
@@ -298,6 +301,7 @@ export CRADISResult
 export RIMResult
 export RAPSResult
 export MCRATResult
+export COBRAResult
 
 #  export SCDM types
 export SCDMResult
@@ -368,6 +372,7 @@ export cradis
 export spotis
 export raps
 export mcrat
+export cobra
 
 #  export SCDM tools
 export laplace

@@ -20,8 +20,9 @@ The method is one of the subtypes of MCDMMethod type. See examples.
 ```julia-repl
 
 julia> subtypes(MCDMMethod)
-29-element Vector{Any}:
+30-element Vector{Any}:
  ArasMethod
+ COBRAMethod
  CocosoMethod
  CodasMethod
  CoprasMethod
@@ -141,6 +142,8 @@ function mcdm(
         raps(df, w, fns, normalization=method.normalization)
     elseif method isa MCRATMethod
         mcrat(df, w, fns, normalization=method.normalization)
+    elseif method isa COBRAMethod
+        cobra(df, w, fns, normalization=method.normalization)
     elseif method isa SpotisMethod
         spotis(df, w, fns, lowerbounds=method.lowerbounds, upperbounds=method.upperbounds)
     elseif method isa RimMethod

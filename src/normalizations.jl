@@ -128,7 +128,7 @@ end
     dividebycolumnmaxnormalization(mat::Matrix, fns)
 
 Divides each column by its maximum regardless of the direction of the criterion. 
-Default normalization method for Wisp.
+Default normalization method for Wisp and Cobra.
 """
 function dividebycolumnmaxnormalization(mat::Matrix, fns)
     return mat ./ colmaxs(mat)'
