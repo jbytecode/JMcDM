@@ -1,4 +1,7 @@
-### 0.8.7 (Upcoming release)
+### 0.8.8 (Upcoming release)
+
+
+### 0.8.7
 
 - Implement MULTIMOORA method
 - Fix MOORA reference method, which used the worst value of cost criteria as the reference point
