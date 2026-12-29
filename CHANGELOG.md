@@ -1,5 +1,9 @@
 ### 0.8.7 (Upcoming release)
 
+- Implement MULTIMOORA method
+- Fix MOORA reference method, which used the worst value of cost criteria as the reference point
+- Fix MOORA ratio and reference methods failing on integer decision matrices
+- Fix `mcdm` and `copeland` ignoring the fields of `MooraMethod`; `MooraMethod()` now runs the ratio method as declared
 - Implement LODECI (LOgarithmic DEcomposition of Criteria Importance) method for determining weights
 - Implement MPSI (Modified Preference Selection Index) method for determining weights
 - Implement sPROBID (simplified PROBID) method

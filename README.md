@@ -125,6 +125,7 @@ Please check out the reference manual [here](https://jbytecode.github.io/JMcDM/)
 - MARCOS (Measurement Alternatives and Ranking according to COmpromise Solution)
 - MOORA Ratio
 - MOORA Reference (Multi-Objective Optimization By Ratio Analysis)
+- MULTIMOORA (MOORA plus the full multiplicative form)
 - MOOSRA (Multi-Objective Optimization on the basis of Simple Ratio Analysis) Method
 - Non-dominated Sorting
 - OCRA (Operational Competitiveness RAting) 

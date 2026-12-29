@@ -96,13 +96,14 @@ function moora_ref(
 
     nalternatives, ncriteria = size(decisionMat)
 
-    normalizedMat = normalization(decisionMat, fns)
+    data = eltype(decisionMat) <: Integer ? float(decisionMat) : decisionMat
+
+    normalizedMat = normalization(data, fns)
 
     weightednormalizedMat = Utilities.weightise(normalizedMat, w)
 
-    # cmaxs = colmaxs(weightednormalizedMat)
+    # The reference point holds the best value of each criterion
     cmaxs = apply_columns(fns, weightednormalizedMat)
-    cmins = apply_columns(reverseminmax(fns), weightednormalizedMat)
 
     refmat = similar(weightednormalizedMat)
 
@@ -114,7 +115,7 @@ function moora_ref(
                     cmaxs[colind] - weightednormalizedMat[rowind, colind]
             elseif fns[colind] == minimum
                 refmat[rowind, colind] =
-                    weightednormalizedMat[rowind, colind] - cmins[colind]
+                    weightednormalizedMat[rowind, colind] - cmaxs[colind]
             else
                 @warn fns[colind]
                 error("Function must be either maximize or minimize")
@@ -175,12 +176,12 @@ function moora_ratio(
 w = unitize(weights)
 
     nalternatives, ncriteria = size(decisionMat)
-   
-    weightednormalizedMat = similar(decisionMat)
 
-    zerotype = eltype(decisionMat)
+    data = eltype(decisionMat) <: Integer ? float(decisionMat) : decisionMat
 
-    normalizedMatrix = normalization(decisionMat, fns)
+    zerotype = eltype(data)
+
+    normalizedMatrix = normalization(data, fns)
 
     weightednormalizedMat = Utilities.weightise(normalizedMatrix, w)
 

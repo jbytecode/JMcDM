@@ -173,6 +173,11 @@ JMcDM.lmaw
 JMcDM.mpsi
 ```
 
+## MULTIMOORA
+```@docs
+JMcDM.multimoora
+```
+
 ## LODECI
 ```@docs
 JMcDM.lodeci
