@@ -3,6 +3,7 @@
 include("mcdm/testram.jl")
 include("mcdm/testwisp.jl")
 include("mcdm/testraps.jl")
+include("mcdm/testmcrat.jl")
 include("mcdm/testrim.jl")
 include("mcdm/testbestworst.jl")
 include("mcdm/testidocriw.jl")

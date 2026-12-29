@@ -224,6 +224,11 @@ JMcDM.wisp
 JMcDM.raps
 ```
 
+## MCRAT
+```@docs
+JMcDM.mcrat
+```
+
 ## RIM
 ```@docs
 JMcDM.rim    
