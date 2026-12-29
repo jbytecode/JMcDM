@@ -101,7 +101,7 @@ end
 """
     dividebycolumnmaxminnormalization(mat::Matrix, fns)
 
-Default normalization method for Codas and Psi.
+Default normalization method for Codas, Psi, and Raps.
 """
 function dividebycolumnmaxminnormalization(mat::Matrix, fns)
     

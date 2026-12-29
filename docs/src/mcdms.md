@@ -219,6 +219,11 @@ JMcDM.spotis
 JMcDM.wisp
 ```
 
+## RAPS
+```@docs
+JMcDM.raps
+```
+
 ## RIM
 ```@docs
 JMcDM.rim    
