@@ -249,6 +249,11 @@ JMcDM.rams
 JMcDM.ratmi
 ```
 
+## SYAI
+```@docs
+JMcDM.syai
+```
+
 ## RIM
 ```@docs
 JMcDM.rim    

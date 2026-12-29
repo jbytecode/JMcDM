@@ -136,6 +136,33 @@ end
 
 
 """
+    targetrangenormalization(mat::Matrix, fns)
+
+Normalizes the values by their distances to the ideal values `fns[j](mat[:, j])` relative to the ranges 
+of the columns, as `0.01 + 0.99 * (1 - |x - ideal| / range)`. The ideal value can be the maximum, the minimum,
+or a target value. A target outside of the range of its column can result in negative values. The values of 
+a constant column are 1.
+
+Default normalization method for Syai.
+"""
+function targetrangenormalization(mat::Matrix, fns)
+    A = similar(mat, float(eltype(mat)))
+
+    for (j, column) in enumerate(eachcol(mat))
+        low, high = extrema(column)
+        if high == low
+            A[:, j] .= 1
+        else
+            ideal = fns[j](column)
+            A[:, j] .= 0.01 .+ 0.99 .* (1 .- abs.(column .- ideal) ./ (high - low))
+        end
+    end
+
+    return A
+end
+
+
+"""
     groupeddividebymaxminnormalization(mat::Matrix, fns)
 
     Default normalization method for seca.

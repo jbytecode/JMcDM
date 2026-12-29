@@ -144,6 +144,7 @@ include("cobra.jl")
 include("rawec.jl")
 include("rams.jl")
 include("ratmi.jl")
+include("syai.jl")
 
 include("copeland.jl")
 include("borda.jl")
@@ -201,6 +202,7 @@ import .COBRA: cobra, COBRAResult, COBRAMethod
 import .RAWEC: rawec, RAWECResult, RAWECMethod
 import .RAMS: rams, RAMSResult, RAMSMethod
 import .RATMI: ratmi, RATMIResult, RATMIMethod
+import .SYAI: syai, SYAIResult, SYAIMethod
 import .CRADIS: cradis, CRADISMethod, CRADISResult
 import .Borda: borda
 
@@ -260,6 +262,7 @@ export COBRAMethod
 export RAWECMethod
 export RAMSMethod
 export RATMIMethod
+export SYAIMethod
 
 export MCDMSetting
 
@@ -314,6 +317,7 @@ export COBRAResult
 export RAWECResult
 export RAMSResult
 export RATMIResult
+export SYAIResult
 
 #  export SCDM types
 export SCDMResult
@@ -388,6 +392,7 @@ export cobra
 export rawec
 export rams
 export ratmi
+export syai
 
 #  export SCDM tools
 export laplace
