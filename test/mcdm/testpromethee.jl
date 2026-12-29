@@ -3,6 +3,7 @@
     @testset "U-Shape" begin
         @test prometUShape(0.0, 1.0, 1.0) == 0.0
         @test prometUShape(1.0, 1.0, 1.0) == 1.0
+        @test prometUShape(-1.0, 1.0, 1.0) == 0.0
     end
 
     @testset "Quasi" begin
@@ -87,6 +88,18 @@
             atol = 0.005,
         )
         @test result.bestIndex == 5
+    end
+
+    @testset "PROMETHEE with U-Shape preference functions" begin
+        decmat = [1.0 9 4; 2 6 5; 3 3 8]
+        weights = [0.4, 0.3, 0.3]
+        fns = [maximum, minimum, maximum]
+        prefs = convert(Array{Function, 1}, [prometUShape, prometUShape, prometUShape])
+
+        result = promethee(decmat, weights, fns, prefs, zeros(3), zeros(3))
+
+        @test isapprox(result.scores, [-1.0, 0.0, 1.0], atol = 1e-10)
+        @test result.bestIndex == 3
     end
 
     @testset "PROMETHEE - dominating alternative is the best" begin

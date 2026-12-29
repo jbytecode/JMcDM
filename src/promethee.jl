@@ -65,7 +65,7 @@ end
         
 """
 function prometUShape(d::Number, q::Any, p::Any)::Float64
-    if (d == 0)
+    if (d <= 0)
         0
     else
         1
