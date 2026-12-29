@@ -154,6 +154,7 @@ Please check out the reference manual [here](https://jbytecode.github.io/JMcDM/)
 - RATMI (Ranking the Alternatives based on the Trace to Median Index)
 - SYAI (Simplified Yielded Aggregation Index)
 - PROBID (Preference Ranking On the Basis of Ideal-average Distance)
+- WEDBA (Weighted Euclidean Distance Based Approach)
 
 ### Fuzzy MCDM Tools
 
