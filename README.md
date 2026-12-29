@@ -148,6 +148,7 @@ Please check out the reference manual [here](https://jbytecode.github.io/JMcDM/)
 - WISP (Simple Weighted Sum Product)
 - RAPS (Ranking Alternatives by Perimeter Similarity)
 - MCRAT (Multiple Criteria Ranking by Alternative Trace)
+- COBRA (COmprehensive Distance Based RAnking)
 
 ### Fuzzy MCDM Tools
 

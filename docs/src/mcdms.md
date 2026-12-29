@@ -229,6 +229,11 @@ JMcDM.raps
 JMcDM.mcrat
 ```
 
+## COBRA
+```@docs
+JMcDM.cobra
+```
+
 ## RIM
 ```@docs
 JMcDM.rim    
