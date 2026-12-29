@@ -163,7 +163,9 @@ function copeland(
         elseif methods[i] isa MarcosMethod
             dictt["Marcos"] = marcos(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
         elseif methods[i] isa MooraMethod
-            dictt["Moora"] = moora(df, w, fns).scores |> x -> sortperm(x) |> invperm
+            result = moora(df, w, fns, method = methods[i].method, normalization = methods[i].normalization)
+            # Larger is better for the ratio scores, smaller for the reference scores
+            dictt["Moora"] = sortperm(result.scores, rev = result.mooraType == :ratio) |> invperm
         elseif methods[i] isa MoosraMethod
             dictt["Moosra"] = moosra(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
         elseif methods[i] isa PIVMethod

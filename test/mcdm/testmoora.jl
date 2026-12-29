@@ -27,10 +27,26 @@
         @test result2.bestIndex == result.bestIndex
         @test result2.scores == result.scores
 
-        result3 = mcdm(setting, MooraMethod())
+        result3 = mcdm(setting, MooraMethod(:reference, Normalizations.vectornormnormalization))
         @test result3 isa MooraResult
         @test result3.bestIndex == result.bestIndex
         @test result3.scores == result.scores
+
+        result4 = mcdm(setting, MooraMethod())
+        @test result4.mooraType == :ratio
+        @test result4.scores == moora(Amat, w, fns, method = :ratio).scores
+    end
+
+    @testset "MOORA Reference with cost criteria" begin
+        # The reference point holds the minimum of a cost criterion
+        mat = [1 2; 2 4; 4 3]
+        result = moora(mat, [0.5, 0.5], [minimum, minimum])
+        expected = [0.0, 0.5 * 2 / sqrt(29), 0.5 * 3 / sqrt(21)]
+        @test result.scores ≈ expected
+        @test result.bestIndex == 1
+
+        @test moora(mat, [0.5, 0.5], [maximum, minimum], method = :ratio).scores ≈
+              moora(float(mat), [0.5, 0.5], [maximum, minimum], method = :ratio).scores
     end
 
     @testset "MOORA Ratio" begin

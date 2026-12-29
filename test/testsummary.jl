@@ -26,7 +26,7 @@
         (Colon(), :topsis) => [" ", " ✅ ", " ", " "],
         (Colon(), :copras) => [" ", " ", " ", " ✅ "],
         (Colon(), :cocoso) => [" ", " ✅ ", " ", " "],
-        (Colon(), :moora) => [" ", " ✅ ", " ", " "],
+        (Colon(), :moora) => [" ", " ", " ✅ ", " "],
     )
     @test result2 == Dict{Any,Any}(
         (Colon(), :aras) => [" ", " ", " ", " ✅ "],

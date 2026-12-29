@@ -119,7 +119,7 @@ function mcdm(
     elseif method isa MaircaMethod
         mairca(df, w, fns)
     elseif method isa MooraMethod
-        moora(df, w, fns)
+        moora(df, w, fns, method=method.method, normalization=method.normalization)
     elseif method isa PrometheeMethod
         promethee(df, w, fns, method.pref, method.qs, method.ps)
     elseif method isa SawMethod
