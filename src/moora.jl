@@ -9,14 +9,14 @@ using ..Utilities
 
 
 
-# method is either :reference or :ratio
+# method is either :reference (default) or :ratio
 struct MooraMethod <: MCDMMethod
     method::Symbol
     normalization::G where {G <: Function}
 end
 
 
-MooraMethod()::MooraMethod = MooraMethod(:ratio, Normalizations.vectornormnormalization)
+MooraMethod()::MooraMethod = MooraMethod(:reference, Normalizations.vectornormnormalization)
 
 struct MooraResult <: MCDMResult
     mooraType::Symbol
