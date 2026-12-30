@@ -32,9 +32,15 @@
         @test result3.bestIndex == result.bestIndex
         @test result3.scores == result.scores
 
+        # The default of MooraMethod is the same as the default of moora()
         result4 = mcdm(setting, MooraMethod())
-        @test result4.mooraType == :ratio
-        @test result4.scores == moora(Amat, w, fns, method = :ratio).scores
+        @test result4.mooraType == :reference
+        @test result4.bestIndex == result.bestIndex
+        @test result4.scores == result.scores
+
+        result5 = mcdm(setting, MooraMethod(:ratio, Normalizations.vectornormnormalization))
+        @test result5.mooraType == :ratio
+        @test result5.scores == moora(Amat, w, fns, method = :ratio).scores
     end
 
     @testset "MOORA Reference with cost criteria" begin
