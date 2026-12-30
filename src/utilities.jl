@@ -66,6 +66,15 @@ function euclidean(v1::Vector)
 end
 
 
+"""
+    floatifinteger(data)
+
+Convert an integer matrix to a floating point matrix so that fractional results can be
+stored in arrays derived from it. Other matrices, including grey number matrices, are
+returned unchanged.
+"""
+floatifinteger(data::Matrix) = eltype(data) <: Integer ? float(data) : data
+
 function normalize(v1::Vector)::Vector
     return v1 ./ euclidean(v1)
 end

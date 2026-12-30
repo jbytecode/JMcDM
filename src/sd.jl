@@ -49,6 +49,8 @@ function sd(
     normalization::G = Normalizations.maxminrangenormalization
     )::SDResult where {F<:Function, G<:Function}
 
+    decisionMat = Utilities.floatifinteger(decisionMat)
+
     _, p = size(decisionMat)
 
     decmat = decisionMat[:, :]

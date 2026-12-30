@@ -101,7 +101,7 @@ function grey(
     zeta::Float64 = 0.5,
 )::GreyResult where {F<:Function, G<:Function}
 
-    mat = decisionMat
+    mat = Utilities.floatifinteger(decisionMat)
 
     nrows, ncols = size(mat)
 

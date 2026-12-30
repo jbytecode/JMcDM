@@ -67,6 +67,8 @@ function ram(
     normalization::G = Normalizations.dividebycolumnsumnormalization
 )::RAMResult where {F<:Function, G<:Function}
 
+    decisionMat = Utilities.floatifinteger(decisionMat)
+
     n, m = size(decisionMat)
 
     normalized_decmat = normalization(decisionMat, fns)

@@ -99,6 +99,8 @@ function edas(
     fns::Array{F,1},
 )::EDASResult where {F<:Function}
 
+    decisionMat = Utilities.floatifinteger(decisionMat)
+
     row, col = size(decisionMat)
 
     w = unitize(weights)

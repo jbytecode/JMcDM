@@ -86,6 +86,8 @@ function mairca(
     normalization::G = Normalizations.maxminrangenormalization
 )::MAIRCAResult where {F<:Function, G<:Function}
 
+    decisionMat = Utilities.floatifinteger(decisionMat)
+
     row, col = size(decisionMat)
 
     w = unitize(weights)

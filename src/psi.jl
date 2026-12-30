@@ -83,6 +83,8 @@ function psi(
     normalization::G = Normalizations.dividebycolumnmaxminnormalization
     )::PSIResult where {F<:Function, G<:Function}
 
+    decisionMat = Utilities.floatifinteger(decisionMat)
+
     function PV(v)
         mymean = mean(v)
         meandiff = v .- mymean

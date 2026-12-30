@@ -88,6 +88,8 @@ function wpm(
     normalization::G = Normalizations.dividebycolumnmaxminnormalization
 )::WPMResult where {F<:Function, G<:Function}
 
+    decisionMat = Utilities.floatifinteger(decisionMat)
+
     row, col = size(decisionMat)
 
     zerotype = eltype(decisionMat)

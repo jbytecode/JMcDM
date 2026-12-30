@@ -58,5 +58,6 @@ include("mcdm/testlmaw.jl")
 include("mcdm/testtodim.jl")
 include("mcdm/testcradis.jl")
 include("mcdm/testspotis.jl")
+include("mcdm/testintegermatrix.jl")
 	
 end

@@ -87,6 +87,8 @@ function marcos(
     normalization::G = Normalizations.marcosnormalization
 )::MarcosResult where {F<:Function, G<:Function}
 
+    decisionMat = Utilities.floatifinteger(decisionMat)
+
     row, _ = size(decisionMat)
 
     w = unitize(weights)

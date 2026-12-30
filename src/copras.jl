@@ -153,6 +153,8 @@ function copras(
     normalization::G = Normalizations.dividebycolumnsumnormalization
 )::COPRASResult where {F<:Function, G<:Function}
 
+    decisionMat = Utilities.floatifinteger(decisionMat)
+
     nrows, ncols = size(decisionMat)
     w = unitize(weights)
 

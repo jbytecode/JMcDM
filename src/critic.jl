@@ -75,6 +75,8 @@ function critic(
     normalization::G = Normalizations.maxminrangenormalization
     )::CRITICResult where {F<:Function, G<:Function}
 
+    decisionMat = Utilities.floatifinteger(decisionMat)
+
     _ , col = size(decisionMat)
     #colMax = colmaxs(decisionMat)
     #colMin = colmins(decisionMat)

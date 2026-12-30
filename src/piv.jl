@@ -57,6 +57,8 @@ function piv(
     normalization::G = Normalizations.vectornormnormalization
 )::PIVResult where {F<:Function, G<:Function}
 
+    decisionMat = Utilities.floatifinteger(decisionMat)
+
     normalized_dec_mat = normalization(decisionMat, fns)
     
     weighted_norm_mat = Utilities.weightise(normalized_dec_mat, weights)

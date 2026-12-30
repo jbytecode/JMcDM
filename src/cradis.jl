@@ -4,7 +4,7 @@ module CRADIS
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
 import ..Normalizations
 
-using ..Utilities: weightise, colmins, colmaxs, rowsums
+using ..Utilities: weightise, colmins, colmaxs, rowsums, floatifinteger
 
 struct CradisMethod <: MCDMMethod
     normalization::G where {G<:Function}
@@ -74,6 +74,8 @@ function cradis(
     weights::Array{Float64,1},
     fs::Array{F,1};
     normalization::G=Normalizations.dividebycolumnmaxminnormalization)::CRADISResult where {F<:Function,G<:Function}
+
+    decisionMat = floatifinteger(decisionMat)
 
     normalizedDecisionMat = normalization(decisionMat, fs)
 

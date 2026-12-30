@@ -85,6 +85,8 @@ function saw(
     normalization::G = Normalizations.dividebycolumnmaxminnormalization
 )::SawResult where {F<:Function, G<:Function}
 
+    decisionMat = Utilities.floatifinteger(decisionMat)
+
     w = unitize(weights)
 
     normalizedDecisionMat = normalization(decisionMat, fns)

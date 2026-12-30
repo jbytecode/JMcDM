@@ -4,6 +4,7 @@ export cilos, CilosResult
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
 import ..Normalizations
+import ..Utilities: floatifinteger
 
 
 struct CILOSResult <: MCDMResult
@@ -60,6 +61,8 @@ function cilos(
     decisionMat::Matrix,
     fs::Array{F,1}; 
     normalization::G = Normalizations.dividebycolumnsumnormalization)::CILOSResult where {F<:Function, G<: Function}
+
+    decisionMat = floatifinteger(decisionMat)
 
     # n: Number of alternatives
     # m: Number of criteria

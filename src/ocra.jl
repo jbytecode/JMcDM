@@ -94,6 +94,8 @@ function ocra(
     fns::Array{F,1};
 )::OCRAResult where {F<:Function}
 
+    decisionMat = Utilities.floatifinteger(decisionMat)
+
     row, col = size(decisionMat)
     w = unitize(weights)
     zerotype = eltype(decisionMat)

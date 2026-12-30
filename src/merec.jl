@@ -82,6 +82,8 @@ function merec(
     normalization::G = Normalizations.inversedividebycolumnmaxminnormalization
     )::MERECResult where {F<:Function, G<:Function}
 
+    decisionMat = Utilities.floatifinteger(decisionMat)
+
     row, col = size(decisionMat)
 
     NormalizeMatrix = normalization(decisionMat, fs)
