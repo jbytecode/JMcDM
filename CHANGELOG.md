@@ -1,4 +1,7 @@
-### 0.8.8 (Upcoming release)
+### 0.8.9 (Upcoming release)
+
+
+### 0.8.8
 
 - Fix PROMETHEE, which returned the net flows with the opposite sign and selected the worst alternative as the best
 - Fix `prometUShape`, which also returned 1 for negative differences, so the criterion had no effect on the net flows
