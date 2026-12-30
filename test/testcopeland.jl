@@ -315,4 +315,42 @@
         @test result["Copeland"] == [-3, -1, 3, 1]
     end
 
+
+    @testset "Copeland with the methods implemented in 0.8.7" begin
+        # The second alternative is the best and the fourth alternative is the worst in all criteria
+        decmat = [
+            3.0 7 4 30
+            4 9 2 20
+            2 6 5 40
+            1 5 8 60
+        ]
+
+        weights = [0.3, 0.3, 0.2, 0.2]
+        fns = [maximum, maximum, minimum, minimum]
+
+        met = [
+            WISPMethod(),
+            RAPSMethod(),
+            MCRATMethod(),
+            COBRAMethod(),
+            RAWECMethod(),
+            RAMSMethod(),
+            RATMIMethod(),
+            SYAIMethod(),
+            PROBIDMethod(),
+            SPROBIDMethod(),
+            WEDBAMethod(),
+            MULTIMOORAMethod(),
+        ]
+
+        result = copeland(decmat, weights, fns, met)
+
+        @test length(result) == length(met) + 1
+        for (name, ranks) in result
+            name == "Copeland" && continue
+            @test ranks == [2, 1, 3, 4]
+        end
+        @test result["Copeland"] == [1, 3, -1, -3]
+    end
+
 end

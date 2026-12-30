@@ -23,6 +23,18 @@ import ..VIKOR: VikorMethod, vikor
 import ..WASPAS: WaspasMethod, waspas
 import ..WPM: WPMMethod, wpm
 import ..RAM: RAMMethod, ram
+import ..WISP: WISPMethod, wisp
+import ..RAPS: RAPSMethod, raps
+import ..MCRAT: MCRATMethod, mcrat
+import ..COBRA: COBRAMethod, cobra
+import ..RAWEC: RAWECMethod, rawec
+import ..RAMS: RAMSMethod, rams
+import ..RATMI: RATMIMethod, ratmi
+import ..SYAI: SYAIMethod, syai
+import ..PROBID: PROBIDMethod, probid
+import ..SPROBID: SPROBIDMethod, sprobid
+import ..WEDBA: WEDBAMethod, wedba
+import ..MULTIMOORA: MULTIMOORAMethod, multimoora
 
 
 
@@ -184,6 +196,42 @@ function copeland(
             dictt["Wpm"] = wpm(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
         elseif methods[i] isa RAMMethod
             dictt["Ram"] = ram(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm 
+        elseif methods[i] isa WISPMethod
+            result = wisp(df, w, fns, normalization = methods[i].normalization)
+            dictt["Wisp"] = result.scores |> x -> sortperm(x, rev = true) |> invperm
+        elseif methods[i] isa RAPSMethod
+            result = raps(df, w, fns, normalization = methods[i].normalization)
+            dictt["Raps"] = result.scores |> x -> sortperm(x, rev = true) |> invperm
+        elseif methods[i] isa MCRATMethod
+            result = mcrat(df, w, fns, normalization = methods[i].normalization)
+            dictt["Mcrat"] = result.scores |> x -> sortperm(x, rev = true) |> invperm
+        elseif methods[i] isa COBRAMethod
+            result = cobra(df, w, fns, normalization = methods[i].normalization)
+            dictt["Cobra"] = result.scores |> x -> sortperm(x) |> invperm
+        elseif methods[i] isa RAWECMethod
+            result = rawec(df, w, fns, normalization = methods[i].normalization, inversenormalization = methods[i].inversenormalization)
+            dictt["Rawec"] = result.scores |> x -> sortperm(x, rev = true) |> invperm
+        elseif methods[i] isa RAMSMethod
+            result = rams(df, w, fns, normalization = methods[i].normalization)
+            dictt["Rams"] = result.scores |> x -> sortperm(x, rev = true) |> invperm
+        elseif methods[i] isa RATMIMethod
+            result = ratmi(df, w, fns, normalization = methods[i].normalization, v = methods[i].v)
+            dictt["Ratmi"] = result.scores |> x -> sortperm(x, rev = true) |> invperm
+        elseif methods[i] isa SYAIMethod
+            result = syai(df, w, fns, normalization = methods[i].normalization, beta = methods[i].beta)
+            dictt["Syai"] = result.scores |> x -> sortperm(x, rev = true) |> invperm
+        elseif methods[i] isa PROBIDMethod
+            result = probid(df, w, fns, normalization = methods[i].normalization)
+            dictt["Probid"] = result.scores |> x -> sortperm(x, rev = true) |> invperm
+        elseif methods[i] isa SPROBIDMethod
+            result = sprobid(df, w, fns, normalization = methods[i].normalization)
+            dictt["Sprobid"] = result.scores |> x -> sortperm(x, rev = true) |> invperm
+        elseif methods[i] isa WEDBAMethod
+            result = wedba(df, w, fns, normalization = methods[i].normalization)
+            dictt["Wedba"] = result.scores |> x -> sortperm(x, rev = true) |> invperm
+        elseif methods[i] isa MULTIMOORAMethod
+            # The ranking of MULTIMOORA already holds the ranks of the alternatives
+            dictt["Multimoora"] = multimoora(df, w, fns, normalization = methods[i].normalization).ranking
         else
             error("Method not implemented")
         end

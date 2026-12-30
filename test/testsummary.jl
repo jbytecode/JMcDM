@@ -43,4 +43,33 @@
         (Colon(), :mabac) => [" ", " ", " ", " ✅ "],
         (Colon(), :marcos) => [" ", " ", " ", " ✅ "],
     )
+
+    @testset "Methods implemented in 0.8.7" begin
+        newmethods = [
+            :wisp => wisp,
+            :raps => raps,
+            :mcrat => mcrat,
+            :cobra => cobra,
+            :rawec => rawec,
+            :rams => rams,
+            :ratmi => ratmi,
+            :syai => syai,
+            :probid => probid,
+            :sprobid => sprobid,
+            :wedba => wedba,
+            :multimoora => multimoora,
+        ]
+
+        result = JMcDM.summary(dmat, weights, fns, first.(newmethods))
+
+        @test length(result) == length(newmethods)
+        for (name, method) in newmethods
+            best = method(dmat, weights, fns).bestIndex
+            @test findall(==(" ✅ "), result[(:, name)]) == [best]
+        end
+    end
+
+    @testset "Unknown method" begin
+        @test_logs (:warn,) JMcDM.summary(dmat, weights, fns, [:unknownmethod])
+    end
 end

@@ -1,5 +1,11 @@
 ### 0.8.8 (Upcoming release)
 
+- Fix PROMETHEE, which returned the net flows with the opposite sign and selected the worst alternative as the best
+- Fix `prometUShape`, which also returned 1 for negative differences, so the criterion had no effect on the net flows
+- Fix `PrometheeMethod`, which caused a stack overflow when `qs` and `ps` were `Float64` vectors
+- Compute the column sums once in `dividebycolumnsumnormalization`
+- `copeland` and `summary` accept the 12 ranking methods implemented in 0.8.7, and `summary` warns when a method is not implemented
+- `dividebycolumnmaxminnormalization` and `inversedividebycolumnmaxminnormalization` throw an `ArgumentError` when they would divide by zero, instead of returning NaN values
 
 ### 0.8.7
 
