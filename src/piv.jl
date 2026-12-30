@@ -95,4 +95,8 @@ function piv(
     )
 end
 
+function piv(setting::MCDMSetting)::PIVResult
+    piv(setting.df, setting.weights, setting.fns)
+end
+
 end # End of Module PIV 

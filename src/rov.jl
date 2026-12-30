@@ -105,7 +105,7 @@ function rov(
 
     u .= (uminus .+ uplus) ./ 2.0
 
-    ranks = u |> reverse |> sortperm
+    ranks = sortperm(u, rev = true)
     bestIndex = ranks |> first
 
     return ROVResult(uminus, uplus, u, ranks, bestIndex)
