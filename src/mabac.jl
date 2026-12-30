@@ -97,6 +97,8 @@ function mabac(
     normalization::G = Normalizations.maxminrangenormalization
 )::MABACResult where {F<:Function, G<:Function}
 
+    decisionMat = Utilities.floatifinteger(decisionMat)
+
     row, col = size(decisionMat)
 
     w = unitize(weights)

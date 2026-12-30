@@ -104,6 +104,8 @@ function codas(
     tau::Float64 = 0.02,
 )::CODASResult where {F<:Function, G<:Function}
 
+    decisionMat = Utilities.floatifinteger(decisionMat)
+
     nrows, ncols = size(decisionMat)
     w = unitize(weight)
 

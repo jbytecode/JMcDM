@@ -2,7 +2,7 @@ module ERVD
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
 import ..Normalizations
-using ..Utilities: colmaxs, colmins, unitize
+using ..Utilities: colmaxs, colmins, unitize, floatifinteger
 
 export ervd, ERVDMethod, ERVDResult
 
@@ -91,6 +91,7 @@ function ervd(
     alpha::Float64=0.88,
     normalization::G=Normalizations.dividebycolumnsumnormalization,
 )::ERVDResult where {F<:Function,G<:Function}
+    decisionMat = floatifinteger(decisionMat)
     nalternatives, ncriteria = size(decisionMat)
 
     length(weights) == ncriteria || error("Length of weights must be equal to number of criteria")

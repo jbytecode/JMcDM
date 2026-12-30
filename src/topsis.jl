@@ -97,6 +97,8 @@ function topsis(
     normalization::G = Normalizations.vectornormnormalization
 )::TopsisResult where {F<:Function, G<:Function}
 
+    decisionMat = Utilities.floatifinteger(decisionMat)
+
     w = unitize(weights)
     nalternatives, ncriteria = size(decisionMat)
 

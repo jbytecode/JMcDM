@@ -82,6 +82,8 @@ function vikor(
     v::Float64 = 0.5,
     normalization::G = Normalizations.inversemaxminrangenormalization
 )::VikorResult where {F<:Function, G<:Function}
+
+    decisionMat = Utilities.floatifinteger(decisionMat)
     w = unitize(weights)
 
     nalternatives, ncriteria = size(decisionMat)

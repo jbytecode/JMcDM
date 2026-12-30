@@ -75,6 +75,8 @@ function moosra(
     normalization::G = Normalizations.vectornormnormalization
 )::MoosraResult where {F<:Function, G<:Function}
 
+    decisionMat = Utilities.floatifinteger(decisionMat)
+
     mincounts = count(x -> x == minimum, fns)
     if mincounts < 1
         error(

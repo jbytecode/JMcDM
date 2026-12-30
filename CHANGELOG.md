@@ -6,6 +6,7 @@
 - Compute the column sums once in `dividebycolumnsumnormalization`
 - `copeland` and `summary` accept the 12 ranking methods implemented in 0.8.7, and `summary` warns when a method is not implemented
 - `dividebycolumnmaxminnormalization` and `inversedividebycolumnmaxminnormalization` throw an `ArgumentError` when they would divide by zero, instead of returning NaN values
+- Fix the `InexactError` thrown by many ranking methods, weighting methods, and normalizations for integer decision matrices
 
 ### 0.8.7
 

@@ -87,6 +87,8 @@ function aras(
     normalization::G = Normalizations.dividebycolumnsumnormalization 
 )::ARASResult where {F<:Function, G<: Function}
 
+    decisionMat = Utilities.floatifinteger(decisionMat)
+
     nrows, ncols = size(decisionMat)
     w = unitize(weights)
 

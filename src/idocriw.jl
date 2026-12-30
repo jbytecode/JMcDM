@@ -3,6 +3,7 @@ module IDOCRIW
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
 import ..Normalizations
+import ..Utilities: floatifinteger
 import ..CILOS: cilos 
 import ..Entropy: entropy
 
@@ -63,6 +64,8 @@ function idocriw(
     decisionMat::Matrix,
     fs::Array{F,1}; 
     normalization::G = Normalizations.dividebycolumnsumnormalization)::IDOCRIWResult where {F<:Function, G<: Function}
+
+    decisionMat = floatifinteger(decisionMat)
 
     entropy_result = entropy(decisionMat)
     entropy_weight = entropy_result.w

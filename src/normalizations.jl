@@ -1,6 +1,6 @@
 module Normalizations 
 
-import ..Utilities: normalize, colmins, colmaxs
+import ..Utilities: normalize, colmins, colmaxs, floatifinteger
 
 """
     nullnormalization(data::Matrix, fns)::Matrix
@@ -18,7 +18,7 @@ end
 Default normalization method for Topsis, Moora, Moosra, Probid, and sProbid
 """
 function vectornormnormalization(data::Matrix, fns)::Matrix
-    return normalize(data)
+    return normalize(floatifinteger(data))
 end
 
 
@@ -29,6 +29,7 @@ end
 Default normalization method for Aras and Copras
 """
 function dividebycolumnsumnormalization(data::Matrix, fns)::Matrix 
+    data = floatifinteger(data)
     normalizedMat = similar(data)
 
     nrows, ncols = size(data)
@@ -51,6 +52,7 @@ end
 Default normalization method for Cocoso, Critic, Grey, Mabac, and Mairca
 """
 function maxminrangenormalization(data::Matrix, fns)::Matrix 
+    data = floatifinteger(data)
     A = similar(data)
 
     row, col = size(data)
@@ -78,6 +80,7 @@ end
 
 """
 function inversemaxminrangenormalization(data::Matrix, fns)::Matrix 
+    data = floatifinteger(data)
     A = similar(data)
 
     row, col = size(data)
@@ -107,6 +110,7 @@ The values are x / max(x) for the maximized and min(x) / x for the minimized cri
 is thrown if a minimized criterion has zero values or the maximum of a maximized criterion is zero.
 """
 function dividebycolumnmaxminnormalization(mat::Matrix, fns)
+    mat = floatifinteger(mat)
     
     nrows, ncols = size(mat)
     
@@ -173,6 +177,7 @@ end
     Default normalization method for seca.
 """
 function groupeddividebymaxminnormalization(mat::Matrix, fns)
+    mat = floatifinteger(mat)
     Amat = similar(mat)
 
     max_idx, min_idx = fns .== maximum, fns .== minimum
@@ -199,6 +204,7 @@ for the maximized and x / max(x) for the minimized criteria, so an `ArgumentErro
 criterion has zero values or the maximum of a minimized criterion is zero.
 """
 function inversedividebycolumnmaxminnormalization(mat::Matrix, fns)
+    mat = floatifinteger(mat)
     NormalizeMatrix = similar(mat)
     row, col = size(mat)
     for j = 1:col
@@ -239,6 +245,7 @@ Default normalization method for Marcos
 """
 function marcosnormalization(decisionMat::Matrix, fns)
 
+    decisionMat = floatifinteger(decisionMat)
     row, col = size(decisionMat)
 
     zerotype = eltype(decisionMat[1, :])

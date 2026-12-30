@@ -89,6 +89,8 @@ function lmaw(
     normalization::G = Normalizations.dividebycolumnmaxminnormalization
 )::LMAWResult where {F<:Function, G<:Function}
 
+    decisionMat = Utilities.floatifinteger(decisionMat)
+
     row, col = size(decisionMat)
 
     w = unitize(weights)

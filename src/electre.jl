@@ -94,6 +94,8 @@ function electre(
     normalization::G = Normalizations.vectornormnormalization
 )::ElectreResult where {F<:Function, G<:Function}
 
+    decisionMat = Utilities.floatifinteger(decisionMat)
+
     w = unitize(weights)
 
     zerotype = eltype(decisionMat)

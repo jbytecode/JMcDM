@@ -73,6 +73,8 @@ function rov(
     fns::Array{F,1};
     normalization::G = Normalizations.maxminrangenormalization
 )::ROVResult where {F<:Function, G<:Function}
+
+    decisionMat = Utilities.floatifinteger(decisionMat)
     
     n, p = size(decisionMat)
     

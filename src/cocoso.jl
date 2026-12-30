@@ -89,6 +89,8 @@ function cocoso(
     lambda::Float64 = 0.5,
 )::CoCoSoResult where {F<:Function, G<:Function}
 
+    decisionMat = Utilities.floatifinteger(decisionMat)
+
     row, col = size(decisionMat)
     w = unitize(weights)
     

@@ -79,6 +79,8 @@ function lopcow(
     normalization::G = Normalizations.maxminrangenormalization
     )::LOPCOWResult where {F<:Function, G<:Function}
 
+    decisionMat = Utilities.floatifinteger(decisionMat)
+
     row, col = size(decisionMat)
 
     zerotype = eltype(decisionMat[:, 1])
