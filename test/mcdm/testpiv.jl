@@ -37,4 +37,8 @@
     )
     @test result.bestIndex == 1
     @test result.ranking == [1, 3, 7, 2, 4, 6, 5]
+
+    result3 = piv(MCDMSetting(decmat, w, fns))
+    @test result3 isa PIVResult
+    @test result3.scores == result.scores
 end

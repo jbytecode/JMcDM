@@ -51,4 +51,10 @@
     @test result2.ranks == result1.ranks
     @test result2.scores == result1.scores
     @test result2 isa ROVResult
+
+    # The first alternative is the best and the second alternative is the worst in all criteria
+    result3 = rov([9.0 9; 1 1; 2 2; 3 3], [0.5, 0.5], [maximum, maximum])
+    @test result3.scores == [0.5, 0.0, 0.0625, 0.125]
+    @test result3.ranks == [1, 4, 3, 2]
+    @test result3.bestIndex == 1
 end

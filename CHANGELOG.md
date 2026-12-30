@@ -8,6 +8,8 @@
 - `dividebycolumnmaxminnormalization` and `inversedividebycolumnmaxminnormalization` throw an `ArgumentError` when they would divide by zero, instead of returning NaN values
 - Fix the `InexactError` thrown by many ranking methods, weighting methods, and normalizations for integer decision matrices
 - `MooraMethod()` uses the reference method by default, like `moora()`. The ratio method is available with `MooraMethod(:ratio, Normalizations.vectornormnormalization)`
+- Fix ROV, which sorted the reversed scores and returned wrong `ranks` and `bestIndex` values
+- Add `piv(setting::MCDMSetting)`
 
 ### 0.8.7
 
