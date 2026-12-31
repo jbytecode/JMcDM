@@ -11,6 +11,7 @@
 - Implement Angular (Angle) method for determining weights
 - Implement D-CRITIC (Distance Correlation-based CRITIC) method for determining weights
 - Implement CRITIC-M (Modified CRITIC) method for determining weights. Add `Normalizations.reversedividebycolumnmaxnormalization`
+- Implement ROCOSD (RObustness, COrrelation and Standard Deviation) method for determining weights. The method is available if JuMP and HiGHS are loaded
 - Implement ITARA (Indifference Threshold-based Attribute Ratio Analysis) method for determining weights
 - Implement WENSLO (Weights by ENvelope and SLOpe) method for determining weights
 - Implement SPC (Symmetry Point of Criterion) method for determining weights

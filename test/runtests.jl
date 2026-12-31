@@ -1,6 +1,6 @@
 using Test
 
-using JuMP, Ipopt, JMcDM
+using JuMP, Ipopt, HiGHS, JMcDM
 
 import JMcDM.Game: game
 import JMcDM.DataEnvelop: dataenvelop

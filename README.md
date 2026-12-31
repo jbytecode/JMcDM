@@ -70,7 +70,12 @@ for the main functionality. You can also install the
 - JuMP
 - Ipopt
 
-for zero-sum game problem solving, data envelopment analysis, and the SECA method. You can also import
+for zero-sum game problem solving, data envelopment analysis, and the SECA method, 
+
+- JuMP
+- HiGHS
+
+for the ROCOSD method. You can also import
 
 - DataFrames
 
@@ -113,6 +118,7 @@ Please check out the reference manual [here](https://jbytecode.github.io/JMcDM/)
 - MAXC (MAXimum of Criterion) and MAXC2
 - MEREC (MEthod based on the Removal Effects of Criteria) for determining weights
 - MPSI (Modified Preference Selection Index)
+- ROCOSD (RObustness, COrrelation and Standard Deviation)
 - SCIV-Weight (Spearman Correlation and Importance Vector-based Weighting)
 - SD Method for determining weights of criteria
 - SPC (Symmetry Point of Criterion)

@@ -1,5 +1,5 @@
 
-using Documenter, JMcDM, Ipopt, JuMP
+using Documenter, JMcDM, Ipopt, JuMP, HiGHS
 
 import JMcDM.Fuzzy 
 
