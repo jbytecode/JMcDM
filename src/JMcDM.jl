@@ -86,6 +86,9 @@ struct MCDMSetting
     fns::Array{F,1} where {F<:Function}
 end
 
+# mcdm() is extended by the modules of the ranking methods
+include("mcdm.jl")
+
 # includes
 include("greynumber.jl")
 include("utilities.jl")
@@ -141,8 +144,6 @@ include("todim.jl")
 include("spotis.jl")
 
 include("summary.jl")
-
-include("mcdm.jl")
 
 include("sd.jl")
 include("rov.jl")
@@ -237,7 +238,7 @@ import .SYAI: syai, SYAIResult, SYAIMethod
 import .PROBID: probid, PROBIDResult, PROBIDMethod
 import .WEDBA: wedba, WEDBAResult, WEDBAMethod
 import .SPROBID: sprobid, SPROBIDResult, SPROBIDMethod
-import .CRADIS: cradis, CRADISMethod, CRADISResult
+import .CRADIS: cradis, CradisMethod, CRADISResult
 import .Borda: borda
 
 import .SCDM: LaplaceResult, MaximinResult, MaximaxResult, MinimaxResult, MiniminResult

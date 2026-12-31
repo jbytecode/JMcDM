@@ -4,6 +4,7 @@ module RAM
 export ram, RAMResult, RAMMethod
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 import ..Normalizations
 
 using ..Utilities
@@ -124,5 +125,9 @@ end # end of function ram
 function ram(setting::MCDMSetting)::RAMResult
     ram(setting.df, setting.weights, setting.fns)
 end
+
+
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::RAMMethod) where {F<:Function} =
+    ram(df, w, fns, normalization = method.normalization)
 
 end # end of module RAM

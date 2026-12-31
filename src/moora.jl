@@ -3,6 +3,7 @@ module MOORA
 export moora, MooraMethod, MooraResult
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm, ..lowerisbetter
 import ..Normalizations
 
 using ..Utilities
@@ -286,6 +287,9 @@ function moora(setting::MCDMSetting; method::Symbol = :reference)::MooraResult
 end
 
 
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::MooraMethod) where {F<:Function} =
+    moora(df, w, fns, method = method.method, normalization = method.normalization)
 
+lowerisbetter(method::MooraMethod) = method.method != :ratio
 
-end # end of module MOORA 
+end # end of module MOORA

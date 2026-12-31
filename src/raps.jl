@@ -1,6 +1,7 @@
 module RAPS
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 import ..Normalizations
 
 using ..Utilities
@@ -151,5 +152,9 @@ function raps(
 )::RAPSResult where {G<:Function}
     raps(setting.df, setting.weights, setting.fns, normalization = normalization)
 end
+
+
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::RAPSMethod) where {F<:Function} =
+    raps(df, w, fns, normalization = method.normalization)
 
 end # end of module RAPS

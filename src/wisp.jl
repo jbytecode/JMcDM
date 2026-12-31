@@ -1,6 +1,7 @@
 module WISP
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 import ..Normalizations
 
 using ..Utilities
@@ -157,5 +158,9 @@ Apply WISP (Simple Weighted Sum Product) method for a given matrix and weights.
 function wisp(setting::MCDMSetting)::WISPResult
     wisp(setting.df, setting.weights, setting.fns)
 end
+
+
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::WISPMethod) where {F<:Function} =
+    wisp(df, w, fns, normalization = method.normalization)
 
 end # end of module WISP

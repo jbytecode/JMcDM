@@ -3,6 +3,7 @@ module PIV
 export piv, PIVResult, PIVMethod
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm, ..lowerisbetter
 import ..Normalizations
 
 using ..Utilities
@@ -99,4 +100,10 @@ function piv(setting::MCDMSetting)::PIVResult
     piv(setting.df, setting.weights, setting.fns)
 end
 
-end # End of Module PIV 
+
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::PIVMethod) where {F<:Function} =
+    piv(df, w, fns, normalization = method.normalization)
+
+lowerisbetter(::PIVMethod) = true
+
+end # End of Module PIV

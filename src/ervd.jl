@@ -1,6 +1,7 @@
 module ERVD
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 import ..Normalizations
 using ..Utilities: colmaxs, colmins, unitize, floatifinteger
 
@@ -172,6 +173,11 @@ function ervd(
         alpha=alpha,
         normalization=normalization,
     )
+end
+
+
+function mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::ERVDMethod) where {F<:Function}
+    ervd(df, w, fns, method.referencePoints, lambda = method.lambda, alpha = method.alpha, normalization = method.normalization)
 end
 
 end # End of module ERVD

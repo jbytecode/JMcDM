@@ -3,6 +3,7 @@ module COCOSO
 export cocoso, CocosoMethod, CoCoSoResult
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 import ..Normalizations
 
 using ..Utilities
@@ -153,6 +154,7 @@ function cocoso(setting::MCDMSetting; lambda::Float64 = 0.5)::CoCoSoResult
 end
 
 
-
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::CocosoMethod) where {F<:Function} =
+    cocoso(df, w, fns, lambda = method.lambda, normalization = method.normalization)
 
 end # end of module COCOSO

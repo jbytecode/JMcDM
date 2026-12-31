@@ -2,6 +2,7 @@ module ARAS
 
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 import ..Normalizations
 
 import ..Utilities: weightise
@@ -151,5 +152,8 @@ function aras(setting::MCDMSetting)::ARASResult
     aras(setting.df, setting.weights, setting.fns)
 end
 
+
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::ArasMethod) where {F<:Function} =
+    aras(df, w, fns, normalization = method.normalization)
 
 end # end of module ARAS

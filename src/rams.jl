@@ -1,6 +1,7 @@
 module RAMS
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 import ..Normalizations
 import ..RAPS: raps
 
@@ -129,5 +130,9 @@ function rams(
 )::RAMSResult where {G<:Function}
     rams(setting.df, setting.weights, setting.fns, normalization = normalization)
 end
+
+
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::RAMSMethod) where {F<:Function} =
+    rams(df, w, fns, normalization = method.normalization)
 
 end # end of module RAMS

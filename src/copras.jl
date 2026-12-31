@@ -3,6 +3,7 @@ module COPRAS
 export copras, CoprasMethod, COPRASResult
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 import ..Normalizations
 
 using ..Utilities
@@ -218,5 +219,7 @@ function copras(setting::MCDMSetting)::COPRASResult
 end
 
 
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::CoprasMethod) where {F<:Function} =
+    copras(df, w, fns, normalization = method.normalization)
 
-end # end of module COPRAS 
+end # end of module COPRAS

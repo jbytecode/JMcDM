@@ -3,6 +3,7 @@ module ELECTRE
 export electre, ElectreMethod, ElectreResult
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 import ..Normalizations
 
 using ..Utilities
@@ -230,5 +231,7 @@ function electre(setting::MCDMSetting)::ElectreResult
 end
 
 
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::ElectreMethod) where {F<:Function} =
+    electre(df, w, fns, normalization = method.normalization)
 
-end # end of module ELECTRE 
+end # end of module ELECTRE

@@ -3,6 +3,7 @@ module CODAS
 export codas, CodasMethod, CODASResult
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 import ..Normalizations 
 
 using ..Utilities
@@ -206,8 +207,7 @@ function codas(setting::MCDMSetting; tau::Float64 = 0.02)::CODASResult
 end
 
 
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::CodasMethod) where {F<:Function} =
+    codas(df, w, fns, tau = method.tau, normalization = method.normalization)
 
-
-
-
-end # end of module CODAS 
+end # end of module CODAS

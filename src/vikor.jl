@@ -1,6 +1,7 @@
 module VIKOR
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm, ..lowerisbetter
 import ..Normalizations
 using ..Utilities
 
@@ -139,7 +140,9 @@ function vikor(setting::MCDMSetting; v::Float64 = 0.5)::VikorResult
 end
 
 
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::VikorMethod) where {F<:Function} =
+    vikor(df, w, fns, v = method.v, normalization = method.normalization)
 
+lowerisbetter(::VikorMethod) = true
 
-
-end # end module VIKOR 
+end # end module VIKOR

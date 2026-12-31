@@ -2,6 +2,7 @@ module CRADIS
 
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 import ..Normalizations
 
 using ..Utilities: weightise, colmins, colmaxs, rowsums, floatifinteger
@@ -129,5 +130,9 @@ end
 function cradis(setting::MCDMSetting; normalization::G=Normalizations.dividebycolumnmaxminnormalization)::CRADISResult where {G<:Function}
     cradis(setting.df, setting.weights, setting.fns, normalization=normalization)
 end
+
+
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::CradisMethod) where {F<:Function} =
+    cradis(df, w, fns, normalization = method.normalization)
 
 end # end of module CRADIS

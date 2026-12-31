@@ -1,6 +1,7 @@
 module MCRAT
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 import ..Normalizations
 import ..RAPS: raps
 
@@ -120,5 +121,9 @@ function mcrat(
 )::MCRATResult where {G<:Function}
     mcrat(setting.df, setting.weights, setting.fns, normalization = normalization)
 end
+
+
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::MCRATMethod) where {F<:Function} =
+    mcrat(df, w, fns, normalization = method.normalization)
 
 end # end of module MCRAT

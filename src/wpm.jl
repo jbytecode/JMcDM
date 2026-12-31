@@ -1,6 +1,7 @@
 module WPM
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 
 import ..Normalizations
 
@@ -147,5 +148,7 @@ function wpm(setting::MCDMSetting)::WPMResult
 end
 
 
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::WPMMethod) where {F<:Function} =
+    wpm(df, w, fns, normalization = method.normalization)
 
-end # end of module WPM 
+end # end of module WPM

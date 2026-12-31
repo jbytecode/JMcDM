@@ -1,6 +1,7 @@
 module SYAI
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 import ..Normalizations
 import ..Utilities
 
@@ -154,5 +155,9 @@ function syai(
 )::SYAIResult where {G<:Function}
     syai(setting.df, setting.weights, setting.fns, beta = beta, normalization = normalization)
 end
+
+
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::SYAIMethod) where {F<:Function} =
+    syai(df, w, fns, beta = method.beta, normalization = method.normalization)
 
 end # end of module SYAI

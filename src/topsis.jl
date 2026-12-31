@@ -1,6 +1,7 @@
 module Topsis
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 import ..Normalizations
 using ..Utilities
 
@@ -160,6 +161,7 @@ function topsis(setting::MCDMSetting)::TopsisResult
 end
 
 
-
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::TopsisMethod) where {F<:Function} =
+    topsis(df, w, fns, normalization = method.normalization)
 
 end # End of module Topsis

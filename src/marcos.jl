@@ -3,6 +3,7 @@ module MARCOS
 export marcos, MarcosResult, MarcosMethod
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 
 import ..Normalizations
 
@@ -155,6 +156,7 @@ function marcos(setting::MCDMSetting)::MarcosResult
 end
 
 
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::MarcosMethod) where {F<:Function} =
+    marcos(df, w, fns)
 
-
-end # end of module MARCOS 
+end # end of module MARCOS

@@ -14,7 +14,16 @@ The method is one of the subtypes of MCDMMethod type that rank the alternatives.
 e.g. critic, merec, and lopcow, are not supported and an `ArgumentError` is thrown for them. The options of 
 the method, including the normalization function, are used in the calculations. See examples.
 
-The available methods are `ArasMethod`, `AROMANMethod`, `COBRAMethod`, `CocosoMethod`, `CodasMethod`, `CoprasMethod`, `EdasMethod`, `ElectreMethod`, `ERVDMethod`, `FucaMethod`, `GreyMethod`, `LMAWMethod`, `MabacMethod`, `MaircaMethod`, `MarcosMethod`, `MCRATMethod`, `MooraMethod`, `MoosraMethod`, `MULTIMOORAMethod`, `OCRAMethod`, `PIVMethod`, `PROBIDMethod`, `PrometheeMethod`, `PSIMethod`, `RAMSMethod`, `RAPSMethod`, `RATMIMethod`, `RAWECMethod`, `RimMethod`, `ROVMethod`, `SawMethod`, `SpotisMethod`, `SPROBIDMethod`, `SYAIMethod`, `TopsisMethod`, `VikorMethod`, `WaspasMethod`, `WEDBAMethod`, `WISPMethod`, `WPMMethod`.
+Each ranking method defines its own method of this function next to its type. The available ones can be listed 
+using `methods(mcdm)`. A new ranking method can be added by defining
+
+```julia
+JMcDM.mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::MyMethod) where {F<:Function} = 
+    mymethod(df, w, fns)
+```
+
+for a type `MyMethod <: MCDMMethod`. `copeland` uses the `scores` of the result. If the lower scores are better, 
+`JMcDM.lowerisbetter(::MyMethod) = true` is also required.
 
 # Output 
 - `::MCDMResult`: An object derived from subtypes of MCDMResult type.
@@ -38,105 +47,10 @@ function mcdm(
     df::Matrix,
     w::Array{Float64,1},
     fns::Array{F,1},
-    method::T1,
-)::MCDMResult where {T1<:MCDMMethod,F<:Function}
-
-    if method isa TopsisMethod
-        topsis(df, w, fns, normalization=method.normalization)
-    elseif method isa FucaMethod
-        fuca(df, w, fns)
-    elseif method isa ERVDMethod
-        ervd(
-            df,
-            w,
-            fns,
-            method.referencePoints,
-            lambda=method.lambda,
-            alpha=method.alpha,
-            normalization=method.normalization,
-        )
-    elseif method isa MoosraMethod
-        moosra(df, w, fns, normalization=method.normalization)
-    elseif method isa ElectreMethod
-        electre(df, w, fns, normalization=method.normalization)
-    elseif method isa ArasMethod
-        aras(df, w, fns, normalization=method.normalization)
-    elseif method isa AROMANMethod
-        aroman(df, w, fns, beta=method.beta, lambda=method.lambda)
-    elseif method isa CocosoMethod
-        cocoso(df, w, fns, lambda=method.lambda, normalization=method.normalization)
-    elseif method isa CodasMethod
-        codas(df, w, fns, tau=method.tau, normalization=method.normalization)
-    elseif method isa CoprasMethod
-        copras(df, w, fns, normalization=method.normalization)
-    elseif method isa ROVMethod
-        rov(df, w, fns, normalization=method.normalization)
-    elseif method isa EdasMethod
-        edas(df, w, fns)
-    elseif method isa GreyMethod
-        grey(df, w, fns, zeta=method.zeta, normalization=method.normalization)
-    elseif method isa MabacMethod
-        mabac(df, w, fns, normalization=method.normalization)
-    elseif method isa MaircaMethod
-        mairca(df, w, fns, normalization=method.normalization)
-    elseif method isa MooraMethod
-        moora(df, w, fns, method=method.method, normalization=method.normalization)
-    elseif method isa PrometheeMethod
-        promethee(df, w, fns, method.pref, method.qs, method.ps)
-    elseif method isa SawMethod
-        saw(df, w, fns, normalization=method.normalization)
-    elseif method isa VikorMethod
-        vikor(df, w, fns, v=method.v, normalization=method.normalization)
-    elseif method isa WaspasMethod
-        waspas(df, w, fns, lambda=method.lambda, normalization=method.normalization)
-    elseif method isa WPMMethod
-        wpm(df, w, fns, normalization=method.normalization)
-    elseif method isa MarcosMethod
-        marcos(df, w, fns)
-    elseif method isa PSIMethod
-        # psi method does not use weights
-        psi(df, fns, normalization=method.normalization)
-    elseif method isa MULTIMOORAMethod
-        multimoora(df, w, fns, normalization=method.normalization)
-    elseif method isa OCRAMethod
-        ocra(df, w, fns)
-    elseif method isa LMAWMethod
-        lmaw(df, w, fns, normalization=method.normalization)
-    elseif method isa PIVMethod
-        piv(df, w, fns, normalization=method.normalization)
-    elseif method isa WISPMethod
-        wisp(df, w, fns, normalization=method.normalization)
-    elseif method isa RAPSMethod
-        raps(df, w, fns, normalization=method.normalization)
-    elseif method isa MCRATMethod
-        mcrat(df, w, fns, normalization=method.normalization)
-    elseif method isa COBRAMethod
-        cobra(df, w, fns, normalization=method.normalization)
-    elseif method isa RAWECMethod
-        rawec(df, w, fns, normalization=method.normalization, inversenormalization=method.inversenormalization)
-    elseif method isa RAMSMethod
-        rams(df, w, fns, normalization=method.normalization)
-    elseif method isa RATMIMethod
-        ratmi(df, w, fns, v=method.v, normalization=method.normalization)
-    elseif method isa SYAIMethod
-        syai(df, w, fns, beta=method.beta, normalization=method.normalization)
-    elseif method isa PROBIDMethod
-        probid(df, w, fns, normalization=method.normalization)
-    elseif method isa SPROBIDMethod
-        sprobid(df, w, fns, normalization=method.normalization)
-    elseif method isa WEDBAMethod
-        wedba(df, w, fns, normalization=method.normalization)
-    elseif method isa SpotisMethod
-        spotis(df, w, fns, lowerbounds=method.lowerbounds, upperbounds=method.upperbounds)
-    elseif method isa RimMethod
-        rim(df, w, method.ranges, method.referenceIdeals)
-    elseif method isa Union{CriticMethod,MERECMethod,LOPCOWMethod,MPSIMethod,LODECIMethod}
-        throw(ArgumentError("$(nameof(typeof(method))) determines the weights of the criteria and does not rank the alternatives. Call the function of the weighting method directly."))
-    else
-        error("Method is not defined")
-    end
+    method::MCDMMethod,
+) where {F<:Function}
+    throw(ArgumentError("mcdm() is not defined for $(nameof(typeof(method))). It works only with the methods that rank the alternatives. The functions of the weighting methods, e.g. critic() and merec(), are called directly."))
 end
-
 
 
 """
@@ -171,4 +85,24 @@ julia> # mcdm(setting, GreyMethod(0.6, Normalizations.maxminrangenormalization))
 function mcdm(setting::MCDMSetting, method::T1=TopsisMethod())::MCDMResult where {T1<:MCDMMethod}
 
     mcdm(setting.df, setting.weights, setting.fns, method)
+end
+
+
+"""
+    lowerisbetter(method)
+
+Return true if the alternative with the lowest score is the best one for a ranking method. The default is false.
+"""
+lowerisbetter(::MCDMMethod) = false
+
+
+"""
+    alternativeranks(method, result)
+
+Return the ranks of the alternatives for the result of a ranking method. The rank of the best alternative is 1.
+"""
+function alternativeranks(method::MCDMMethod, result::MCDMResult)
+    hasproperty(result, :scores) ||
+        throw(ArgumentError("$(nameof(typeof(method))) does not give a single score for each alternative"))
+    return sortperm(result.scores, rev = !lowerisbetter(method)) |> invperm
 end

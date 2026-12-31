@@ -1,6 +1,7 @@
 module RATMI
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 import ..Normalizations
 import ..MCRAT: mcrat
 import ..RAMS: rams
@@ -130,5 +131,9 @@ function ratmi(
 )::RATMIResult where {G<:Function}
     ratmi(setting.df, setting.weights, setting.fns, v = v, normalization = normalization)
 end
+
+
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::RATMIMethod) where {F<:Function} =
+    ratmi(df, w, fns, v = method.v, normalization = method.normalization)
 
 end # end of module RATMI

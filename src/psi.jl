@@ -3,6 +3,7 @@ module PSI
 export psi, PSIMethod, PSIResult
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 import ..Normalizations 
 
 using ..Utilities
@@ -147,4 +148,9 @@ function psi(setting::MCDMSetting)::PSIResult
 end
 
 
-end # end of module PSI 
+function mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::PSIMethod) where {F<:Function}
+    # psi method does not use weights
+    psi(df, fns, normalization = method.normalization)
+end
+
+end # end of module PSI

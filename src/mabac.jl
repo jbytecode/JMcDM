@@ -4,6 +4,7 @@ module MABAC
 export mabac, MABACResult, MabacMethod
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 import ..Normalizations 
 
 using ..Utilities
@@ -157,6 +158,7 @@ function mabac(setting::MCDMSetting)::MABACResult
 end
 
 
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::MabacMethod) where {F<:Function} =
+    mabac(df, w, fns, normalization = method.normalization)
 
-
-end # end of module MABAC 
+end # end of module MABAC

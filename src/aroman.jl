@@ -1,6 +1,7 @@
 module AROMAN
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 import ..Utilities: unitize, weightise
 
 export aroman, AROMANMethod, AROMANResult
@@ -150,5 +151,9 @@ function aroman(
 )::AROMANResult
     aroman(setting.df, setting.weights, setting.fns, beta=beta, lambda=lambda)
 end
+
+
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::AROMANMethod) where {F<:Function} =
+    aroman(df, w, fns, beta = method.beta, lambda = method.lambda)
 
 end # module AROMAN

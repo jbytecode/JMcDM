@@ -3,6 +3,7 @@ module MULTIMOORA
 export multimoora, MULTIMOORAResult, MULTIMOORAMethod
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm, ..alternativeranks
 import ..Normalizations
 import ..Utilities
 import ..MOORA: moora_ratio, moora_ref
@@ -156,5 +157,12 @@ function multimoora(
 )::MULTIMOORAResult where {G<:Function}
     multimoora(setting.df, setting.weights, setting.fns, normalization = normalization)
 end
+
+
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::MULTIMOORAMethod) where {F<:Function} =
+    multimoora(df, w, fns, normalization = method.normalization)
+
+# The ranking of MULTIMOORA already holds the ranks of the alternatives
+alternativeranks(::MULTIMOORAMethod, result::MULTIMOORAResult) = result.ranking
 
 end # end of module MULTIMOORA

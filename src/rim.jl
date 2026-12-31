@@ -1,6 +1,7 @@
 module RIM
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 using ..Utilities: euclidean, unitize, weightise
 
 export rim, RimMethod, RIMResult
@@ -150,5 +151,9 @@ end
 function rim(setting::MCDMSetting, method::RimMethod)::RIMResult
     return rim(setting.df, setting.weights, method.ranges, method.referenceIdeals)
 end
+
+
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::RimMethod) where {F<:Function} =
+    rim(df, w, method.ranges, method.referenceIdeals)
 
 end # module RIM
