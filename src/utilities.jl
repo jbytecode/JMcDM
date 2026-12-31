@@ -75,6 +75,44 @@ returned unchanged.
 """
 floatifinteger(data::Matrix) = eltype(data) <: Integer ? float(data) : data
 
+"""
+    zeroconstantcolumns(mat)
+
+Return a copy of a matrix in which the columns with equal values are replaced by zeros. 
+A constant column can be normalized to NaN values, and its mean can differ from its values because of the 
+rounding errors. The standard deviation of the replaced column is exactly zero.
+"""
+function zeroconstantcolumns(mat::Matrix)::Matrix
+    result = copy(mat)
+    for j = 1:size(mat, 2)
+        column = mat[:, j]
+        if all(x -> x == first(column) || isequal(x, first(column)), column)
+            result[:, j] .= zero(eltype(mat))
+        end
+    end
+    return result
+end
+
+"""
+    corzeroifconstant(x, y)
+
+Pearson correlation coefficient of two vectors. The coefficient is defined as zero if one of the vectors is constant.
+"""
+function corzeroifconstant(x, y)
+    (all(==(first(x)), x) || all(==(first(y)), y)) && return zero(eltype(x))
+    return cor(x, y)
+end
+
+"""
+    scorestoweights(scores)
+
+Divide the scores of the criteria by their sum. The weights are equal if all of the scores are zero.
+"""
+function scorestoweights(scores::Vector)::Vector
+    total = sum(scores)
+    return iszero(total) ? fill(1 / length(scores), length(scores)) : scores ./ total
+end
+
 function normalize(v1::Vector)::Vector
     return v1 ./ euclidean(v1)
 end

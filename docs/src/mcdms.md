@@ -183,6 +183,56 @@ JMcDM.multimoora
 JMcDM.lodeci
 ```
 
+## CCSD
+```@docs
+JMcDM.ccsd
+```
+
+## D-CRITIC
+```@docs
+JMcDM.dcritic
+```
+
+## ITARA
+```@docs
+JMcDM.itara
+```
+
+## WENSLO
+```@docs
+JMcDM.wenslo
+```
+
+## SPC
+```@docs
+JMcDM.spc
+```
+
+## MAXC
+```@docs
+JMcDM.maxc
+```
+
+## LOGSTA
+```@docs
+JMcDM.logsta
+```
+
+## CRISUS
+```@docs
+JMcDM.crisus
+```
+
+## Centroidous
+```@docs
+JMcDM.centroidous
+```
+
+## SCIV-Weight
+```@docs
+JMcDM.sciv
+```
+
 ## LOPCOW
 ```@docs
 JMcDM.lopcow

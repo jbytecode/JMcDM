@@ -24,9 +24,50 @@ end
 
 
 """
+    complementvectornormnormalization(data::Matrix, fns)::Matrix
+
+Vector norm normalization that considers the directions of the criteria. The values are x / norm(x) for the 
+maximized and 1 - x / norm(x) for the minimized criteria.
+
+Default normalization method for Crisus.
+"""
+function complementvectornormnormalization(data::Matrix, fns)::Matrix
+    A = vectornormnormalization(data, fns)
+    for j = 1:size(A, 2)
+        if fns[j] == minimum
+            A[:, j] = 1 .- A[:, j]
+        end
+    end
+    return A
+end
+
+
+"""
+    logarithmicnormalization(data::Matrix, fns)::Matrix
+
+The values are p = log(x) / sum(log.(x)) for the maximized and (1 - p) / (n - 1) for the minimized criteria, 
+where n is the number of alternatives. An `ArgumentError` is thrown if the matrix has values that are not positive.
+
+Default normalization method for Logsta.
+"""
+function logarithmicnormalization(data::Matrix, fns)::Matrix
+    all(>(0), data) || throw(ArgumentError("the values of the decision matrix must be positive"))
+    A = log.(data)
+    n = size(A, 1)
+    for j = 1:size(A, 2)
+        A[:, j] = A[:, j] ./ sum(A[:, j])
+        if fns[j] == minimum
+            A[:, j] = (1 .- A[:, j]) ./ (n - 1)
+        end
+    end
+    return A
+end
+
+
+"""
     dividebycolumnsumnormalization(data::Matrix, fns)::Matrix
 
-Default normalization method for Aras and Copras
+Default normalization method for Aras, Copras, Wenslo, Maxc, and Centroidous
 """
 function dividebycolumnsumnormalization(data::Matrix, fns)::Matrix 
     data = floatifinteger(data)
@@ -49,7 +90,7 @@ end
 """
     maxminrangenormalization(data::Matrix, fns)::Matrix
 
-Default normalization method for Cocoso, Critic, Grey, Mabac, and Mairca
+Default normalization method for Cocoso, Critic, Ccsd, Dcritic, Sciv, Grey, Mabac, and Mairca
 """
 function maxminrangenormalization(data::Matrix, fns)::Matrix 
     data = floatifinteger(data)

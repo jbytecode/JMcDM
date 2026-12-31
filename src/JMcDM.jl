@@ -123,6 +123,16 @@ include("merec.jl")
 include("lopcow.jl")
 include("mpsi.jl")
 include("lodeci.jl")
+include("ccsd.jl")
+include("dcritic.jl")
+include("itara.jl")
+include("wenslo.jl")
+include("spc.jl")
+include("maxc.jl")
+include("logsta.jl")
+include("crisus.jl")
+include("centroidous.jl")
+include("sciv.jl")
 include("multimoora.jl")
 include("ocra.jl")
 include("lmaw.jl")
@@ -196,6 +206,16 @@ import .PIV: piv, PIVResult, PIVMethod
 import .LOPCOW: lopcow, LOPCOWResult, LOPCOWMethod
 import .MPSI: mpsi, MPSIResult, MPSIMethod
 import .LODECI: lodeci, LODECIResult, LODECIMethod
+import .CCSD: ccsd, CCSDResult, CCSDMethod
+import .DCRITIC: dcritic, DCRITICResult, DCRITICMethod
+import .ITARA: itara, ITARAResult, ITARAMethod
+import .WENSLO: wenslo, WENSLOResult, WENSLOMethod
+import .SPC: spc, SPCResult, SPCMethod
+import .MAXC: maxc, MAXCResult, MAXCMethod
+import .LOGSTA: logsta, LOGSTAResult, LOGSTAMethod
+import .CRISUS: crisus, CRISUSResult, CRISUSMethod
+import .CENTROIDOUS: centroidous, CENTROIDOUSResult, CENTROIDOUSMethod
+import .SCIV: sciv, SCIVResult, SCIVMethod
 import .MULTIMOORA: multimoora, MULTIMOORAResult, MULTIMOORAMethod
 import .OCRA: ocra, OCRAResult, OCRAMethod
 import .LMAW: lmaw, LMAWResult, LMAWMethod
@@ -262,6 +282,16 @@ export PIVMethod
 export LOPCOWMethod
 export MPSIMethod
 export LODECIMethod
+export CCSDMethod
+export DCRITICMethod
+export ITARAMethod
+export WENSLOMethod
+export SPCMethod
+export MAXCMethod
+export LOGSTAMethod
+export CRISUSMethod
+export CENTROIDOUSMethod
+export SCIVMethod
 export MULTIMOORAMethod
 export OCRAMethod
 export LMAWMethod
@@ -321,6 +351,16 @@ export PIVResult
 export LOPCOWResult
 export MPSIResult
 export LODECIResult
+export CCSDResult
+export DCRITICResult
+export ITARAResult
+export WENSLOResult
+export SPCResult
+export MAXCResult
+export LOGSTAResult
+export CRISUSResult
+export CENTROIDOUSResult
+export SCIVResult
 export MULTIMOORAResult
 export OCRAResult
 export LMAWResult
@@ -401,6 +441,16 @@ export piv
 export lopcow
 export mpsi
 export lodeci
+export ccsd
+export dcritic
+export itara
+export wenslo
+export spc
+export maxc
+export logsta
+export crisus
+export centroidous
+export sciv
 export multimoora
 export ocra
 export lmaw
