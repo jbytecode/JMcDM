@@ -82,6 +82,11 @@ JMcDM.gmdcritic
 JMcDM.idocriw
 ```
 
+### IQRBOW
+```@docs
+JMcDM.iqrbow
+```
+
 ### ITARA
 ```@docs
 JMcDM.itara

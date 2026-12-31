@@ -8,6 +8,7 @@
         "critic" => critic,
         "criticm" => criticm,
         "gmdcritic" => gmdcritic,
+        "iqrbow" => iqrbow,
         "criticm without correlations" => (mat, fns) -> criticm(mat, fns, correlation = false),
         "dcritic" => dcritic,
         "ccsd" => ccsd,

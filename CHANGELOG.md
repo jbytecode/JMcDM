@@ -11,6 +11,7 @@
 - Implement Angular (Angle) method for determining weights
 - Implement D-CRITIC (Distance Correlation-based CRITIC) method for determining weights
 - Implement GMD-CRITIC (Gini's Mean Difference-based CRITIC) method for determining weights
+- Implement IQRBOW (InterQuartile Range-Based Objective Weighting) method for determining weights
 - Implement CRITIC-M (Modified CRITIC) method for determining weights. Add `Normalizations.reversedividebycolumnmaxnormalization`
 - Implement ROCOSD (RObustness, COrrelation and Standard Deviation) method for determining weights. The method is available if JuMP and HiGHS are loaded
 - Separate the documentation of the weighting methods from the MCDM methods. Add the missing documentation of `entropy` and update the package dependencies
