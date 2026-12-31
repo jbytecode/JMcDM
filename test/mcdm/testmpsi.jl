@@ -14,10 +14,9 @@
     @test sum(result.w) ≈ 1
 
     @test mpsi(MCDMSetting(decmat, [0.25, 0.25, 0.25, 0.25], fns)).w == result.w
-    @test mcdm(decmat, [0.25, 0.25, 0.25, 0.25], fns, MPSIMethod()).w == result.w
 
     custom = JMcDM.Normalizations.maxminrangenormalization
-    @test mcdm(decmat, [0.25, 0.25, 0.25, 0.25], fns, MPSIMethod(custom)).w ==
+    @test mpsi(MCDMSetting(decmat, [0.25, 0.25, 0.25, 0.25], fns), normalization = custom).w ==
           mpsi(decmat, fns, normalization = custom).w
 
     # Integer decision matrix

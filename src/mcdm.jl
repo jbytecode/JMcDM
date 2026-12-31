@@ -10,7 +10,11 @@
  - `method::MCDMMethod`: Preferred MCDMMethod.
  
 # Description 
-The method is one of the subtypes of MCDMMethod type. See examples.
+The method is one of the subtypes of MCDMMethod type that rank the alternatives. The weighting methods, 
+e.g. critic, merec, and lopcow, are not supported and an `ArgumentError` is thrown for them. The options of 
+the method, including the normalization function, are used in the calculations. See examples.
+
+The available methods are `ArasMethod`, `AROMANMethod`, `COBRAMethod`, `CocosoMethod`, `CodasMethod`, `CoprasMethod`, `EdasMethod`, `ElectreMethod`, `ERVDMethod`, `FucaMethod`, `GreyMethod`, `LMAWMethod`, `MabacMethod`, `MaircaMethod`, `MarcosMethod`, `MCRATMethod`, `MooraMethod`, `MoosraMethod`, `MULTIMOORAMethod`, `OCRAMethod`, `PIVMethod`, `PROBIDMethod`, `PrometheeMethod`, `PSIMethod`, `RAMSMethod`, `RAPSMethod`, `RATMIMethod`, `RAWECMethod`, `RimMethod`, `ROVMethod`, `SawMethod`, `SpotisMethod`, `SPROBIDMethod`, `SYAIMethod`, `TopsisMethod`, `VikorMethod`, `WaspasMethod`, `WEDBAMethod`, `WISPMethod`, `WPMMethod`.
 
 # Output 
 - `::MCDMResult`: An object derived from subtypes of MCDMResult type.
@@ -19,60 +23,6 @@ The method is one of the subtypes of MCDMMethod type. See examples.
 
 ```julia-repl
 
-julia> subtypes(MCDMMethod)
-50-element Vector{Any}:
- ArasMethod
- CCSDMethod
- CENTROIDOUSMethod
- COBRAMethod
- CocosoMethod
- CodasMethod
- CoprasMethod
- CRISUSMethod
- CriticMethod
- DCRITICMethod
- EdasMethod
- ElectreMethod
- GreyMethod
- ITARAMethod
- LMAWMethod
- LODECIMethod
- LOGSTAMethod
- LOPCOWMethod
- MabacMethod
- MaircaMethod
- MarcosMethod
- MAXCMethod
- MCRATMethod
- MERECMethod
- MooraMethod
- MoosraMethod
- MPSIMethod
- MULTIMOORAMethod
- OCRAMethod
- PIVMethod
- PROBIDMethod
- PrometheeMethod
- PSIMethod
- RAMSMethod
- RAPSMethod
- RATMIMethod
- RAWECMethod
- ROVMethod
- SawMethod
- SCIVMethod
- SPCMethod
- SPROBIDMethod
- SYAIMethod
- TopsisMethod
- VikorMethod
- WaspasMethod
- WEDBAMethod
- WENSLOMethod
- WISPMethod
- WPMMethod
-
-
 julia> # mcdm() for Topsis:
 julia> # mcdm(df, w, fns, TopsisMethod())
 
@@ -80,7 +30,7 @@ julia> # mcdm() for Saw:
 julia> # mcdm(df, w, fns, SawMethod())
 
 julia> # mcdm() with optional parameters:
-julia> # mcdm(df, w, fns, GreyMethod(0.6))
+julia> # mcdm(df, w, fns, GreyMethod(0.6, Normalizations.maxminrangenormalization))
 ```
 
 """
@@ -92,7 +42,7 @@ function mcdm(
 )::MCDMResult where {T1<:MCDMMethod,F<:Function}
 
     if method isa TopsisMethod
-        topsis(df, w, fns)
+        topsis(df, w, fns, normalization=method.normalization)
     elseif method isa FucaMethod
         fuca(df, w, fns)
     elseif method isa ERVDMethod
@@ -106,82 +56,54 @@ function mcdm(
             normalization=method.normalization,
         )
     elseif method isa MoosraMethod
-        moosra(df, w, fns)
+        moosra(df, w, fns, normalization=method.normalization)
     elseif method isa ElectreMethod
-        electre(df, w, fns)
+        electre(df, w, fns, normalization=method.normalization)
     elseif method isa ArasMethod
-        aras(df, w, fns)
+        aras(df, w, fns, normalization=method.normalization)
     elseif method isa AROMANMethod
         aroman(df, w, fns, beta=method.beta, lambda=method.lambda)
     elseif method isa CocosoMethod
-        cocoso(df, w, fns, lambda=method.lambda)
+        cocoso(df, w, fns, lambda=method.lambda, normalization=method.normalization)
     elseif method isa CodasMethod
-        codas(df, w, fns, tau=method.tau)
+        codas(df, w, fns, tau=method.tau, normalization=method.normalization)
     elseif method isa CoprasMethod
-        copras(df, w, fns)
+        copras(df, w, fns, normalization=method.normalization)
     elseif method isa ROVMethod
-        rov(df, w, fns)
+        rov(df, w, fns, normalization=method.normalization)
     elseif method isa EdasMethod
         edas(df, w, fns)
     elseif method isa GreyMethod
-        grey(df, w, fns, zeta=method.zeta)
+        grey(df, w, fns, zeta=method.zeta, normalization=method.normalization)
     elseif method isa MabacMethod
-        mabac(df, w, fns)
+        mabac(df, w, fns, normalization=method.normalization)
     elseif method isa MaircaMethod
-        mairca(df, w, fns)
+        mairca(df, w, fns, normalization=method.normalization)
     elseif method isa MooraMethod
         moora(df, w, fns, method=method.method, normalization=method.normalization)
     elseif method isa PrometheeMethod
         promethee(df, w, fns, method.pref, method.qs, method.ps)
     elseif method isa SawMethod
-        saw(df, w, fns)
+        saw(df, w, fns, normalization=method.normalization)
     elseif method isa VikorMethod
-        vikor(df, w, fns, v=method.v)
+        vikor(df, w, fns, v=method.v, normalization=method.normalization)
     elseif method isa WaspasMethod
-        waspas(df, w, fns, lambda=method.lambda)
+        waspas(df, w, fns, lambda=method.lambda, normalization=method.normalization)
     elseif method isa WPMMethod
-        wpm(df, w, fns)
+        wpm(df, w, fns, normalization=method.normalization)
     elseif method isa MarcosMethod
         marcos(df, w, fns)
     elseif method isa PSIMethod
         # psi method does not use weights
-        psi(df, fns)
-    elseif method isa MERECMethod
-        merec(df, fns)
-    elseif method isa LOPCOWMethod
-        lopcow(df, fns)
-    elseif method isa MPSIMethod
-        mpsi(df, fns, normalization=method.normalization)
-    elseif method isa LODECIMethod
-        lodeci(df, fns, normalization=method.normalization)
-    elseif method isa CCSDMethod
-        ccsd(df, fns, tol=method.tol, maxiter=method.maxiter, normalization=method.normalization)
-    elseif method isa DCRITICMethod
-        dcritic(df, fns, normalization=method.normalization)
-    elseif method isa ITARAMethod
-        itara(df, fns, thresholds=method.thresholds, p=method.p)
-    elseif method isa WENSLOMethod
-        wenslo(df, fns, normalization=method.normalization)
-    elseif method isa SPCMethod
-        spc(df, fns, normalization=method.normalization)
-    elseif method isa MAXCMethod
-        maxc(df, fns, normalization=method.normalization)
-    elseif method isa LOGSTAMethod
-        logsta(df, fns, normalization=method.normalization)
-    elseif method isa CRISUSMethod
-        crisus(df, fns, normalization=method.normalization)
-    elseif method isa CENTROIDOUSMethod
-        centroidous(df, fns, normalization=method.normalization)
-    elseif method isa SCIVMethod
-        sciv(df, fns, normalization=method.normalization)
+        psi(df, fns, normalization=method.normalization)
     elseif method isa MULTIMOORAMethod
         multimoora(df, w, fns, normalization=method.normalization)
     elseif method isa OCRAMethod
         ocra(df, w, fns)
     elseif method isa LMAWMethod
-        lmaw(df, w, fns)
+        lmaw(df, w, fns, normalization=method.normalization)
     elseif method isa PIVMethod
-        piv(df, w, fns)
+        piv(df, w, fns, normalization=method.normalization)
     elseif method isa WISPMethod
         wisp(df, w, fns, normalization=method.normalization)
     elseif method isa RAPSMethod
@@ -208,6 +130,8 @@ function mcdm(
         spotis(df, w, fns, lowerbounds=method.lowerbounds, upperbounds=method.upperbounds)
     elseif method isa RimMethod
         rim(df, w, method.ranges, method.referenceIdeals)
+    elseif method isa Union{CriticMethod,MERECMethod,LOPCOWMethod,MPSIMethod,LODECIMethod}
+        throw(ArgumentError("$(nameof(typeof(method))) determines the weights of the criteria and does not rank the alternatives. Call the function of the weighting method directly."))
     else
         error("Method is not defined")
     end
@@ -225,7 +149,7 @@ end
  - `method::MCDMMethod`: Preferred MCDMMethod. The default is TopsisMethod().
  
 # Description 
-The method is one of the subtypes of MCDMMethod type. See examples.
+The method is one of the subtypes of MCDMMethod type that rank the alternatives. See examples.
 
 # Output 
 - `::MCDMResult`: An object derived from subtypes of MCDMResult type.
@@ -240,7 +164,7 @@ julia> # mcdm() for Saw:
 julia> # mcdm(setting, SawMethod())
 
 julia> # mcdm() with optional parameters:
-julia> # mcdm(setting, GreyMethod(0.6))
+julia> # mcdm(setting, GreyMethod(0.6, Normalizations.maxminrangenormalization))
 ```
 
 """

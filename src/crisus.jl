@@ -1,17 +1,11 @@
 module CRISUS
 
-export crisus, CRISUSResult, CRISUSMethod
+export crisus, CRISUSResult
 
-import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..MCDMResult, ..MCDMSetting
 import ..Normalizations
 import ..Utilities
 
-
-struct CRISUSMethod <: MCDMMethod
-    normalization::G where {G<:Function}
-end
-
-CRISUSMethod() = CRISUSMethod(Normalizations.complementvectornormnormalization)
 
 struct CRISUSResult <: MCDMResult
     decisionMatrix::Matrix

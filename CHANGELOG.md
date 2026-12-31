@@ -1,5 +1,8 @@
 ### 0.8.9 (Upcoming release)
 
+- `mcdm` uses the normalization function of the method, e.g. `mcdm(df, w, fns, TopsisMethod(normalization))`. It was ignored and the default normalization was used for 18 ranking methods, so the results change if a different normalization is given
+- `normalization` is a keyword argument in `saw`, as documented and as in the other methods. It was a positional argument
+- `mcdm` works only with the methods that rank the alternatives. It throws an `ArgumentError` for the weighting methods `CriticMethod`, `MERECMethod`, `LOPCOWMethod`, `MPSIMethod`, and `LODECIMethod`. Call `critic`, `merec`, `lopcow`, `mpsi`, and `lodeci` directly
 - Implement CCSD (Correlation Coefficient and Standard Deviation) method for determining weights
 - Implement D-CRITIC (Distance Correlation-based CRITIC) method for determining weights
 - Implement ITARA (Indifference Threshold-based Attribute Ratio Analysis) method for determining weights

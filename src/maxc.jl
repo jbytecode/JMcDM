@@ -1,17 +1,11 @@
 module MAXC
 
-export maxc, MAXCResult, MAXCMethod
+export maxc, MAXCResult
 
-import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..MCDMResult, ..MCDMSetting
 import ..Normalizations
 import ..Utilities
 
-
-struct MAXCMethod <: MCDMMethod
-    normalization::G where {G<:Function}
-end
-
-MAXCMethod() = MAXCMethod(Normalizations.dividebycolumnsumnormalization)
 
 struct MAXCResult <: MCDMResult
     decisionMatrix::Matrix

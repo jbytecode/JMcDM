@@ -21,11 +21,9 @@
     @test sum(result.w) ≈ 1
 
     @test itara(MCDMSetting(decmat, w, fns), thresholds = thresholds).w == result.w
-    @test mcdm(decmat, w, fns, ITARAMethod(thresholds, 2)).w == result.w
 
     # All of the thresholds are zero by default
     @test itara(decmat, fns).w == itara(decmat, fns, thresholds = zeros(5)).w
-    @test mcdm(decmat, w, fns, ITARAMethod()).w == itara(decmat, fns).w
 
     # Weights calculated by hand: the exceeding differences are 1, 2 and 1, 1 with the column sums 8 and 10
     small = [1.0 2; 3 6; 4 2]

@@ -37,11 +37,10 @@
     @test sum(result.w) ≈ 1
 
     @test wenslo(MCDMSetting(decmat, w, fns)).w == result.w
-    @test mcdm(decmat, w, fns, WENSLOMethod()).w == result.w
 
     # Custom normalization
     custom = JMcDM.Normalizations.dividebycolumnmaxminnormalization
-    @test mcdm(decmat, w, fns, WENSLOMethod(custom)).w ==
+    @test wenslo(MCDMSetting(decmat, w, fns), normalization = custom).w ==
           wenslo(decmat, fns, normalization = custom).w
     @test wenslo(decmat, fns, normalization = custom).w != result.w
 

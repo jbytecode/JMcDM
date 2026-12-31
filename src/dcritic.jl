@@ -1,17 +1,11 @@
 module DCRITIC
 
-export dcritic, DCRITICResult, DCRITICMethod
+export dcritic, DCRITICResult
 
-import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..MCDMResult, ..MCDMSetting
 import ..Normalizations
 import ..Utilities
 
-
-struct DCRITICMethod <: MCDMMethod
-    normalization::G where {G<:Function}
-end
-
-DCRITICMethod() = DCRITICMethod(Normalizations.maxminrangenormalization)
 
 struct DCRITICResult <: MCDMResult
     decisionMatrix::Matrix

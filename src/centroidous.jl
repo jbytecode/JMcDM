@@ -1,17 +1,11 @@
 module CENTROIDOUS
 
-export centroidous, CENTROIDOUSResult, CENTROIDOUSMethod
+export centroidous, CENTROIDOUSResult
 
-import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..MCDMResult, ..MCDMSetting
 import ..Normalizations
 import ..Utilities
 
-
-struct CENTROIDOUSMethod <: MCDMMethod
-    normalization::G where {G<:Function}
-end
-
-CENTROIDOUSMethod() = CENTROIDOUSMethod(Normalizations.dividebycolumnsumnormalization)
 
 struct CENTROIDOUSResult <: MCDMResult
     decisionMatrix::Matrix

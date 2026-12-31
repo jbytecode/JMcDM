@@ -1,17 +1,10 @@
 module ITARA
 
-export itara, ITARAResult, ITARAMethod
+export itara, ITARAResult
 
-import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..MCDMResult, ..MCDMSetting
 import ..Utilities
 
-
-struct ITARAMethod <: MCDMMethod
-    thresholds::Union{Nothing,Vector}
-    p::Real
-end
-
-ITARAMethod() = ITARAMethod(nothing, 2)
 
 struct ITARAResult <: MCDMResult
     decisionMatrix::Matrix

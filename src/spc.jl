@@ -1,17 +1,11 @@
 module SPC
 
-export spc, SPCResult, SPCMethod
+export spc, SPCResult
 
-import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..MCDMResult, ..MCDMSetting
 import ..Normalizations
 import ..Utilities
 
-
-struct SPCMethod <: MCDMMethod
-    normalization::G where {G<:Function}
-end
-
-SPCMethod() = SPCMethod(Normalizations.nullnormalization)
 
 struct SPCResult <: MCDMResult
     decisionMatrix::Matrix
