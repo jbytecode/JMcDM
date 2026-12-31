@@ -115,7 +115,8 @@ the fourth alternative, which has the largest value on every criterion, gets the
 
 The options of the methods, e.g. the normalization functions, are used in the calculations. If a method is used more 
 than once with different options, the keys are numbered, e.g. "Topsis" and "Topsis2". The ranking methods that are 
-accepted by `mcdm` can be used, except `ElectreMethod`, which does not give a single score for each alternative.
+accepted by `mcdm` can be used, except `ElectreMethod` and `Electre1Method`, which do not give a single score for each 
+alternative.
 
 """
 function copeland(

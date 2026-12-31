@@ -152,6 +152,7 @@ The following methods use the judgments of the decision makers instead of a deci
 - EATWOS and EATWIOS (Efficiency Analysis Technique With Input and Output Satisficing)
 - EDAS (Evaluation based on Distance from Average Solution)
 - ELECTRE (Elimination and Choice Translating Reality)
+- ELECTRE I, II, and III
 - GRA (Grey Relational Analysis)
 - LMAW (Logarithm Methodology of Additive Weights)
 - MABAC (Multi-Attributive Border Approximation area Comparison)

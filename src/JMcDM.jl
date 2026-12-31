@@ -110,6 +110,10 @@ include("eatwios.jl")
 include("ervd.jl")
 include("vikor.jl")
 include("electre.jl")
+include("outranking.jl")
+include("electre1.jl")
+include("electre2.jl")
+include("electre3.jl")
 include("moora.jl")
 include("dematel.jl")
 include("ahp.jl")
@@ -237,6 +241,9 @@ import .CRITICM: criticm, CRITICMResult
 import .GMDCRITIC: gmdcritic, GMDCRITICResult
 import .IQRBOW: iqrbow, IQRBOWResult
 import .ELECTRE: electre, ElectreMethod, ElectreResult
+import .ELECTRE1: electre1, Electre1Method, Electre1Result
+import .ELECTRE2: electre2, Electre2Method, Electre2Result
+import .ELECTRE3: electre3, Electre3Method, Electre3Result
 import .DEMATEL: dematel, DematelResult
 import .Entropy: entropy, EntropyResult
 import .Gini: gini, GiniResult
@@ -319,6 +326,9 @@ export CoprasMethod
 export CriticMethod
 export EdasMethod
 export ElectreMethod
+export Electre1Method
+export Electre2Method
+export Electre3Method
 export GreyMethod
 export MabacMethod
 export MaircaMethod
@@ -379,6 +389,9 @@ export EATWIOSResult
 export ERVDResult
 export VikorResult
 export ElectreResult
+export Electre1Result
+export Electre2Result
+export Electre3Result
 export MooraResult
 export AHPConsistencyResult
 export AHPResult
@@ -492,6 +505,7 @@ export eatwios
 export ervd
 export vikor
 export electre
+export electre1, electre2, electre3
 export moora
 export dematel
 export ahp_RI, ahp_consistency, ahp
