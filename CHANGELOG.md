@@ -24,6 +24,8 @@
 - Implement PIPRECIA-S (Simplified PIvot Pairwise RElative Criteria Importance Assessment) method for determining subjective weights
 - Implement SIWEC (SImple WEight Calculation) method for determining subjective weights
 - Implement RANCOM (RANking COMparison) method for determining subjective weights
+- Implement ORESTE (Organisation, Rangement Et Synthèse De Données Relationnelles) method for ranking the alternatives
+- Implement EATWIOS (Efficiency Analysis Technique With Input and Output Satisficing) method, which includes EATWOS, for ranking the alternatives
 - Add `Normalizations.complementvectornormnormalization` and `Normalizations.logarithmicnormalization`
 - Fix the NaN weights of `critic`, `sd`, and `lopcow` for the constant criteria. A constant criterion has no weight and does not affect the others. The weights are equal in these methods, `gini`, and `merec` if none of the criteria varies
 - Fix the NaN weights of `entropy` for the criteria with zero values, which also affected `idocriw`

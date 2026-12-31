@@ -274,6 +274,16 @@ JMcDM.lopcow
 JMcDM.ocra
 ```
 
+## ORESTE
+```@docs
+JMcDM.oreste
+```
+
+## EATWOS and EATWIOS
+```@docs
+JMcDM.eatwios
+```
+
 ## TODIM
 ```@docs
 JMcDM.todim
