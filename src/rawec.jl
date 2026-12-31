@@ -1,6 +1,7 @@
 module RAWEC
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 import ..Normalizations
 import ..Utilities
 
@@ -137,6 +138,11 @@ function rawec(
         normalization = normalization,
         inversenormalization = inversenormalization,
     )
+end
+
+
+function mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::RAWECMethod) where {F<:Function}
+    rawec(df, w, fns, normalization = method.normalization, inversenormalization = method.inversenormalization)
 end
 
 end # end of module RAWEC

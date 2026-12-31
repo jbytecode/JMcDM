@@ -1,6 +1,7 @@
 module FUCA
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm, ..lowerisbetter
 using ..Utilities: rowsums, unitize, weightise
 
 export fuca, FucaMethod, FUCAResult
@@ -115,5 +116,11 @@ Apply FUCA (Faire Un Choix Adéquat) to an `MCDMSetting`.
 function fuca(setting::MCDMSetting)::FUCAResult
     return fuca(setting.df, setting.weights, setting.fns)
 end
+
+
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::FucaMethod) where {F<:Function} =
+    fuca(df, w, fns)
+
+lowerisbetter(::FucaMethod) = true
 
 end # module FUCA

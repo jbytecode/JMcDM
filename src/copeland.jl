@@ -3,38 +3,8 @@ module Copeland
 export copeland
 
 
-import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
-import ..Topsis: TopsisMethod, TopsisResult, topsis
-import ..ARAS: ArasMethod, ARASResult, aras
-import ..COCOSO: CocosoMethod, cocoso
-import ..CODAS: CodasMethod, codas
-import ..COPRAS: CoprasMethod, copras
-import ..EDAS: EdasMethod, edas
-import ..MABAC: MabacMethod, mabac
-import ..MAIRCA: MaircaMethod, mairca
-import ..MARCOS: MarcosMethod, marcos
-import ..MOORA: MooraMethod, moora
-import ..MOOSRA: MoosraMethod, moosra
-import ..PIV: PIVMethod, piv
-import ..PSI: PSIMethod, psi
-import ..ROV: ROVMethod, rov
-import ..SAW: SawMethod, saw
-import ..VIKOR: VikorMethod, vikor
-import ..WASPAS: WaspasMethod, waspas
-import ..WPM: WPMMethod, wpm
-import ..RAM: RAMMethod, ram
-import ..WISP: WISPMethod, wisp
-import ..RAPS: RAPSMethod, raps
-import ..MCRAT: MCRATMethod, mcrat
-import ..COBRA: COBRAMethod, cobra
-import ..RAWEC: RAWECMethod, rawec
-import ..RAMS: RAMSMethod, rams
-import ..RATMI: RATMIMethod, ratmi
-import ..SYAI: SYAIMethod, syai
-import ..PROBID: PROBIDMethod, probid
-import ..SPROBID: SPROBIDMethod, sprobid
-import ..WEDBA: WEDBAMethod, wedba
-import ..MULTIMOORA: MULTIMOORAMethod, multimoora
+import ..MCDMMethod
+import ..mcdm, ..alternativeranks
 
 
 
@@ -143,6 +113,10 @@ julia> result["Copeland"]
 The result holds the ranks given by each method (rank 1 is the best) and the Copeland scores;
 the fourth alternative, which has the largest value on every criterion, gets the highest score.
 
+The options of the methods, e.g. the normalization functions, are used in the calculations. If a method is used more 
+than once with different options, the keys are numbered, e.g. "Topsis" and "Topsis2". The ranking methods that are 
+accepted by `mcdm` can be used, except `ElectreMethod`, which does not give a single score for each alternative.
+
 """
 function copeland(
     df::Matrix,
@@ -150,103 +124,25 @@ function copeland(
     fns::Vector,
     methods::Vector{T},
 ) where {T<:MCDMMethod}
-    nmethods = length(methods)
-    ncases, _ = size(df)
-    scoresmat = zeros(Int64, (ncases, nmethods))
-    dictt = Dict()
+    scoresmat = zeros(Int64, (size(df, 1), length(methods)))
+    resultdict = Dict()
 
-    for i = 1:nmethods
-        if methods[i] isa TopsisMethod
-            dictt["Topsis"] = topsis(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
-        elseif methods[i] isa ArasMethod
-            dictt["Aras"] = aras(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
-        elseif methods[i] isa CocosoMethod
-            dictt["Cocoso"] = cocoso(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
-        elseif methods[i] isa CodasMethod
-            dictt["Codas"] = codas(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
-        elseif methods[i] isa CoprasMethod
-            dictt["Copras"] = copras(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
-        elseif methods[i] isa EdasMethod
-            dictt["Edas"] = edas(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
-        elseif methods[i] isa MabacMethod
-            dictt["Mabac"] = mabac(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
-        elseif methods[i] isa MaircaMethod
-            dictt["Mairca"] = mairca(df, w, fns).scores |> x -> sortperm(x) |> invperm
-        elseif methods[i] isa MarcosMethod
-            dictt["Marcos"] = marcos(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
-        elseif methods[i] isa MooraMethod
-            result = moora(df, w, fns, method = methods[i].method, normalization = methods[i].normalization)
-            # Larger is better for the ratio scores, smaller for the reference scores
-            dictt["Moora"] = sortperm(result.scores, rev = result.mooraType == :ratio) |> invperm
-        elseif methods[i] isa MoosraMethod
-            dictt["Moosra"] = moosra(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
-        elseif methods[i] isa PIVMethod
-            dictt["Piv"] = piv(df, w, fns).scores |> x -> sortperm(x) |> invperm
-        elseif methods[i] isa PSIMethod
-            dictt["Psi"] = psi(df, fns).scores |> x -> sortperm(x, rev = true) |> invperm
-        elseif methods[i] isa ROVMethod
-            dictt["Rov"] = rov(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
-        elseif methods[i] isa SawMethod
-            dictt["Saw"] = saw(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
-        elseif methods[i] isa VikorMethod
-            dictt["Vikor"] = vikor(df, w, fns).scores |> x -> sortperm(x) |> invperm
-        elseif methods[i] isa WaspasMethod
-            dictt["Waspas"] = waspas(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
-        elseif methods[i] isa WPMMethod
-            dictt["Wpm"] = wpm(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm
-        elseif methods[i] isa RAMMethod
-            dictt["Ram"] = ram(df, w, fns).scores |> x -> sortperm(x, rev = true) |> invperm 
-        elseif methods[i] isa WISPMethod
-            result = wisp(df, w, fns, normalization = methods[i].normalization)
-            dictt["Wisp"] = result.scores |> x -> sortperm(x, rev = true) |> invperm
-        elseif methods[i] isa RAPSMethod
-            result = raps(df, w, fns, normalization = methods[i].normalization)
-            dictt["Raps"] = result.scores |> x -> sortperm(x, rev = true) |> invperm
-        elseif methods[i] isa MCRATMethod
-            result = mcrat(df, w, fns, normalization = methods[i].normalization)
-            dictt["Mcrat"] = result.scores |> x -> sortperm(x, rev = true) |> invperm
-        elseif methods[i] isa COBRAMethod
-            result = cobra(df, w, fns, normalization = methods[i].normalization)
-            dictt["Cobra"] = result.scores |> x -> sortperm(x) |> invperm
-        elseif methods[i] isa RAWECMethod
-            result = rawec(df, w, fns, normalization = methods[i].normalization, inversenormalization = methods[i].inversenormalization)
-            dictt["Rawec"] = result.scores |> x -> sortperm(x, rev = true) |> invperm
-        elseif methods[i] isa RAMSMethod
-            result = rams(df, w, fns, normalization = methods[i].normalization)
-            dictt["Rams"] = result.scores |> x -> sortperm(x, rev = true) |> invperm
-        elseif methods[i] isa RATMIMethod
-            result = ratmi(df, w, fns, normalization = methods[i].normalization, v = methods[i].v)
-            dictt["Ratmi"] = result.scores |> x -> sortperm(x, rev = true) |> invperm
-        elseif methods[i] isa SYAIMethod
-            result = syai(df, w, fns, normalization = methods[i].normalization, beta = methods[i].beta)
-            dictt["Syai"] = result.scores |> x -> sortperm(x, rev = true) |> invperm
-        elseif methods[i] isa PROBIDMethod
-            result = probid(df, w, fns, normalization = methods[i].normalization)
-            dictt["Probid"] = result.scores |> x -> sortperm(x, rev = true) |> invperm
-        elseif methods[i] isa SPROBIDMethod
-            result = sprobid(df, w, fns, normalization = methods[i].normalization)
-            dictt["Sprobid"] = result.scores |> x -> sortperm(x, rev = true) |> invperm
-        elseif methods[i] isa WEDBAMethod
-            result = wedba(df, w, fns, normalization = methods[i].normalization)
-            dictt["Wedba"] = result.scores |> x -> sortperm(x, rev = true) |> invperm
-        elseif methods[i] isa MULTIMOORAMethod
-            # The ranking of MULTIMOORA already holds the ranks of the alternatives
-            dictt["Multimoora"] = multimoora(df, w, fns, normalization = methods[i].normalization).ranking
-        else
-            error("Method not implemented")
+    for (i, method) in enumerate(methods)
+        ranks = alternativeranks(method, mcdm(df, w, fns, method))
+        scoresmat[:, i] = ranks
+
+        # For example, Topsis for TopsisMethod. The same method can be used more than once with different options.
+        name = replace(string(nameof(typeof(method))), "Method" => "") |> lowercase |> uppercasefirst
+        key = name
+        repeated = 1
+        while haskey(resultdict, key)
+            repeated += 1
+            key = "$name$repeated"
         end
+        resultdict[key] = ranks
     end
 
-    i = 1
-    names = []
-    resultdict = dictt
-    for (k, v) in dictt
-        scoresmat[:, i] = v
-        append!(names, k)
-        i += 1
-    end
-    allresult = copeland(scoresmat)
-    resultdict["Copeland"] = allresult
+    resultdict["Copeland"] = copeland(scoresmat)
 
     return resultdict
 end

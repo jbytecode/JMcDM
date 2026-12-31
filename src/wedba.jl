@@ -1,6 +1,7 @@
 module WEDBA
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 import ..Normalizations
 import ..Utilities
 
@@ -149,5 +150,9 @@ function wedba(
 )::WEDBAResult where {G<:Function}
     wedba(setting.df, setting.weights, setting.fns, normalization = normalization)
 end
+
+
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::WEDBAMethod) where {F<:Function} =
+    wedba(df, w, fns, normalization = method.normalization)
 
 end # end of module WEDBA

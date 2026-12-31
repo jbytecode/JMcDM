@@ -3,6 +3,7 @@ module OCRA
 export ocra, OCRAResult, OCRAMethod
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 
 using ..Utilities
 
@@ -151,4 +152,8 @@ function ocra(setting::MCDMSetting)::OCRAResult
     ocra(setting.df, setting.weights, setting.fns)
 end
 
-end # end of module OCRA 
+
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::OCRAMethod) where {F<:Function} =
+    ocra(df, w, fns)
+
+end # end of module OCRA

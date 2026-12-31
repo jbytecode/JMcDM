@@ -3,6 +3,7 @@ module ROV
 export rov, ROVMethod, ROVResult
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 import ..Normalizations
 
 using ..Utilities
@@ -118,4 +119,7 @@ function rov(setting::MCDMSetting)::ROVResult
 end
 
 
-end # end of module ROV 
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::ROVMethod) where {F<:Function} =
+    rov(df, w, fns, normalization = method.normalization)
+
+end # end of module ROV

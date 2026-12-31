@@ -3,6 +3,7 @@ module MOOSRA
 export moosra, MoosraMethod, MoosraResult
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 import ..Normalizations
 
 using ..Utilities
@@ -136,4 +137,8 @@ function moosra(setting::MCDMSetting)::MoosraResult
     moosra(setting.df, setting.weights, setting.fns)
 end
 
-end # end of module MOOSRA 
+
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::MoosraMethod) where {F<:Function} =
+    moosra(df, w, fns, normalization = method.normalization)
+
+end # end of module MOOSRA

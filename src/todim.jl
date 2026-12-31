@@ -1,5 +1,6 @@
 module TODIM
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 import ..Normalizations
 
 export TODIMMethod, TODIMResult, todim
@@ -257,5 +258,9 @@ function todim(
         ranked, 
         bestIndex)
 end
+
+
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::TODIMMethod) where {F<:Function} =
+    todim(df, w, fns)
 
 end # module Todim

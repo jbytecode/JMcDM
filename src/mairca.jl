@@ -3,6 +3,7 @@ module MAIRCA
 export mairca, MaircaMethod, MAIRCAResult
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm, ..lowerisbetter
 import ..Normalizations
 
 using ..Utilities
@@ -143,6 +144,9 @@ function mairca(setting::MCDMSetting)::MAIRCAResult
 end
 
 
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::MaircaMethod) where {F<:Function} =
+    mairca(df, w, fns, normalization = method.normalization)
 
+lowerisbetter(::MaircaMethod) = true
 
-end # end of module MAIRCA 
+end # end of module MAIRCA

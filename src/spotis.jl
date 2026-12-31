@@ -2,6 +2,7 @@ module SPOTIS
 
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm, ..lowerisbetter
 import ..Normalizations
 
 using ..Utilities: weightise, colmins, colmaxs, rowsums, unitize
@@ -135,6 +136,9 @@ function spotis(
 end
 
 
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::SpotisMethod) where {F<:Function} =
+    spotis(df, w, fns, lowerbounds = method.lowerbounds, upperbounds = method.upperbounds)
 
+lowerisbetter(::SpotisMethod) = true
 
 end # end of module SPOTIS

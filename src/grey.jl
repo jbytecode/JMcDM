@@ -4,6 +4,7 @@ export grey, GreyResult, GreyMethod
 
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 import ..Normalizations
 
 using ..Utilities
@@ -203,6 +204,7 @@ function grey(setting::MCDMSetting; zeta::Float64 = 0.5)::GreyResult
 end
 
 
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::GreyMethod) where {F<:Function} =
+    grey(df, w, fns, zeta = method.zeta, normalization = method.normalization)
 
-
-end # end of module GREY 
+end # end of module GREY

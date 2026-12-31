@@ -4,6 +4,7 @@ module LMAW
 export lmaw, LMAWResult, LMAWMethod
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 import ..Normalizations 
 
 using ..Utilities
@@ -144,4 +145,8 @@ function lmaw(setting::MCDMSetting)::LMAWResult
     lmaw(setting.df, setting.weights, setting.fns)
 end
 
-end # end of module LMAW 
+
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::LMAWMethod) where {F<:Function} =
+    lmaw(df, w, fns, normalization = method.normalization)
+
+end # end of module LMAW

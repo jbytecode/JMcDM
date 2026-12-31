@@ -1,6 +1,7 @@
 module COBRA
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm, ..lowerisbetter
 import ..Normalizations
 import ..Utilities
 
@@ -162,5 +163,11 @@ function cobra(
 )::COBRAResult where {G<:Function}
     cobra(setting.df, setting.weights, setting.fns, normalization = normalization)
 end
+
+
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::COBRAMethod) where {F<:Function} =
+    cobra(df, w, fns, normalization = method.normalization)
+
+lowerisbetter(::COBRAMethod) = true
 
 end # end of module COBRA

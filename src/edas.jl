@@ -3,6 +3,7 @@ module EDAS
 export edas, EdasMethod, EDASResult
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 
 import ..Utilities: weightise
 
@@ -182,6 +183,7 @@ function edas(setting::MCDMSetting)::EDASResult
 end
 
 
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::EdasMethod) where {F<:Function} =
+    edas(df, w, fns)
 
-
-end # end of module EDAS 
+end # end of module EDAS

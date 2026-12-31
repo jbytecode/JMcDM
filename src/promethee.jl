@@ -5,6 +5,7 @@ export prometLevel, prometLinear, prometQuasi, prometUShape
 export prometVShape
 
 import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..mcdm
 using ..Utilities
 
 
@@ -226,5 +227,7 @@ function promethee(
 end
 
 
+mcdm(df::Matrix, w::Array{Float64,1}, fns::Array{F,1}, method::PrometheeMethod) where {F<:Function} =
+    promethee(df, w, fns, method.pref, method.qs, method.ps)
 
 end # end of module PROMETHEE
