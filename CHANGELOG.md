@@ -7,6 +7,9 @@
 - Implement REGIME method with cardinal weights
 - Implement ROC (Rank Order Centroid), RRW (Rank Reciprocal Weighting), and RSW (Rank Sum Weighting) methods for determining subjective weights from the ranks of the criteria
 - Implement MACBETH (Measuring Attractiveness by a Categorical Based Evaluation TecHnique) method for quantitative data. The scales and the weights are not derived from the categorical judgments
+- `promethee` also returns the positive and negative flows, and the partial ranking of PROMETHEE I in `relations`
+- `promethee` normalizes the weights as documented. The scores change if the sum of the weights is not 1, the ranking does not
+- Implement FlowSort method, which assigns the alternatives to ordered categories using limiting or central profiles
 
 ### 0.9.0
 
