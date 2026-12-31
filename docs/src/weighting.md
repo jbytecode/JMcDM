@@ -186,6 +186,21 @@ JMcDM.piprecias
 JMcDM.rancom
 ```
 
+### ROC
+```@docs
+JMcDM.roc
+```
+
+### RRW
+```@docs
+JMcDM.rrw
+```
+
+### RSW
+```@docs
+JMcDM.rsw
+```
+
 ### SIWEC
 ```@docs
 JMcDM.siwec

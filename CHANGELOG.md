@@ -5,6 +5,8 @@
 - Implement MARA (Magnitude of the Area for the Ranking of Alternatives) method
 - Implement RAFSI (Ranking of Alternatives through Functional mapping of criterion sub-intervals into a Single Interval) method
 - Implement REGIME method with cardinal weights
+- Implement ROC (Rank Order Centroid), RRW (Rank Reciprocal Weighting), and RSW (Rank Sum Weighting) methods for determining subjective weights from the ranks of the criteria
+- Implement MACBETH (Measuring Attractiveness by a Categorical Based Evaluation TecHnique) method for quantitative data. The scales and the weights are not derived from the categorical judgments
 
 ### 0.9.0
 

@@ -158,12 +158,44 @@
         @test_throws ArgumentError rancom(Int[])
     end
 
+    @testset "ROC, RRW, and RSW" begin
+        # The formulas for four criteria, calculated by hand
+        expected = [
+            (roc, ROCResult, [25 / 48, 13 / 48, 7 / 48, 3 / 48]),
+            (rrw, RRWResult, [12, 6, 4, 3] ./ 25),
+            (rsw, RSWResult, [4, 3, 2, 1] ./ 10),
+        ]
+        for (method, resulttype, w) in expected
+            result = method([1, 2, 3, 4])
+            @test result isa resulttype
+            @test result.w ≈ w
+
+            # The weights are in the order of the criteria
+            @test method([2, 1, 4, 3]).w ≈ w[[2, 1, 4, 3]]
+            @test method([3, 1, 2, 4]).w ≈ w[[3, 1, 2, 4]]
+
+            # The criteria with the same rank share the weights of their positions
+            tied = [w[1], (w[2] + w[3]) / 2, (w[2] + w[3]) / 2, w[4]]
+            @test method([1, 2, 2, 4]).w ≈ tied
+            @test method([1, 2, 2, 3]).w ≈ tied
+            @test method([1, 2.5, 2.5, 4]).w ≈ tied
+            @test method([5, 5, 5]).w ≈ fill(1 / 3, 3)
+
+            for m in 1:10
+                @test sum(method(collect(1:m)).w) ≈ 1
+            end
+            @test_throws ArgumentError method(Int[])
+            @test_throws ArgumentError method([1, NaN])
+        end
+    end
+
     @testset "Weights in a ranking method" begin
         df = [21.0 5 3; 14 9 8; 17 2 5]
         fns = [maximum, minimum, maximum]
         for result in [
             fucom([1, 2, 3]), lbwa([1, 1, 2], [0, 1, 1]), swara([0, 0.2, 0.3]),
             piprecias([1, 0.9, 1.2]), siwec([5 7 9; 4 8 8]), rancom([2, 1, 3]),
+            roc([2, 1, 3]), rrw([2, 1, 3]), rsw([2, 1, 3]),
         ]
             @test topsis(df, result.w, fns).bestIndex in 1:3
         end

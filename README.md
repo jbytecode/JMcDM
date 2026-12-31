@@ -132,6 +132,9 @@ The following methods use the judgments of the decision makers instead of a deci
 - LBWA (Level Based Weight Assessment)
 - PIPRECIA-S (Simplified PIvot Pairwise RElative Criteria Importance Assessment)
 - RANCOM (RANking COMparison)
+- ROC (Rank Order Centroid)
+- RRW (Rank Reciprocal Weighting)
+- RSW (Rank Sum Weighting)
 - SIWEC (SImple WEight Calculation)
 - SWARA (Step-wise Weight Assessment Ratio Analysis)
 
@@ -193,6 +196,7 @@ The following methods use the judgments of the decision makers instead of a deci
 - MARA (Magnitude of the Area for the Ranking of Alternatives)
 - RAFSI (Ranking of Alternatives through Functional mapping of criterion sub-intervals into a Single Interval)
 - REGIME
+- MACBETH (Measuring Attractiveness by a Categorical Based Evaluation TecHnique) with quantitative data
 
 ### Fuzzy MCDM Tools
 
