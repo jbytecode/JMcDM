@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Weighting Methods · JMcDM: Julia package for multiple-criteria decision making</title><meta name="title" content="Weighting Methods · JMcDM: Julia package for multiple-criteria decision making"/><meta property="og:title" content="Weighting Methods · JMcDM: Julia package for multiple-criteria decision making"/><meta property="twitter:title" content="Weighting Methods · JMcDM: Julia package for multiple-criteria decision making"/><meta name="description" content="Documentation for JMcDM: Julia package for multiple-criteria decision making."/><meta property="og:description" content="Documentation for JMcDM: Julia package for multiple-criteria decision making."/><meta property="twitter:description" content="Documentation for JMcDM: Julia package for multiple-criteria decision making."/><script data-outdated-warner src="../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL=".."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../assets/documenter.js"></script><script src="../search_index.js"></script><script src="../siteinfo.js"></script><script src="../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../mcdms/">JMcDM: Julia package for multiple-criteria decision making</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../mcdms/">MCDM Methods</a></li><li class="is-active"><a class="tocitem" href>Weighting Methods</a><ul class="internal"><li><a class="tocitem" href="#Objective-Methods"><span>Objective Methods</span></a></li><li><a class="tocitem" href="#Subjective-Methods"><span>Subjective Methods</span></a></li></ul></li><li><a class="tocitem" href="../normalizations/">Normalization Methods</a></li><li><a class="tocitem" href="../game/">Game Solver</a></li><li><a class="tocitem" href="../dataenvelop/">Data Envelopment</a></li><li><a class="tocitem" href="../scdm/">SCDM</a></li><li><a class="tocitem" href="../utility/">Utility</a></li><li><a class="tocitem" href="../greynumbers/">Grey Numbers</a></li><li><a class="tocitem" href="../fuzzy/">Fuzzy Methods</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li class="is-active"><a href>Weighting Methods</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Weighting Methods</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/jbytecode/JMcDM" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/jbytecode/JMcDM/blob/main/docs/src/weighting.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Weighting-Methods"><a class="docs-heading-anchor" href="#Weighting-Methods">Weighting Methods</a><a id="Weighting-Methods-1"></a><a class="docs-heading-anchor-permalink" href="#Weighting-Methods" title="Permalink"></a></h1><p>The methods in this page determine the weights of the criteria. The weights are in the field <code>w</code> of the result and can be  passed to one of the <a href="../mcdms/#MCDM-Methods">MCDM Methods</a>:</p><pre><code class="language-julia hljs">using JMcDM
+
+decisionMat = [250.0 16 12 5; 200 16 8 3; 300 32 16 4; 275 32 8 4; 225 16 16 2]
+fns = [minimum, maximum, maximum, maximum]
+
+w = critic(decisionMat, fns).w
+
+result = topsis(decisionMat, w, fns)
+result.scores</code></pre><p><a href="../mcdms/#SECA">SECA</a> and <a href="../mcdms/#PSI">PSI</a> also determine the weights, but they are in the page of the MCDM methods because they rank the  alternatives.</p><h2 id="Objective-Methods"><a class="docs-heading-anchor" href="#Objective-Methods">Objective Methods</a><a id="Objective-Methods-1"></a><a class="docs-heading-anchor-permalink" href="#Objective-Methods" title="Permalink"></a></h2><p>The objective methods calculate the weights from the decision matrix.</p><h3 id="Angular"><a class="docs-heading-anchor" href="#Angular">Angular</a><a id="Angular-1"></a><a class="docs-heading-anchor-permalink" href="#Angular" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.ANGULAR.angular"><a class="docstring-binding" href="#JMcDM.ANGULAR.angular"><code>JMcDM.ANGULAR.angular</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">angular(decisionMat, fns; normalization)</code></pre><p>Apply Angular (Angle) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>decisionMat::Matrix</code>: n × m matrix of objective values for n alternatives and m criteria </li><li><code>fns::Array{&lt;:Function, 1}</code>: m-vector of functions. The weights do not depend on the directions for the default  normalization.</li><li><code>normalization{&lt;:Function}</code>: Optional normalization function. The default is  <code>Normalizations.dividebycolumnsumnormalization</code>.</li></ul><p><strong>Description</strong></p><p>angular() applies the Angular method to calculate objective weights using a decision matrix with   n alternatives subject to m criteria. The weight of a criterion is proportional to the angle between the vector of its  normalized values and a reference vector with equal values. The angle is the arc tangent of the coefficient of variation,  so a criterion with a higher relative dispersion gets a higher weight. A constant criterion has no weight. The weights  are equal if none of the criteria varies.</p><p>The function is not named as <code>angle</code>, since Julia has a function with the same name for the complex numbers.</p><p><strong>Output</strong></p><ul><li><code>::AngularResult</code>: AngularResult object that holds multiple outputs including weights.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">julia&gt; decisionMat = [30 30 38 29; 19 54 86 29; 19 15 85 28.9; 68 70 60 29];
+
+julia&gt; fns = [maximum, maximum, maximum, maximum];
+
+julia&gt; result = angular(decisionMat, fns);
+
+julia&gt; round.(result.w, digits = 4)
+4-element Vector{Float64}:
+ 0.415
+ 0.3612
+ 0.2227
+ 0.0012</code></pre><p><strong>References</strong></p><p>Shuai, Dong, et al. &quot;A new angular method to determine the objective weights.&quot; 2012 24th Chinese Control and  Decision Conference (CCDC). IEEE, 2012. 3889-3892. https://doi.org/10.1109/CCDC.2012.6244621</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/angular.jl#L16-L59">source</a></section><section><div><pre><code class="language-julia hljs">angular(setting; normalization)</code></pre><p>Apply Angular (Angle) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>setting::MCDMSetting</code>: MCDMSetting object. </li><li><code>normalization{&lt;:Function}</code>: Optional normalization function.</li></ul><p><strong>Output</strong></p><ul><li><code>::AngularResult</code>: AngularResult object that holds multiple outputs including weights.</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/angular.jl#L81-L92">source</a></section></details></article><h3 id="CCSD"><a class="docs-heading-anchor" href="#CCSD">CCSD</a><a id="CCSD-1"></a><a class="docs-heading-anchor-permalink" href="#CCSD" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.CCSD.ccsd"><a class="docstring-binding" href="#JMcDM.CCSD.ccsd"><code>JMcDM.CCSD.ccsd</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">ccsd(decisionMat, fns; tol, maxiter, normalization)</code></pre><p>Apply CCSD (Correlation Coefficient and Standard Deviation) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>decisionMat::Matrix</code>: n × m matrix of objective values for n alternatives and m criteria </li><li><code>fns::Array{&lt;:Function, 1}</code>: m-vector of functions, either maximum or minimum for the default normalization.</li><li><code>tol</code>: The iterations stop when none of the weights would change more than this value. The default is 1e-10.</li><li><code>maxiter::Int</code>: Maximum number of iterations. The default is 1000. A warning is given if it is reached.</li><li><code>normalization{&lt;:Function}</code>: Optional normalization function. The default is  <code>Normalizations.maxminrangenormalization</code>.</li></ul><p><strong>Description</strong></p><p>ccsd() applies the CCSD method to calculate objective weights using a decision matrix with   n alternatives subject to m criteria which are supposed to be either maximized or minimized. The weight of a criterion is proportional to σ * sqrt(1 - R), where σ is the standard deviation of its normalized  values and R is the correlation between these values and the overall scores of the alternatives calculated without  the criterion. Since the scores depend on the weights, the nonlinear system is solved by averaged fixed-point iterations  that start with the equal weights. The iterations may not converge if there are only two or three alternatives, since  the correlations are not informative in this case. A constant criterion has no weight. The weights are equal if none of the criteria varies.</p><p><strong>Output</strong></p><ul><li><code>::CCSDResult</code>: CCSDResult object that holds multiple outputs including weights.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">julia&gt; decisionMat = [
+            660 1000 1600 18 1200
+            800 1000 1600 24 900
+            980 1000 2500 24 900
+            920 1500 1600 24 900
+           1380 1500 1500 24 1150
+           1230 1000 1600 24 1150
+            680 1500 1600 18 1100
+            960 2000 1600 12 1150
+       ];
+
+julia&gt; fns = [minimum, maximum, maximum, maximum, maximum];
+
+julia&gt; result = ccsd(decisionMat, fns);
+
+julia&gt; round.(result.w, digits = 4)
+5-element Vector{Float64}:
+ 0.1833
+ 0.1942
+ 0.1707
+ 0.2114
+ 0.2405</code></pre><p><strong>References</strong></p><p>Wang, Ying-Ming, and Ying Luo. &quot;Integration of correlations with standard deviations for determining attribute  weights in multiple attribute decision making.&quot; Mathematical and Computer Modelling 51.1-2 (2010): 1-12.  https://doi.org/10.1016/j.mcm.2009.07.016</p><p>Ulutaş, Alptekin, et al. &quot;Development of a novel integrated CCSD-ITARA-MARCOS decision-making approach for  stackers selection in a logistics system.&quot; Mathematics 8.10 (2020): 1672. https://doi.org/10.3390/math8101672</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/ccsd.jl#L16-L74">source</a></section><section><div><pre><code class="language-julia hljs">ccsd(setting; tol, maxiter, normalization)</code></pre><p>Apply CCSD (Correlation Coefficient and Standard Deviation) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>setting::MCDMSetting</code>: MCDMSetting object. </li><li><code>tol</code>: The iterations stop when none of the weights would change more than this value. The default is 1e-10.</li><li><code>maxiter::Int</code>: Maximum number of iterations. The default is 1000. A warning is given if it is reached.</li><li><code>normalization{&lt;:Function}</code>: Optional normalization function.</li></ul><p><strong>Output</strong></p><ul><li><code>::CCSDResult</code>: CCSDResult object that holds multiple outputs including weights.</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/ccsd.jl#L112-L125">source</a></section></details></article><h3 id="Centroidous"><a class="docs-heading-anchor" href="#Centroidous">Centroidous</a><a id="Centroidous-1"></a><a class="docs-heading-anchor-permalink" href="#Centroidous" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.CENTROIDOUS.centroidous"><a class="docstring-binding" href="#JMcDM.CENTROIDOUS.centroidous"><code>JMcDM.CENTROIDOUS.centroidous</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">centroidous(decisionMat, fns; normalization)</code></pre><p>Apply Centroidous method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>decisionMat::Matrix</code>: n × m matrix of objective values for n alternatives and m criteria </li><li><code>fns::Array{&lt;:Function, 1}</code>: m-vector of functions, either maximum or minimum for the default normalization.</li><li><code>normalization{&lt;:Function}</code>: Optional normalization function. The default is  <code>Normalizations.dividebycolumnsumnormalization</code>.</li></ul><p><strong>Description</strong></p><p>centroidous() applies the Centroidous method to calculate objective weights using a decision matrix with   n alternatives subject to m criteria. The center of the criteria is the mean of the normalized columns. The weight of  a criterion is inversely proportional to its Euclidean distance from the center. Unlike many objective methods,  a criterion that is similar to the others gets a higher weight, and a constant criterion has a nonzero weight.  If some of the criteria coincide with the center, the weights are shared equally by these criteria.</p><p><strong>Output</strong></p><ul><li><code>::CENTROIDOUSResult</code>: CENTROIDOUSResult object that holds multiple outputs including weights.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">julia&gt; decisionMat = [
+           1498.84 512 12 5000 11.59 12 200 50
+           1099.00 256 12 4900 10.65 12  50 10
+            698.92 128  8 4500  7.10 10  50 12
+            718.84 128  8 3900  8.16 12  50 10
+            529.00 256  8 5000  4.75 32  50 12
+            368.92 128  8 5000  4.40 32  50 12
+            158.92  64  4 5000  4.30 13  50  2
+       ];
+
+julia&gt; fns = [minimum, maximum, maximum, maximum, maximum, maximum, maximum, maximum];
+
+julia&gt; result = centroidous(decisionMat, fns);
+
+julia&gt; round.(result.w, digits = 4)
+8-element Vector{Float64}:
+ 0.1525
+ 0.1542
+ 0.1811
+ 0.1107
+ 0.1534
+ 0.0623
+ 0.1087
+ 0.0771</code></pre><p><strong>References</strong></p><p>Vinogradova-Zinkevič, Irina. &quot;Centroidous method for determining objective weights.&quot; Mathematics 12.14 (2024): 2269.  https://doi.org/10.3390/math12142269</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/centroidous.jl#L16-L68">source</a></section><section><div><pre><code class="language-julia hljs">centroidous(setting; normalization)</code></pre><p>Apply Centroidous method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>setting::MCDMSetting</code>: MCDMSetting object. </li><li><code>normalization{&lt;:Function}</code>: Optional normalization function.</li></ul><p><strong>Output</strong></p><ul><li><code>::CENTROIDOUSResult</code>: CENTROIDOUSResult object that holds multiple outputs including weights.</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/centroidous.jl#L93-L104">source</a></section></details></article><h3 id="CILOS"><a class="docs-heading-anchor" href="#CILOS">CILOS</a><a id="CILOS-1"></a><a class="docs-heading-anchor-permalink" href="#CILOS" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.CILOS.cilos"><a class="docstring-binding" href="#JMcDM.CILOS.cilos"><code>JMcDM.CILOS.cilos</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">cilos(decisionMat::Matrix, fs::Array{Function, 1}; normalization::Function = Normalizations.dividebycolumnsumnormalization)::CILOSResult
+
+CILOS (The Criterion Impact Loss) method for MCDM problems.</code></pre><p><strong>Arguments</strong></p><ul><li><code>decisionMat::Matrix</code>: Decision matrix in type of Matrix.</li><li><code>fs::Array{Function, 1}</code>: Array of functions. The elements are either minimum or maximum.</li><li><code>normalization::Function</code>: Normalization function. Default is dividebycolumnsumnormalization.</li></ul><p><strong>Description</strong></p><pre><code class="nohighlight hljs">CILOS is a method for MCDM problems. It is based on the concept of the ideal solution. The method
+is proposed by Zavadskas and Podvezko. The method is used to find the weights of the criteria.</code></pre><p><strong>Output</strong></p><ul><li><code>CILOSResult</code>: A struct that contains the results of the algorithm steps.</li></ul><p><strong>Example</strong></p><pre><code class="language-julia hljs">decmat = Float64[
+            3 100 10 7;
+            2.5 80 8 5;
+            1.8 50 20 11;
+            2.2 70 12 9]
+
+dirs = [minimum, maximum, minimum, maximum]
+
+result = cilos(decmat, dirs)
+
+println(result.weights)</code></pre><p><strong>Reference</strong></p><ul><li>Zavadskas, Edmundas Kazimieras, and Valentinas Podvezko. &quot;Integrated determination of objective criteria weights in MCDM.&quot; International Journal of Information Technology &amp; Decision Making 15.02 (2016): 267-283.</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/cilos.jl#L20-L59">source</a></section></details></article><h3 id="CRISUS"><a class="docs-heading-anchor" href="#CRISUS">CRISUS</a><a id="CRISUS-1"></a><a class="docs-heading-anchor-permalink" href="#CRISUS" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.CRISUS.crisus"><a class="docstring-binding" href="#JMcDM.CRISUS.crisus"><code>JMcDM.CRISUS.crisus</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">crisus(decisionMat, fns; normalization)</code></pre><p>Apply CRISUS (CRiterion Importance based on SUm of Squares) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>decisionMat::Matrix</code>: n × m matrix of objective values for n alternatives and m criteria </li><li><code>fns::Array{&lt;:Function, 1}</code>: m-vector of functions, either maximum or minimum for the default normalization.</li><li><code>normalization{&lt;:Function}</code>: Optional normalization function. The default is  <code>Normalizations.complementvectornormnormalization</code>.</li></ul><p><strong>Description</strong></p><p>crisus() applies the CRISUS method to calculate objective weights using a decision matrix with   n alternatives subject to m criteria which are supposed to be either maximized or minimized. The weight of a criterion is proportional to the standard deviation of its normalized values multiplied by the sum of  the squares of the same values divided by their sum. A constant criterion has no weight. The weights are equal if none  of the criteria varies.</p><p><strong>Output</strong></p><ul><li><code>::CRISUSResult</code>: CRISUSResult object that holds multiple outputs including weights.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">julia&gt; decisionMat = [
+           59.34 86.04 59.04   93.71  8.79 52.62 22.53
+           42.13 68.35 70.56  482.65 21.63 74.08 20.71
+           85.74 89.43 42.93  172.53 16.09 53.88 25.26
+           92.50 94.78 62.34 1260.45 11.88 96.99 32.07
+           51.72 59.54 45.62 1553.92 18.60 94.78 25.80
+           47.41 72.84 56.29  183.75 13.16 45.32 30.91
+           88.25 89.76 41.60  199.59  3.71 83.36 23.89
+       ];
+
+julia&gt; fns = [maximum, maximum, maximum, maximum, maximum, minimum, minimum];
+
+julia&gt; result = crisus(decisionMat, fns);
+
+julia&gt; round.(result.w, digits = 4)
+7-element Vector{Float64}:
+ 0.107
+ 0.0533
+ 0.066
+ 0.4719
+ 0.1564
+ 0.0936
+ 0.0518</code></pre><p><strong>References</strong></p><p>Adalar, İbrahim, and Özcan Işık. &quot;CRiterion Importance Based on SUm of Squares (CRISUS): A novel objective weighting  method and its implementation in multidimensional sustainability performance measurement.&quot; Economic Computation and  Economic Cybernetics Studies and Research 59.2 (2025): 203-219. https://doi.org/10.24818/18423264/59.2.25.13</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/crisus.jl#L16-L68">source</a></section><section><div><pre><code class="language-julia hljs">crisus(setting; normalization)</code></pre><p>Apply CRISUS (CRiterion Importance based on SUm of Squares) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>setting::MCDMSetting</code>: MCDMSetting object. </li><li><code>normalization{&lt;:Function}</code>: Optional normalization function.</li></ul><p><strong>Output</strong></p><ul><li><code>::CRISUSResult</code>: CRISUSResult object that holds multiple outputs including weights.</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/crisus.jl#L91-L102">source</a></section></details></article><h3 id="CRITIC"><a class="docs-heading-anchor" href="#CRITIC">CRITIC</a><a id="CRITIC-1"></a><a class="docs-heading-anchor-permalink" href="#CRITIC" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.CRITIC.critic"><a class="docstring-binding" href="#JMcDM.CRITIC.critic"><code>JMcDM.CRITIC.critic</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">    critic(decisionMat, fns; normalization)</code></pre><p>Apply CRITIC (Combined Compromise Solution) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>decisionMat::Matrix</code>: n × m matrix of objective values for n alternatives and m criteria </li><li><code>fns::Array{&lt;:Function, 1}</code>: m-vector of functions to be applied on the columns.</li><li><code>normalization{&lt;:Function}</code>: Optional normalization function.</li></ul><p><strong>Description</strong></p><p>critic() applies the CRITIC method to calculate weights using a decision matrix with   n alternatives subject to m criteria which are supposed to be either maximized or minimized. A constant criterion has no weight and does not affect the others. The weights are equal if none of the criteria varies.</p><p><strong>Output</strong></p><ul><li><code>::CRITICResult</code>: CRITICResult object that holds multiple outputs including weighting and best index.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">
+julia&gt; decmat
+3×4 Array{Float64,2}:
+ 12.9918  0.7264  -1.1009  1.59814
+  4.1201  5.8824   3.4483  1.02156
+  4.1039  0.0     -0.5076  0.984469
+
+
+julia&gt; fns = [maximum, maximum, minimum, maximum];
+
+julia&gt; result = critic(decmat, fns);
+
+julia&gt; result.w
+4-element Array{Float64,1}:
+ 0.16883905506169491
+ 0.41844653698732126
+ 0.24912338769165807
+ 0.16359102025932576
+</code></pre><p><strong>References</strong></p><p>Diakoulaki, D., Mavrotas, G., &amp; Papayannakis, L. (1995). Determining objective weights in multiple criteria problems: The critic method. Computers &amp; Operations Research, 22(7), 763–770. doi:10.1016/0305-0548(94)00059-h  Akçakanat, Ö., Aksoy, E., Teker, T. (2018). CRITIC ve MDL Temelli EDAS Yöntemi ile TR-61 Bölgesi Bankalarının Performans Değerlendirmesi. Süleyman Demirel Üniversitesi Sosyal Bilimler Enstitüsü Dergisi, 1 (32), 1-24.</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/critic.jl#L27-L72">source</a></section><section><div><pre><code class="language-julia hljs">    critic(setting)</code></pre><p>Apply CRITIC (Combined Compromise Solution) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>setting::MCDMSetting</code>: MCDMSetting object. </li></ul><p><strong>Description</strong></p><p>critic() applies the CRITIC method to rank n alternatives subject to m criteria which are supposed to be  either maximized or minimized.</p><p><strong>Output</strong></p><ul><li><code>::CRITICResult</code>: CRITICResult object that holds multiple outputs including weighting and best index.</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/critic.jl#L121-L135">source</a></section></details></article><h3 id="CRITIC-M"><a class="docs-heading-anchor" href="#CRITIC-M">CRITIC-M</a><a id="CRITIC-M-1"></a><a class="docs-heading-anchor-permalink" href="#CRITIC-M" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.CRITICM.criticm"><a class="docstring-binding" href="#JMcDM.CRITICM.criticm"><code>JMcDM.CRITICM.criticm</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">criticm(decisionMat, fns; normalization, correlation)</code></pre><p>Apply CRITIC-M (Modified CRITIC) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>decisionMat::Matrix</code>: n × m matrix of objective values for n alternatives and m criteria. The values must not be negative  for the default normalization.</li><li><code>fns::Array{&lt;:Function, 1}</code>: m-vector of functions, either maximum or minimum for the default normalization.</li><li><code>normalization{&lt;:Function}</code>: Optional normalization function. The normalized values must be between 0 and 1. The default is  <code>Normalizations.reversedividebycolumnmaxnormalization</code>.</li><li><code>correlation::Bool</code>: Optional. If it is true (default), the standard deviations and the correlations of the criteria are used as in  CRITIC (Equation 13 of the paper). If it is false, only the standard deviations are used (Equation 14 of the paper). </li></ul><p><strong>Description</strong></p><p>criticm() applies the CRITIC-M method to calculate objective weights using a decision matrix with   n alternatives subject to m criteria. The method modifies CRITIC in two ways. The values are divided by the maximum  of the criterion, so the deviations are smaller. The information of a criterion is multiplied by β / (1 - β), where β is the mean of  the normalized values, so the criteria with the values closer to the ideal value get higher weights.</p><p>A constant criterion has no weight and does not affect the others. The weights are equal if none of the criteria varies.</p><p><strong>Output</strong></p><ul><li><code>::CRITICMResult</code>: CRITICMResult object that holds multiple outputs including weights.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">julia&gt; decisionMat = [8 4 10 2; 7 6 4 6; 5 5 6 7; 6 6 7 8; 5 7 6 6];
+
+julia&gt; fns = [maximum, maximum, maximum, maximum];
+
+julia&gt; result = criticm(decisionMat, fns);
+
+julia&gt; round.(result.w, digits = 3)
+4-element Vector{Float64}:
+ 0.24
+ 0.263
+ 0.182
+ 0.314</code></pre><p><strong>References</strong></p><p>Žižović, Mališa, Boža Miljković, and Dragan Marinković. &quot;Objective methods for determining criteria weight coefficients:  A modification of the CRITIC method.&quot; Decision Making: Applications in Management and Engineering 3.2 (2020): 149-161.  https://doi.org/10.31181/dmame2003149z</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/criticm.jl#L18-L63">source</a></section><section><div><pre><code class="language-julia hljs">criticm(setting; normalization, correlation)</code></pre><p>Apply CRITIC-M (Modified CRITIC) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>setting::MCDMSetting</code>: MCDMSetting object. </li><li><code>normalization{&lt;:Function}</code>: Optional normalization function.</li><li><code>correlation::Bool</code>: Optional. The correlations of the criteria are used if it is true (default).</li></ul><p><strong>Output</strong></p><ul><li><code>::CRITICMResult</code>: CRITICMResult object that holds multiple outputs including weights.</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/criticm.jl#L97-L109">source</a></section></details></article><h3 id="D-CRITIC"><a class="docs-heading-anchor" href="#D-CRITIC">D-CRITIC</a><a id="D-CRITIC-1"></a><a class="docs-heading-anchor-permalink" href="#D-CRITIC" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.DCRITIC.dcritic"><a class="docstring-binding" href="#JMcDM.DCRITIC.dcritic"><code>JMcDM.DCRITIC.dcritic</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">dcritic(decisionMat, fns; normalization)</code></pre><p>Apply D-CRITIC (Distance Correlation-based CRITIC) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>decisionMat::Matrix</code>: n × m matrix of objective values for n alternatives and m criteria </li><li><code>fns::Array{&lt;:Function, 1}</code>: m-vector of functions, either maximum or minimum for the default normalization.</li><li><code>normalization{&lt;:Function}</code>: Optional normalization function. The default is  <code>Normalizations.maxminrangenormalization</code>.</li></ul><p><strong>Description</strong></p><p>dcritic() applies the D-CRITIC method to calculate objective weights using a decision matrix with   n alternatives subject to m criteria which are supposed to be either maximized or minimized. The method replaces the Pearson correlation of the CRITIC method with the distance correlation, which also  measures the nonlinear relations between the criteria. A constant criterion has no weight and does not affect the  others. The weights are equal if none of the criteria varies.</p><p><strong>Output</strong></p><ul><li><code>::DCRITICResult</code>: DCRITICResult object that holds multiple outputs including weights.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">julia&gt; decisionMat = [
+           649 4.7 326  7.1 143
+           749 5.5 401  7.3 192
+           740 5.7 520  7.6 171
+           400 5.7 520 11.1 179
+           600 5.5 538  8.9 152
+       ];
+
+julia&gt; fns = [minimum, maximum, maximum, minimum, minimum];
+
+julia&gt; result = dcritic(decisionMat, fns);
+
+julia&gt; round.(result.w, digits = 4)
+5-element Vector{Float64}:
+ 0.2021
+ 0.1956
+ 0.2032
+ 0.1874
+ 0.2118</code></pre><p><strong>References</strong></p><p>Krishnan, Anath Rau, et al. &quot;A modified CRITIC method to estimate the objective weights of decision criteria.&quot;  Symmetry 13.6 (2021): 973. https://doi.org/10.3390/sym13060973</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/dcritic.jl#L32-L79">source</a></section><section><div><pre><code class="language-julia hljs">dcritic(setting; normalization)</code></pre><p>Apply D-CRITIC (Distance Correlation-based CRITIC) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>setting::MCDMSetting</code>: MCDMSetting object. </li><li><code>normalization{&lt;:Function}</code>: Optional normalization function.</li></ul><p><strong>Output</strong></p><ul><li><code>::DCRITICResult</code>: DCRITICResult object that holds multiple outputs including weights.</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/dcritic.jl#L110-L121">source</a></section></details></article><h3 id="Entropy"><a class="docs-heading-anchor" href="#Entropy">Entropy</a><a id="Entropy-1"></a><a class="docs-heading-anchor-permalink" href="#Entropy" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.Entropy.entropy"><a class="docstring-binding" href="#JMcDM.Entropy.entropy"><code>JMcDM.Entropy.entropy</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">    entropy(decisionMat)</code></pre><p>Apply Entropy method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>decisionMat::Matrix</code>: n × m matrix of objective values for n alternatives and m criteria </li></ul><p><strong>Description</strong></p><p>entropy() applies the Entropy method to calculate objective weights which are obtained through multi-step calculations of the decision matrix constructed from the actual information about the evaluation criteria of the alternatives. The terms p * log(p) are zero for the zero values. A constant criterion has no weight. The weights are equal if none of the criteria varies.</p><p><strong>Output</strong></p><ul><li><code>::EntropyResult</code>: EntropyResult object that holds multiple outputs including weighting and best index.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">
+julia&gt; df = DataFrame(
+           C1 = [2, 4, 3, 5, 4, 3],
+           C2 = [1, 1, 2, 1, 2, 2],
+           C3 = [4, 5, 6, 5, 5, 6],
+           C4 = [7, 6, 6, 7, 6, 6],
+           C5 = [6, 7, 5, 6, 7, 6],
+           C6 = [6, 7, 6, 7, 7, 6],
+           C7 = [7, 6, 8, 7, 6, 6],
+           C8 = [3000, 3500, 4000, 3000, 3000, 3500]
+           )
+6×8 DataFrame
+ Row │ C1     C2     C3     C4     C5     C6     C7     C8    
+     │ Int64  Int64  Int64  Int64  Int64  Int64  Int64  Int64 
+─────┼────────────────────────────────────────────────────────
+   1 │     2      1      4      7      6      6      7   3000
+   2 │     4      1      5      6      7      7      6   3500
+   3 │     3      2      6      6      5      6      8   4000
+   4 │     5      1      5      7      6      7      7   3000
+   5 │     4      2      5      6      7      7      6   3000
+   6 │     3      2      6      6      6      6      6   3500
+
+julia&gt; result = entropy(Matrix(df));
+
+julia&gt; result.w
+8-element Array{Float64,1}:
+ 0.29967360959745126
+ 0.441367338923551
+ 0.07009088719659533
+ 0.021238237112072383
+ 0.0490229289460051
+ 0.023080378850660263
+ 0.0477633096868323
+ 0.0477633096868323
+</code></pre><p><strong>References</strong></p><p>Shannon, C. E. (1948). A Mathematical Theory of Communication. Bell System Technical Journal, 27(3), 379–423. doi:10.1002/j.1538-7305.1948.tb01338.x Ulutaş, A . (2019). Entropi ve MABAC Yöntemleri ile Personel Seçimi. OPUS Uluslararası Toplum Araştırmaları Dergisi, 13 (19), 1552-1573. DOI: 10.26466/opus.580456.</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/entropy.jl#L15-L73">source</a></section></details></article><h3 id="Gini-Coefficient"><a class="docs-heading-anchor" href="#Gini-Coefficient">Gini Coefficient</a><a id="Gini-Coefficient-1"></a><a class="docs-heading-anchor-permalink" href="#Gini-Coefficient" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.Gini.gini"><a class="docstring-binding" href="#JMcDM.Gini.gini"><code>JMcDM.Gini.gini</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">gini(decisionMat)</code></pre><p>Calculate objective criterion weights using the Gini coefficient method.</p><p><strong>Arguments</strong></p><ul><li><code>decisionMat::Matrix</code>: An <code>m × n</code> matrix of objective values for <code>m</code> alternatives and <code>n</code> criteria.</li></ul><p><strong>Description</strong></p><p>For each criterion, <code>gini</code> calculates the mean pairwise absolute difference divided by twice the squared number of alternatives and the criterion mean. The resulting Gini coefficients quantify dispersion; they are normalized to produce the objective weights. The weights are equal if none of the criteria varies.</p><p><strong>Output</strong></p><ul><li><code>::GiniResult</code>: Holds the original decision matrix, the Gini coefficients, and the normalized criterion weights in <code>w</code>.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">julia&gt; decisionMat = [1.0 2.0; 2.0 2.0; 3.0 8.0];
+
+julia&gt; result = gini(decisionMat);
+
+julia&gt; result.w
+2-element Vector{Float64}:
+ 0.4
+ 0.6</code></pre><p><strong>References</strong></p><p>Öztaş, T., Adalı, E. A., Tuş, A., &amp; Öztaş, G. Z. (2023). Ranking green universities from MCDM perspective: MABAC with Gini coefficient-based weighting method. <em>Process Integration and Optimization for Sustainability</em>, 7, 163-175. https://doi.org/10.1007/s41660-022-00281-z</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/gini.jl#L14-L51">source</a></section></details></article><h3 id="GMD-CRITIC"><a class="docs-heading-anchor" href="#GMD-CRITIC">GMD-CRITIC</a><a id="GMD-CRITIC-1"></a><a class="docs-heading-anchor-permalink" href="#GMD-CRITIC" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.GMDCRITIC.gmdcritic"><a class="docstring-binding" href="#JMcDM.GMDCRITIC.gmdcritic"><code>JMcDM.GMDCRITIC.gmdcritic</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">gmdcritic(decisionMat, fns; normalization)</code></pre><p>Apply GMD-CRITIC (Gini&#39;s Mean Difference-based CRITIC) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>decisionMat::Matrix</code>: n × m matrix of objective values for n alternatives and m criteria </li><li><code>fns::Array{&lt;:Function, 1}</code>: m-vector of functions to be applied on the columns.</li><li><code>normalization{&lt;:Function}</code>: Optional normalization function. The default is <code>Normalizations.maxminrangenormalization</code>.</li></ul><p><strong>Description</strong></p><p>gmdcritic() applies the GMD-CRITIC method to calculate objective weights using a decision matrix with   n alternatives subject to m criteria which are supposed to be either maximized or minimized.  The method is the same as CRITIC except that the variability of a criterion is measured by Gini&#39;s mean difference, which is the mean of  the absolute differences between all pairs of alternatives, instead of the standard deviation. The weights are  less sensitive to the outliers.</p><p>A constant criterion has no weight and does not affect the others. The weights are equal if none of the criteria varies.</p><p><strong>Output</strong></p><ul><li><code>::GMDCRITICResult</code>: GMDCRITICResult object that holds multiple outputs including weights.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">julia&gt; decisionMat = [75 69 14.5; 74 67 14; 72 65 13.8; 99 130 25];
+
+julia&gt; fns = [maximum, maximum, minimum];
+
+julia&gt; result = gmdcritic(decisionMat, fns);
+
+julia&gt; round.(result.w, digits = 2)
+3-element Vector{Float64}:
+ 0.25
+ 0.25
+ 0.5</code></pre><p><strong>References</strong></p><p>Krishnan, Anath Rau, Saiful Bahri, Geoffrey Harvey Tanakinjal, and Muhammed Buhary Muhammed Thabith. &quot;GMD-CRITIC: A Robust  Objective Weighting Method for Enhanced Multi-Criteria Decision-Making.&quot; Journal of Quality Measurement and Analysis 22.4 (2026): 27-46.  https://doi.org/10.17576/jqma.2204.2026.02</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/gmdcritic.jl#L20-L61">source</a></section><section><div><pre><code class="language-julia hljs">gmdcritic(setting; normalization)</code></pre><p>Apply GMD-CRITIC (Gini&#39;s Mean Difference-based CRITIC) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>setting::MCDMSetting</code>: MCDMSetting object. </li><li><code>normalization{&lt;:Function}</code>: Optional normalization function. The default is <code>Normalizations.maxminrangenormalization</code>.</li></ul><p><strong>Output</strong></p><ul><li><code>::GMDCRITICResult</code>: GMDCRITICResult object that holds multiple outputs including weights.</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/gmdcritic.jl#L95-L106">source</a></section></details></article><h3 id="IDOCRIW"><a class="docs-heading-anchor" href="#IDOCRIW">IDOCRIW</a><a id="IDOCRIW-1"></a><a class="docs-heading-anchor-permalink" href="#IDOCRIW" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.IDOCRIW.idocriw"><a class="docstring-binding" href="#JMcDM.IDOCRIW.idocriw"><code>JMcDM.IDOCRIW.idocriw</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">idocriw(decisionMat::Matrix, fs::Array{F,1}; normalization::G = Normalizations.dividebycolumnsumnormalization) where {F&lt;:Function, G&lt;: Function}</code></pre><p>Computes the IDOCRIW method for the given decision matrix and the set of functions.</p><p><strong>Description</strong></p><p>The IDOCRIW method is a MCDM method that combines the entropy and CILOS methods. The method is proposed by Zavadskas and Podvezko. IDOCRIW is short for Integrated Determination of Objective Criteria Weights.  The method is based on the idea that the weights of the criteria should be determined by considering the entropy and CILOS methods together.</p><p><strong>Arguments</strong></p><ul><li><code>decisionMat::Matrix</code>: The decision matrix in type of Matrix.</li><li><code>fs::Array{F,1}</code>: Array of functions. The elements are either minimum or maximum.</li></ul><p><strong>Optional Arguments</strong></p><ul><li><code>normalization::G = Normalizations.dividebycolumnsumnormalization</code>: The normalization method to be used. Default is dividebycolumnsumnormalization.</li></ul><p><strong>Returns</strong></p><ul><li>An IDOCRIWResult object.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">julia&gt; decmat = Float64[
+    3 100 10 7;
+    2.5 80 8 5;
+    1.8 50 20 11;
+    2.2 70 12 9
+]
+
+julia&gt; dirs = [minimum, maximum, minimum, maximum]
+
+julia&gt; result = idocriw(decmat, dirs)
+
+julia&gt; result.weights</code></pre><p><strong>Reference</strong></p><ul><li>Zavadskas, Edmundas Kazimieras, and Valentinas Podvezko. &quot;Integrated determination of objective criteria weights in MCDM.&quot; International Journal of Information Technology &amp; Decision Making 15.02 (2016): 267-283.</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/idocriw.jl#L17-L62">source</a></section></details></article><h3 id="IQRBOW"><a class="docs-heading-anchor" href="#IQRBOW">IQRBOW</a><a id="IQRBOW-1"></a><a class="docs-heading-anchor-permalink" href="#IQRBOW" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.IQRBOW.iqrbow"><a class="docstring-binding" href="#JMcDM.IQRBOW.iqrbow"><code>JMcDM.IQRBOW.iqrbow</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">iqrbow(decisionMat, fns; normalization)</code></pre><p>Apply IQRBOW (InterQuartile Range-Based Objective Weighting) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>decisionMat::Matrix</code>: n × m matrix of objective values for n alternatives and m criteria </li><li><code>fns::Array{&lt;:Function, 1}</code>: m-vector of functions to be applied on the columns.</li><li><code>normalization{&lt;:Function}</code>: Optional normalization function. The default is <code>Normalizations.reversedividebycolumnmaxnormalization</code>.</li></ul><p><strong>Description</strong></p><p>iqrbow() applies the IQRBOW method to calculate objective weights using a decision matrix with   n alternatives subject to m criteria which are supposed to be either maximized or minimized.  The weights are proportional to the interquartile ranges of the normalized criteria, so they are not sensitive to  the outliers. The quartiles are calculated using the linear interpolation between the values.</p><p>The interquartile range of a criterion is zero if it is constant or if at least the middle half of its values are the same. Such a  criterion has no weight. The weights are equal if all of the interquartile ranges are zero.</p><p><strong>Output</strong></p><ul><li><code>::IQRBOWResult</code>: IQRBOWResult object that holds multiple outputs including weights.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">julia&gt; decisionMat = [1 10 5; 2 8 5; 3 6 5; 4 4 5; 100 2 9];
+
+julia&gt; fns = [maximum, minimum, maximum];
+
+julia&gt; result = iqrbow(decisionMat, fns);
+
+julia&gt; round.(result.w, digits = 3)
+3-element Vector{Float64}:
+ 0.048
+ 0.952
+ 0.0</code></pre><p><strong>References</strong></p><p>Fidan, Üzeyir. &quot;Basic statistical methods in determining criteria weights.&quot; International Journal of Information Technology &amp;  Decision Making 24.04 (2025): 1103-1124. https://doi.org/10.1142/S0219622024500093</p><p>Erbey, A. &quot;Multi-criteria investment decision making for proof-of-work coins: IQRBOW-based VIKOR approach.&quot; Journal of  Economics, Business and Organization Research 6.2 (2024): 117-136.</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/iqrbow.jl#L28-L71">source</a></section><section><div><pre><code class="language-julia hljs">iqrbow(setting; normalization)</code></pre><p>Apply IQRBOW (InterQuartile Range-Based Objective Weighting) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>setting::MCDMSetting</code>: MCDMSetting object. </li><li><code>normalization{&lt;:Function}</code>: Optional normalization function. The default is <code>Normalizations.reversedividebycolumnmaxnormalization</code>.</li></ul><p><strong>Output</strong></p><ul><li><code>::IQRBOWResult</code>: IQRBOWResult object that holds multiple outputs including weights.</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/iqrbow.jl#L94-L105">source</a></section></details></article><h3 id="ITARA"><a class="docs-heading-anchor" href="#ITARA">ITARA</a><a id="ITARA-1"></a><a class="docs-heading-anchor-permalink" href="#ITARA" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.ITARA.itara"><a class="docstring-binding" href="#JMcDM.ITARA.itara"><code>JMcDM.ITARA.itara</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">itara(decisionMat, fns; thresholds, p)</code></pre><p>Apply ITARA (Indifference Threshold-based Attribute Ratio Analysis) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>decisionMat::Matrix</code>: n × m matrix of objective values for n alternatives and m criteria </li><li><code>fns::Array{&lt;:Function, 1}</code>: m-vector of functions. The weights do not depend on the directions.</li><li><code>thresholds</code>: m-vector of the indifference thresholds in the units of the criteria. They are determined by the  decision maker. The default is <code>nothing</code>, which sets all of the thresholds to zero.</li><li><code>p</code>: Order of the norm. The default is 2.</li></ul><p><strong>Description</strong></p><p>itara() applies the ITARA method to calculate semi-objective weights using a decision matrix with   n alternatives subject to m criteria. The values are divided by the column sums and sorted. The weight of a criterion  is proportional to the p-norm of the parts of the consecutive differences that exceed the indifference threshold. The weights are equal if none of the differences exceeds the thresholds.</p><p><strong>Output</strong></p><ul><li><code>::ITARAResult</code>: ITARAResult object that holds multiple outputs including weights.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">julia&gt; decisionMat = [
+            660 1000 1600 18 1200
+            800 1000 1600 24 900
+            980 1000 2500 24 900
+            920 1500 1600 24 900
+           1380 1500 1500 24 1150
+           1230 1000 1600 24 1150
+            680 1500 1600 18 1100
+            960 2000 1600 12 1150
+       ];
+
+julia&gt; fns = [minimum, maximum, maximum, maximum, maximum];
+
+julia&gt; result = itara(decisionMat, fns, thresholds = [120, 100, 100, 4, 100]);
+
+julia&gt; round.(result.w, digits = 4)
+5-element Vector{Float64}:
+ 0.1103
+ 0.339
+ 0.3702
+ 0.106
+ 0.0745</code></pre><p><strong>References</strong></p><p>Hatefi, Mohammad Ali. &quot;Indifference threshold-based attribute ratio analysis: A method for assigning the weights to  the attributes in multiple attribute decision making.&quot; Applied Soft Computing 74 (2019): 643-651.  https://doi.org/10.1016/j.asoc.2018.10.050</p><p>Ulutaş, Alptekin, et al. &quot;Development of a novel integrated CCSD-ITARA-MARCOS decision-making approach for  stackers selection in a logistics system.&quot; Mathematics 8.10 (2020): 1672. https://doi.org/10.3390/math8101672</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/itara.jl#L15-L69">source</a></section><section><div><pre><code class="language-julia hljs">itara(setting; thresholds, p)</code></pre><p>Apply ITARA (Indifference Threshold-based Attribute Ratio Analysis) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>setting::MCDMSetting</code>: MCDMSetting object. </li><li><code>thresholds</code>: m-vector of the indifference thresholds in the units of the criteria. They are determined by the  decision maker. The default is <code>nothing</code>, which sets all of the thresholds to zero.</li><li><code>p</code>: Order of the norm. The default is 2.</li></ul><p><strong>Output</strong></p><ul><li><code>::ITARAResult</code>: ITARAResult object that holds multiple outputs including weights.</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/itara.jl#L95-L108">source</a></section></details></article><h3 id="LODECI"><a class="docs-heading-anchor" href="#LODECI">LODECI</a><a id="LODECI-1"></a><a class="docs-heading-anchor-permalink" href="#LODECI" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.LODECI.lodeci"><a class="docstring-binding" href="#JMcDM.LODECI.lodeci"><code>JMcDM.LODECI.lodeci</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">lodeci(decisionMat, fns; normalization)</code></pre><p>Apply LODECI (LOgarithmic DEcomposition of Criteria Importance) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>decisionMat::Matrix</code>: n × m matrix of objective values for n alternatives and m criteria </li><li><code>fns::Array{&lt;:Function, 1}</code>: m-vector of functions, either maximum or minimum for the default normalization.</li><li><code>normalization{&lt;:Function}</code>: Optional normalization function. The default is  <code>Normalizations.dividebycolumnmaxminnormalization</code>.</li></ul><p><strong>Description</strong></p><p>lodeci() applies the LODECI method to calculate objective weights using a decision matrix with   n alternatives subject to m criteria which are supposed to be either maximized or minimized. For each criterion, the largest absolute difference between a normalized value and the others is calculated for every alternative. The weight is proportional to the logarithm of one plus the mean of these differences. The weights are equal if none of the criteria varies.</p><p><strong>Output</strong></p><ul><li><code>::LODECIResult</code>: LODECIResult object that holds multiple outputs including weights.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">julia&gt; decisionMat = [
+           6 105 45 0.20 450 306 5.4
+           6 106 50 0.14 460 320 5.2
+           7  88 52 0.22 470 330 6.8
+           6 130 45 0.23 420 300 4.3
+           3  98 66 0.25 450 286 6.2
+           3 140 52 0.41 490 320 5.8
+           4 120 48 0.32 512 346 5.4
+       ];
+
+julia&gt; fns = fill(minimum, 7);
+
+julia&gt; result = lodeci(decisionMat, fns);
+
+julia&gt; round.(result.w, digits = 4)
+7-element Vector{Float64}:
+ 0.2299
+ 0.1421
+ 0.1284
+ 0.2244
+ 0.07
+ 0.07
+ 0.1352</code></pre><p><strong>References</strong></p><p>Pala, Osman. &quot;Assessment of the social progress on European Union by logarithmic decomposition  of criteria importance.&quot; Expert Systems with Applications 238 (2024): 121846.  https://doi.org/10.1016/j.eswa.2023.121846</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/lodeci.jl#L21-L73">source</a></section><section><div><pre><code class="language-julia hljs">lodeci(setting; normalization)</code></pre><p>Apply LODECI (LOgarithmic DEcomposition of Criteria Importance) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>setting::MCDMSetting</code>: MCDMSetting object. </li><li><code>normalization{&lt;:Function}</code>: Optional normalization function.</li></ul><p><strong>Output</strong></p><ul><li><code>::LODECIResult</code>: LODECIResult object that holds multiple outputs including weights.</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/lodeci.jl#L100-L111">source</a></section></details></article><h3 id="LOGSTA"><a class="docs-heading-anchor" href="#LOGSTA">LOGSTA</a><a id="LOGSTA-1"></a><a class="docs-heading-anchor-permalink" href="#LOGSTA" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.LOGSTA.logsta"><a class="docstring-binding" href="#JMcDM.LOGSTA.logsta"><code>JMcDM.LOGSTA.logsta</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">logsta(decisionMat, fns; normalization)</code></pre><p>Apply LOGSTA (LOGarithmic normalization and STAndard deviation) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>decisionMat::Matrix</code>: n × m matrix of objective values for n alternatives and m criteria </li><li><code>fns::Array{&lt;:Function, 1}</code>: m-vector of functions, either maximum or minimum for the default normalization.</li><li><code>normalization{&lt;:Function}</code>: Optional normalization function. The default is  <code>Normalizations.logarithmicnormalization</code>.</li></ul><p><strong>Description</strong></p><p>logsta() applies the LOGSTA method to calculate objective weights using a decision matrix with   n alternatives subject to m criteria which are supposed to be either maximized or minimized. The weight of a criterion is proportional to the ratio of the standard deviation of its normalized values to the  absolute sum of their logarithms. The normalized values must be positive, so the values of a maximized criterion must  be either all greater than one or all between zero and one for the default normalization. Otherwise, an <code>ArgumentError</code>  is thrown. A constant criterion has no weight. The weights are equal if none of the criteria varies.</p><p><strong>Output</strong></p><ul><li><code>::LOGSTAResult</code>: LOGSTAResult object that holds multiple outputs including weights.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">julia&gt; decisionMat = [
+           368 262 495 198 618
+           988 336 780  31 860
+            38 680 716 745 806
+           886 137 904 501 577
+           914 722 891 480 183
+           797 107 335 905 240
+            99 654 699 610 887
+       ];
+
+julia&gt; fns = fill(maximum, 5);
+
+julia&gt; result = logsta(decisionMat, fns);
+
+julia&gt; round.(result.w, digits = 4)
+5-element Vector{Float64}:
+ 0.3064
+ 0.1909
+ 0.0781
+ 0.2799
+ 0.1447</code></pre><p><strong>References</strong></p><p>Stević, Željko, et al. &quot;A new objective method for determining criteria weights in MCDM models - LOGSTA.&quot;  International Journal of Simulation Modelling 24.4 (2025): 589-600. https://doi.org/10.2507/IJSIMM24-4-738</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/logsta.jl#L16-L66">source</a></section><section><div><pre><code class="language-julia hljs">logsta(setting; normalization)</code></pre><p>Apply LOGSTA (LOGarithmic normalization and STAndard deviation) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>setting::MCDMSetting</code>: MCDMSetting object. </li><li><code>normalization{&lt;:Function}</code>: Optional normalization function.</li></ul><p><strong>Output</strong></p><ul><li><code>::LOGSTAResult</code>: LOGSTAResult object that holds multiple outputs including weights.</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/logsta.jl#L90-L101">source</a></section></details></article><h3 id="LOPCOW"><a class="docs-heading-anchor" href="#LOPCOW">LOPCOW</a><a id="LOPCOW-1"></a><a class="docs-heading-anchor-permalink" href="#LOPCOW" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.LOPCOW.lopcow"><a class="docstring-binding" href="#JMcDM.LOPCOW.lopcow"><code>JMcDM.LOPCOW.lopcow</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">lopcow(decisionMat, fns; normalization)</code></pre><p>Apply LOPCOW (LOgarithmic Percentage Change-driven Objective Weighting) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>decisionMat::Matrix</code>: n × m matrix of objective values for n alternatives and m criteria </li><li><code>fns::Array{&lt;:Function, 1}</code>: m-vector of functions to be applied on the columns.</li><li><code>normalization{&lt;:Function}</code>: Optional normalization function.</li></ul><p><strong>Description</strong></p><p>lopcow() applies the LOPCOW method to calculate objective weights using a decision matrix with   n alternatives subject to m criteria which are supposed to be either maximized or minimized. A constant criterion has no weight and does not affect the others. The weights are equal if none of the criteria varies.</p><p><strong>Output</strong></p><ul><li><code>::LOPCOWResult</code>: LOPCOWResult object that holds multiple outputs including weighting and best index.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">
+julia&gt; decmat
+9×17 Matrix{Float64}:
+ 21.8  14.1  10.7  1.6  1.8   770.0  12750.0  18.0   5100.0  1.5     9.1    1.054  4.196  29.407   7.03   15.08    9.705
+ 16.4   8.5  13.9  1.2  1.3   524.0  12087.0   5.7   2941.0  2.208  15.2    1.123  3.86    5.228  14.724  32.103  19.0
+ 14.5   7.0   2.3  0.2  0.2   238.0   3265.0   1.9    320.0  2.32   16.202  1.008  3.095   5.549  17.34   65.129  32.056
+ 18.2  10.3  11.4  1.2  1.1   835.0  16037.0  21.3   4332.0  0.875   9.484  0.856  2.191  23.75   13.1    58.157  27.46
+ 18.5   8.1  11.1  1.0  1.1   504.0   9464.0   1.4   1743.0  2.95    0.7    0.479  2.44    8.77   13.48   33.45   17.68
+ 18.7  11.4  10.8  1.3  1.5  1227.0  24053.0  20.0   6521.0  0.733   1.6    0.857  2.377   4.985  11.743  26.732  24.485
+ 18.5  12.6  10.8  1.4  1.8   912.0  18800.0  18.2   5300.0  1.29    8.27   0.558  0.635   5.22   13.829  31.914   7.515
+ 16.4   6.7  12.6  0.9  0.9   951.0  16767.0  22.0   3917.0  2.46    3.9    0.724  0.568   4.491  14.357  28.869   7.313
+ 15.2   6.3   6.9  0.5  0.5  1013.0  20170.0  10.97  4060.0  1.67    1.7    0.704  2.96    3.24   10.029  60.981  23.541
+
+julia&gt; fns = [maximum, maximum, maximum, maximum, maximum, maximum, maximum, maximum, maximum, maximum, minimum, minimum, minimum, minimum, minimum, minimum, minimum ];
+
+julia&gt; result = lopcow(decmat, fns);
+
+julia&gt; result.w
+17-element Vector{Float64}:
+ 0.04947396185854988
+ 0.036623078374935315
+ 0.08456624432002027
+ 0.07055941647198624
+ ⋮
+ 0.07625360895444118
+ 0.05507171491276535
+ 0.05320727577078255
+ 0.05340460620185558
+</code></pre><p><strong>References</strong></p><p>Ecer, F., &amp; Pamucar, D. (2022). A novel LOPCOW‐DOBI multi‐criteria sustainability performance assessment methodology: An application in developing country banking sector. Omega, 112, 102690. https://doi.org/10.1016/j.omega.2022.102690</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/lopcow.jl#L22-L76">source</a></section><section><div><pre><code class="language-julia hljs">lopcow(setting)</code></pre><p>Apply LOPCOW (LOgarithmic Percentage Change-driven Objective Weighting) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>setting::MCDMSetting</code>: MCDMSetting object. </li></ul><p><strong>Description</strong></p><p>lopcow() applies the LOPCOW method to rank n alternatives subject to m criteria which are supposed to be  either maximized or minimized.</p><p><strong>Output</strong></p><ul><li><code>::LOPCOWResult</code>: LOPCOWResult object that holds multiple outputs including weighting and best index.</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/lopcow.jl#L106-L120">source</a></section></details></article><h3 id="MAXC"><a class="docs-heading-anchor" href="#MAXC">MAXC</a><a id="MAXC-1"></a><a class="docs-heading-anchor-permalink" href="#MAXC" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.MAXC.maxc"><a class="docstring-binding" href="#JMcDM.MAXC.maxc"><code>JMcDM.MAXC.maxc</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">maxc(decisionMat, fns; normalization)</code></pre><p>Apply MAXC (MAXimum of Criterion) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>decisionMat::Matrix</code>: n × m matrix of objective values for n alternatives and m criteria </li><li><code>fns::Array{&lt;:Function, 1}</code>: m-vector of functions, either maximum or minimum for the default normalization.</li><li><code>normalization{&lt;:Function}</code>: Optional normalization function. The default is  <code>Normalizations.dividebycolumnsumnormalization</code>.</li></ul><p><strong>Description</strong></p><p>maxc() applies the MAXC method to calculate objective weights using a decision matrix with   n alternatives subject to m criteria. The weight of a criterion is proportional to the mean distance of its normalized  values from their maximum. The MAXC2 method is the same method with <code>Normalizations.vectornormnormalization</code>, which  can also be used when the sum of a criterion is zero. A constant criterion has no weight. The weights are equal if none  of the criteria varies.</p><p><strong>Output</strong></p><ul><li><code>::MAXCResult</code>: MAXCResult object that holds multiple outputs including weights.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">julia&gt; decisionMat = [
+           0.15 600 8.47 14.5   1.98  870
+           0.20 800 6.76 14.3   1.82 1290
+           0.13 550 6.58 13.8   1.66  985
+           0.17 695 7.45 14.89  1.90 1311
+           0.16 750 6.96 13.095 2.04 1288
+       ];
+
+julia&gt; fns = fill(maximum, 6);
+
+julia&gt; result = maxc(decisionMat, fns);
+
+julia&gt; round.(result.w, digits = 4)
+6-element Vector{Float64}:
+ 0.2718
+ 0.2065
+ 0.1961
+ 0.0634
+ 0.0986
+ 0.1636
+
+julia&gt; # MAXC2
+julia&gt; result = maxc(decisionMat, fns, normalization = Normalizations.vectornormnormalization);
+
+julia&gt; round.(result.w, digits = 4)
+6-element Vector{Float64}:
+ 0.2712
+ 0.2062
+ 0.1968
+ 0.0639
+ 0.0991
+ 0.1628</code></pre><p><strong>References</strong></p><p>Gligorić, Zoran, et al. &quot;Evaluating the deep learning software tools for large-scale enterprises using a novel  TODIFFA-MCDM framework.&quot; Journal of King Saud University - Computer and Information Sciences 36.5 (2024): 102079.  https://doi.org/10.1016/j.jksuci.2024.102079</p><p>Trung, Do Duc, et al. &quot;MAXC2: An enhanced iteration of the MAXC method for criterion weight determination.&quot;  Decision Making Advances 4.1 (2026): 101-114. https://doi.org/10.31181/dma412026166</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/maxc.jl#L16-L80">source</a></section><section><div><pre><code class="language-julia hljs">maxc(setting; normalization)</code></pre><p>Apply MAXC (MAXimum of Criterion) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>setting::MCDMSetting</code>: MCDMSetting object. </li><li><code>normalization{&lt;:Function}</code>: Optional normalization function.</li></ul><p><strong>Output</strong></p><ul><li><code>::MAXCResult</code>: MAXCResult object that holds multiple outputs including weights.</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/maxc.jl#L100-L111">source</a></section></details></article><h3 id="MEREC"><a class="docs-heading-anchor" href="#MEREC">MEREC</a><a id="MEREC-1"></a><a class="docs-heading-anchor-permalink" href="#MEREC" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.MEREC.merec"><a class="docstring-binding" href="#JMcDM.MEREC.merec"><code>JMcDM.MEREC.merec</code></a> — <span class="docstring-category">Function</span></summary><section><div><p>merec(decisionMat, fns; normalization)</p><p>Apply MEREC (MEthod based on the Removal Effects of Criteria) for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>decisionMat::Matrix</code>: n × m matrix of objective values for n alternatives and m criteria </li><li><code>fns::Array{&lt;:Function, 1}</code>: m-vector of functions to be applied on the columns.</li><li><code>normalization{&lt;:Function}</code>: Optional normalization function.</li></ul><p><strong>Description</strong></p><p>merec() applies the MEREC method to calculate weights using a decision matrix with   n alternatives subject to m criteria which are supposed to be either maximized or minimized.</p><p><strong>Output</strong></p><ul><li><code>::MERECResult</code>: MERECResult object that holds multiple outputs including weights.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">
+julia&gt; decisionMat = DataFrame(
+                   :K1 =&gt; [450, 10, 100, 220, 5],
+                   :K2 =&gt; [8000, 9100, 8200, 9300, 8400],
+                   :K3 =&gt; [54, 2, 31, 1, 23],
+                   :K4 =&gt; [145, 160, 153, 162, 158]
+               )
+5×4 DataFrame
+ Row │ K1     K2     K3     K4    
+     │ Int64  Int64  Int64  Int64 
+─────┼────────────────────────────
+   1 │   450   8000     54    145
+   2 │    10   9100      2    160
+   3 │   100   8200     31    153
+   4 │   220   9300      1    162
+   5 │     5   8400     23    158
+
+julia&gt; fs = [maximum, maximum, minimum, minimum];
+
+julia&gt; result = merec(decisionMat, fs);
+
+julia&gt; result.w
+4-element Vector{Float64}:
+ 0.5752216672093823
+ 0.01409659116846726
+ 0.40156136388773117
+ 0.009120377734419302
+</code></pre><p><strong>References</strong></p><p>Keshavarz-Ghorabaee, M., Amiri, M., Zavadskas, E. K., Turskis, Z., &amp; Antucheviciene, J. (2021). Determination of Objective Weights Using a New Method Based on the Removal Effects of Criteria (MEREC). Symmetry, 13(4), 525. https://doi.org/10.3390/sym13040525</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/merec.jl#L26-L78">source</a></section><section><div><pre><code class="language-julia hljs">    merec(setting)</code></pre><p>Apply MEREC (MEthod based on the Removal Effects of Criteria) for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>setting::MCDMSetting</code>: MCDMSetting object. </li></ul><p><strong>Description</strong></p><p>merec() applies the MEREC method to rank n alternatives subject to m criteria which are supposed to be  either maximized or minimized.</p><p><strong>Output</strong></p><ul><li><code>::MERECResult</code>: MERECResult object that holds multiple outputs including weighting and best index.</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/merec.jl#L131-L145">source</a></section></details></article><h3 id="MPSI"><a class="docs-heading-anchor" href="#MPSI">MPSI</a><a id="MPSI-1"></a><a class="docs-heading-anchor-permalink" href="#MPSI" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.MPSI.mpsi"><a class="docstring-binding" href="#JMcDM.MPSI.mpsi"><code>JMcDM.MPSI.mpsi</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">mpsi(decisionMat, fns; normalization)</code></pre><p>Apply MPSI (Modified Preference Selection Index) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>decisionMat::Matrix</code>: n × m matrix of objective values for n alternatives and m criteria </li><li><code>fns::Array{&lt;:Function, 1}</code>: m-vector of functions, either maximum or minimum for the default normalization.</li><li><code>normalization{&lt;:Function}</code>: Optional normalization function. The default is  <code>Normalizations.dividebycolumnmaxminnormalization</code>.</li></ul><p><strong>Description</strong></p><p>mpsi() applies the MPSI method to calculate objective weights using a decision matrix with   n alternatives subject to m criteria which are supposed to be either maximized or minimized. The weight of a criterion is proportional to the sum of the squared deviations of its normalized values from their mean. The weights are equal if none of the criteria varies.</p><p><strong>Output</strong></p><ul><li><code>::MPSIResult</code>: MPSIResult object that holds multiple outputs including weights.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">julia&gt; decisionMat = [500 300 1.85 70; 700 750 1.95 120; 800 200 1.75 80; 900 600 2.00 60];
+
+julia&gt; fns = [minimum, maximum, maximum, minimum];
+
+julia&gt; result = mpsi(decisionMat, fns);
+
+julia&gt; round.(result.w, digits = 4)
+4-element Vector{Float64}:
+ 0.1885
+ 0.5763
+ 0.0152
+ 0.22</code></pre><p><strong>References</strong></p><p>Gligorić, Miloš, et al. &quot;Novel hybrid MPSI-MARA decision-making model for support system selection  in an underground mine.&quot; Systems 10.6 (2022): 248. https://doi.org/10.3390/systems10060248</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/mpsi.jl#L21-L60">source</a></section><section><div><pre><code class="language-julia hljs">mpsi(setting; normalization)</code></pre><p>Apply MPSI (Modified Preference Selection Index) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>setting::MCDMSetting</code>: MCDMSetting object. </li><li><code>normalization{&lt;:Function}</code>: Optional normalization function.</li></ul><p><strong>Output</strong></p><ul><li><code>::MPSIResult</code>: MPSIResult object that holds multiple outputs including weights.</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/mpsi.jl#L86-L97">source</a></section></details></article><h3 id="ROCOSD"><a class="docs-heading-anchor" href="#ROCOSD">ROCOSD</a><a id="ROCOSD-1"></a><a class="docs-heading-anchor-permalink" href="#ROCOSD" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.ROCOSD.rocosd"><a class="docstring-binding" href="#JMcDM.ROCOSD.rocosd"><code>JMcDM.ROCOSD.rocosd</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">rocosd(decisionMat, fns; normalization, constraints, timelimit)</code></pre><p>Apply ROCOSD (RObustness, COrrelation and Standard Deviation) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>decisionMat::Matrix</code>: n × m matrix of objective values for n alternatives and m criteria </li><li><code>fns::Array{&lt;:Function, 1}</code>: m-vector of functions to be applied on the columns.</li><li><code>normalization{&lt;:Function}</code>: Optional normalization function. The default is <code>Normalizations.maxminrangenormalization</code>.</li><li><code>constraints::Vector{Pair{Int,Int}}</code>: Optional subjective constraints. <code>[2 =&gt; 1, 1 =&gt; 3]</code> means that the weight of the criterion 2 is not  greater than the weight of the criterion 1, which is not greater than the weight of the criterion 3.</li><li><code>timelimit::Real</code>: Optional time limit in seconds. The default is <code>Inf</code>.</li></ul><p><strong>Description</strong></p><p>rocosd() applies the ROCOSD method to calculate objective weights using a decision matrix with   n alternatives subject to m criteria. The weights are the solution of a mixed-integer linear programming model that minimizes</p><p><code>mdsdr + mdccr - mmsv</code></p><p>where <code>mdsdr</code> is the maximum divergence of the weights from the ratios of the standard deviations, <code>mdccr</code> is the maximum divergence of  the weights from the ratios of the conflicts of the criteria, which are calculated using the correlations, and <code>mmsv</code> is the smallest change  in a weight that changes the ranking of the weighted sum model.</p><p>A change that is larger than 1 is not meaningful for a weight, so <code>mmsv</code> is limited by 1. This limit is reached if the ranking  does not depend on the weights. The optimal weights can be not unique for some decision matrices.</p><p>A constant criterion has no weight and does not affect the others. The weights are equal if none of the criteria varies.</p><p>The computation time increases rapidly with the numbers of alternatives and criteria. If the time limit is reached, the best  solution found is returned with a warning and <code>isoptimal</code> is false.</p><p><strong>Output</strong></p><ul><li><code>::ROCOSDResult</code>: ROCOSDResult object that holds multiple outputs including weights.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">julia&gt; using JMcDM, JuMP, HiGHS
+
+julia&gt; decisionMat = [30 30 38 29; 19 54 86 29; 19 15 85 28.9; 68 70 60 29];
+
+julia&gt; fns = [maximum, maximum, maximum, maximum];
+
+julia&gt; result = rocosd(decisionMat, fns, normalization = Normalizations.dividebycolumnsumnormalization);
+
+julia&gt; round.(result.w, digits = 2)
+4-element Vector{Float64}:
+ 0.43
+ 0.36
+ 0.19
+ 0.03</code></pre><p><strong>References</strong></p><p>Pala, Osman. &quot;A new objective weighting method based on robustness of ranking with standard deviation and correlation:  The ROCOSD method.&quot; Information Sciences 636 (2023): 118930. https://doi.org/10.1016/j.ins.2023.04.009</p><div class="admonition is-warning" id="Dependencies-36adf79122fbc19b"><header class="admonition-header">Dependencies<a class="admonition-anchor" href="#Dependencies-36adf79122fbc19b" title="Permalink"></a></header><div class="admonition-body"><p>This method is enabled when the JuMP and HiGHS packages are installed and loaded. Please first load the JuMP and HiGHS packages before using this method. The method is not available in the JMcDM module until the JuMP and HiGHS packages are loaded.</p></div></div></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/rocosd.jl#L22-L82">source</a></section><section><div><pre><code class="language-julia hljs">rocosd(setting; normalization, constraints, timelimit)</code></pre><p>Apply ROCOSD (RObustness, COrrelation and Standard Deviation) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>setting::MCDMSetting</code>: MCDMSetting object. </li><li>The optional arguments are the same as in <code>rocosd(decisionMat, fns)</code>.</li></ul><p><strong>Output</strong></p><ul><li><code>::ROCOSDResult</code>: ROCOSDResult object that holds multiple outputs including weights.</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/rocosd.jl#L183-L194">source</a></section></details></article><h3 id="SCIV-Weight"><a class="docs-heading-anchor" href="#SCIV-Weight">SCIV-Weight</a><a id="SCIV-Weight-1"></a><a class="docs-heading-anchor-permalink" href="#SCIV-Weight" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.SCIV.sciv"><a class="docstring-binding" href="#JMcDM.SCIV.sciv"><code>JMcDM.SCIV.sciv</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">sciv(decisionMat, fns; normalization)</code></pre><p>Apply SCIV-Weight (Spearman Correlation and Importance Vector-based Weighting) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>decisionMat::Matrix</code>: n × m matrix of objective values for n alternatives and m criteria </li><li><code>fns::Array{&lt;:Function, 1}</code>: m-vector of functions, either maximum or minimum for the default normalization.</li><li><code>normalization{&lt;:Function}</code>: Optional normalization function. The default is  <code>Normalizations.maxminrangenormalization</code>.</li></ul><p><strong>Description</strong></p><p>sciv() applies the SCIV-Weight method to calculate objective weights using a decision matrix with   n alternatives subject to m criteria which are supposed to be either maximized or minimized. The weight of a criterion is proportional to the absolute Spearman correlation between its normalized values and the  means of the normalized values of the other criteria. The method requires at least three alternatives and three criteria.  A constant criterion has no weight. The weights are equal if all of the correlations are zero.</p><p><strong>Output</strong></p><ul><li><code>::SCIVResult</code>: SCIVResult object that holds multiple outputs including weights.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">julia&gt; decisionMat = [
+           464 73.6  7 6.4
+           400 89.4 18 5.1
+           213 65.1  6 6.5
+           279 78.2  9 6.5
+           400 55.2 13 6.0
+           161 82.7  3 5.3
+       ];
+
+julia&gt; fns = [minimum, maximum, minimum, maximum];
+
+julia&gt; result = sciv(decisionMat, fns);
+
+julia&gt; round.(result.w, digits = 4)
+4-element Vector{Float64}:
+ 0.0505
+ 0.224
+ 0.4729
+ 0.2525</code></pre><p><strong>References</strong></p><p>Akoğul, Serkan. &quot;SCIV-Weight: A novel rank-correlation-based objective weighting method using importance vectors  for MCDM.&quot; Mathematics 14.22 (2026): 4281. https://doi.org/10.3390/math14224281</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/sciv.jl#L24-L71">source</a></section><section><div><pre><code class="language-julia hljs">sciv(setting; normalization)</code></pre><p>Apply SCIV-Weight (Spearman Correlation and Importance Vector-based Weighting) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>setting::MCDMSetting</code>: MCDMSetting object. </li><li><code>normalization{&lt;:Function}</code>: Optional normalization function.</li></ul><p><strong>Output</strong></p><ul><li><code>::SCIVResult</code>: SCIVResult object that holds multiple outputs including weights.</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/sciv.jl#L95-L106">source</a></section></details></article><h3 id="SD"><a class="docs-heading-anchor" href="#SD">SD</a><a id="SD-1"></a><a class="docs-heading-anchor-permalink" href="#SD" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.SD.sd"><a class="docstring-binding" href="#JMcDM.SD.sd"><code>JMcDM.SD.sd</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">    sd(decisionMat, fns; normalization)</code></pre><p>Apply SD method for a given matrix and directions of optimization.</p><p><strong>Arguments:</strong></p><ul><li><code>decisionMat::Matrix</code>: n × m matrix of objective values for n alternatives and m criteria </li><li><code>fns::Array{&lt;:Function, 1}</code>: m-vector of functions to be applied on the columns.</li><li><code>normalization{&lt;:Function}</code>: Optional normalization function.</li></ul><p><strong>Description</strong></p><p>sd() applies the SD method to calculate weights for a set of given criteria. A constant criterion has no weight and does not affect the others. The weights are equal if none of the criteria varies.</p><p><strong>Output</strong></p><ul><li><code>::SDResult</code>: SDResult object that holds weights.</li></ul><p><strong>References</strong></p><p>AYDIN, Yüksel. &quot;A hybrid multi-criteria decision making (MCDM) model consisting of SD and  COPRAS methods in performance evaluation of foreign deposit banks.&quot; Equinox Journal of  Economics Business and Political Studies 7.2 (2020): 160-176.</p><p>Diakoulaki, Danae, George Mavrotas, and Lefteris Papayannakis. &quot;Determining objective weights  in multiple criteria problems: The critic method.&quot; Computers &amp; Operations Research 22.7  (1995): 763-770.</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/sd.jl#L21-L46">source</a></section><section><div><pre><code class="language-julia hljs">    sd(setting)</code></pre><p>Apply SD method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>setting::MCDMSetting</code>: MCDMSetting object. </li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/sd.jl#L65-L72">source</a></section></details></article><h3 id="SPC"><a class="docs-heading-anchor" href="#SPC">SPC</a><a id="SPC-1"></a><a class="docs-heading-anchor-permalink" href="#SPC" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.SPC.spc"><a class="docstring-binding" href="#JMcDM.SPC.spc"><code>JMcDM.SPC.spc</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">spc(decisionMat, fns; normalization)</code></pre><p>Apply SPC (Symmetry Point of Criterion) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>decisionMat::Matrix</code>: n × m matrix of objective values for n alternatives and m criteria </li><li><code>fns::Array{&lt;:Function, 1}</code>: m-vector of functions, either maximum or minimum for the default normalization.</li><li><code>normalization{&lt;:Function}</code>: Optional normalization function. The default is  <code>Normalizations.nullnormalization</code>.</li></ul><p><strong>Description</strong></p><p>spc() applies the SPC method to calculate objective weights using a decision matrix with   n alternatives subject to m criteria. The symmetry point of a criterion is the middle of its range. The weight is  proportional to the mean of the ratios of the mean absolute distance from the symmetry point to the values of the criterion. An <code>ArgumentError</code> is thrown if the matrix has values that are not positive. A constant criterion has no weight.  The weights are equal if none of the criteria varies.</p><p><strong>Output</strong></p><ul><li><code>::SPCResult</code>: SPCResult object that holds multiple outputs including weights.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">julia&gt; decisionMat = [
+           169601 39.13 0.325 1.198
+           170241 30.72 0.292 0.418
+           172156 29.39 0.381 0.820
+           172859 62.78 0.169 0.928
+           177388 48.16 0.267 1.262
+       ];
+
+julia&gt; fns = [maximum, maximum, maximum, maximum];
+
+julia&gt; result = spc(decisionMat, fns);
+
+julia&gt; round.(result.w, digits = 4)
+4-element Vector{Float64}:
+ 0.0176
+ 0.3464
+ 0.2509
+ 0.3851</code></pre><p><strong>References</strong></p><p>Gligorić, Zoran, et al. &quot;Assessing criteria weights by the symmetry point of criterion (Novel SPC method)-Application  in the efficiency evaluation of the mineral deposit multi-criteria partitioning algorithm.&quot; Computer Modeling in  Engineering &amp; Sciences 136.1 (2023): 955-979. https://doi.org/10.32604/cmes.2023.025021</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/spc.jl#L16-L63">source</a></section><section><div><pre><code class="language-julia hljs">spc(setting; normalization)</code></pre><p>Apply SPC (Symmetry Point of Criterion) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>setting::MCDMSetting</code>: MCDMSetting object. </li><li><code>normalization{&lt;:Function}</code>: Optional normalization function.</li></ul><p><strong>Output</strong></p><ul><li><code>::SPCResult</code>: SPCResult object that holds multiple outputs including weights.</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/spc.jl#L88-L99">source</a></section></details></article><h3 id="WENSLO"><a class="docs-heading-anchor" href="#WENSLO">WENSLO</a><a id="WENSLO-1"></a><a class="docs-heading-anchor-permalink" href="#WENSLO" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.WENSLO.wenslo"><a class="docstring-binding" href="#JMcDM.WENSLO.wenslo"><code>JMcDM.WENSLO.wenslo</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">wenslo(decisionMat, fns; normalization)</code></pre><p>Apply WENSLO (Weights by ENvelope and SLOpe) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>decisionMat::Matrix</code>: n × m matrix of objective values for n alternatives and m criteria </li><li><code>fns::Array{&lt;:Function, 1}</code>: m-vector of functions, either maximum or minimum for the default normalization.</li><li><code>normalization{&lt;:Function}</code>: Optional normalization function. The default is  <code>Normalizations.dividebycolumnsumnormalization</code>.</li></ul><p><strong>Description</strong></p><p>wenslo() applies the WENSLO method to calculate objective weights using a decision matrix with   n alternatives subject to m criteria. The weight of a criterion is proportional to the ratio of its envelope, which is  the length of the line that passes through its consecutive normalized values, to its slope. The class intervals are  calculated using the Sturges&#39; rule. Since the envelope uses the consecutive values, the weights depend on the order  of the alternatives. A constant criterion has no weight. The weights are equal if none of the criteria varies.</p><p><strong>Output</strong></p><ul><li><code>::WENSLOResult</code>: WENSLOResult object that holds multiple outputs including weights.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">julia&gt; decisionMat = [
+            660 1000 1600 18 1200
+            800 1000 1600 24 900
+            980 1000 2500 24 900
+            920 1500 1600 24 900
+           1380 1500 1500 24 1150
+           1230 1000 1600 24 1150
+            680 1500 1600 18 1100
+            960 2000 1600 12 1150
+       ];
+
+julia&gt; fns = [minimum, maximum, maximum, maximum, maximum];
+
+julia&gt; result = wenslo(decisionMat, fns);
+
+julia&gt; round.(result.w, digits = 4)
+5-element Vector{Float64}:
+ 0.3171
+ 0.2988
+ 0.1883
+ 0.1507
+ 0.0452</code></pre><p><strong>References</strong></p><p>Pamucar, Dragan, et al. &quot;A novel WENSLO and ALWAS multicriteria methodology and its application to green growth  performance evaluation.&quot; IEEE Transactions on Engineering Management 71 (2024): 9510-9525.  https://doi.org/10.1109/TEM.2023.3321697</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/wenslo.jl#L16-L67">source</a></section><section><div><pre><code class="language-julia hljs">wenslo(setting; normalization)</code></pre><p>Apply WENSLO (Weights by ENvelope and SLOpe) method for a given matrix and criteria types.</p><p><strong>Arguments:</strong></p><ul><li><code>setting::MCDMSetting</code>: MCDMSetting object. </li><li><code>normalization{&lt;:Function}</code>: Optional normalization function.</li></ul><p><strong>Output</strong></p><ul><li><code>::WENSLOResult</code>: WENSLOResult object that holds multiple outputs including weights.</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/wenslo.jl#L91-L102">source</a></section></details></article><h2 id="Subjective-Methods"><a class="docs-heading-anchor" href="#Subjective-Methods">Subjective Methods</a><a id="Subjective-Methods-1"></a><a class="docs-heading-anchor-permalink" href="#Subjective-Methods" title="Permalink"></a></h2><p>The subjective methods calculate the weights from the judgments of the decision makers.</p><h3 id="AHP"><a class="docs-heading-anchor" href="#AHP">AHP</a><a id="AHP-1"></a><a class="docs-heading-anchor-permalink" href="#AHP" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.AHP.ahp"><a class="docstring-binding" href="#JMcDM.AHP.ahp"><code>JMcDM.AHP.ahp</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">AHP(comparisonMatrixList, criteriaComparisonMatrix)</code></pre><p>Apply AHP (Analytical Hierarchy Process) for a given list of comparison matrices and criteria comparison matrix.</p><p><strong>Arguments:</strong></p><ul><li><code>comparisonMatrixList::Vector{Matrix{Float64}}</code>: Array of comparison matrices for all of the criteria. </li><li><code>criteriaComparisonMatrix::Matrix</code>: Criteria comparison matrix for AHP (Comparison of columns). </li></ul><p><strong>Description</strong></p><p>AHP is based on subjective comparison between criteria. The success of the method highly depends on  consistency of these comparison. The method test the consistency first. At the next step, weights are  calculated. The ordering of rows is determined by these weights.</p><p><strong>Output</strong></p><ul><li><code>::AHPResult</code>: AhpResult object that holds multiple outputs including calculated weights and scores.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">julia&gt; K = [
+	1 7 1/5 1/8 1/2 1/3 1/5 1
+	1/7 1 1/8 1/9 1/4 1/5 1/9 1/8
+	5 8 1 1/3 4 2 1 1
+	8 9 3 1 7 5 3 3
+	2 4 1/4 1/7 1 1/2 1/5 1/5
+	3 5 1/2 1/5 2 1 1/3 1/3
+	5 9 1 1/3 5 3 1 1
+	1 8 1 1/3 5 3 1 1
+]
+
+A1 = [
+	1 3 1/5 2
+	1/3 1 1/7 1/3
+	5 7 1 4
+	1/2 3 1/4 1
+]
+A2 = [
+	1 1/2 4 5
+	2 1 6 7
+	1/4 1/6 1 3
+	1/5 1/7 1/3 1
+]
+A3 = [
+	1 1/2 1/6 3
+	2 1 1/4 5
+	6 4 1 9
+	1/3 1/5 1/9 1
+]
+A4 = [
+	1 7 1/4 2
+	1/7 1 1/9 1/5
+	4 9 1 5
+	1/2 5 1/5 1
+]
+A5 = [
+	1 6 2 3
+	1/6 1 1/4 1/3
+	1/2 4 1 2
+	1/3 3 1/2 1
+]
+A6 = [
+	1 1/4 1/2 1/7
+	4 1 2 1/3
+	2 1/2 1 1/5
+	7 3 5 1
+]
+A7 = [
+	1 3 7 1
+	1/3 1 4 1/3
+	1/7 1/4 1 1/7
+	1 3 7 1
+]
+A8 = [
+	1 2 5 8
+	1/2 1 3 6
+	1/5 1/3 1 3
+	1/8 1/6 1/3 1
+]
+
+julia&gt; as = [A1, A2, A3, A4, A5, A6, A7, A8]
+julia&gt; result = ahp(as, K)</code></pre><p><strong>References</strong></p><p>Saaty, Thomas L. &quot;Decision making with the analytic hierarchy process.&quot; International journal of services sciences 1.1 (2008): 83-98.</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/ahp.jl#L164-L250">source</a></section></details></article><h3 id="Best-Worst"><a class="docs-heading-anchor" href="#Best-Worst">Best-Worst</a><a id="Best-Worst-1"></a><a class="docs-heading-anchor-permalink" href="#Best-Worst" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.BestWorstMethod.bestworst"><a class="docstring-binding" href="#JMcDM.BestWorstMethod.bestworst"><code>JMcDM.BestWorstMethod.bestworst</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">bestworst(pref_to_best::Vector{Int}, pref_to_worst::Vector{Int})::BestWorstResult
+
+The Best-Worst Method is a method for deriving weights from preference information. 
+The method is based on the idea that the best alternative should be as close as possible to the best alternative 
+and as far as possible from the worst alternative. 
+
+In `pref_to_best`, the best alternative should have the highest preference value of 1. 
+Similarly, in `pref_to_worst`, the worst alternative should have the highest preference value of 1.</code></pre><p><strong>Arguments</strong></p><ul><li><code>pref_to_best::Vector{Int}</code>: Vector of preferences for the best alternative. </li><li><code>pref_to_worst::Vector{Int}</code>: Vector of preferences for the worst alternative.</li></ul><p><strong>Returns</strong></p><ul><li><code>BestWorstResult</code>: A struct with the following fields:<ul><li><code>ε::Float64</code>: The value of epsilon.</li><li><code>weights::Vector</code>: The weights of the alternatives.</li></ul></li></ul><p><strong>Example</strong></p><pre><code class="language-julia hljs">using JMcDM
+pref_to_best = [8, 2, 1]
+pref_to_worst = [1, 5, 8]
+result = bestworst(pref_to_best, pref_to_worst)</code></pre><p><strong>References</strong></p><ul><li>Rezaei, Jafar. &quot;Best-worst multi-criteria decision-making method.&quot; Omega 53 (2015): 49-57.</li></ul><div class="admonition is-warning" id="Dependencies-ebb6474d5e3ff37b"><header class="admonition-header">Dependencies<a class="admonition-anchor" href="#Dependencies-ebb6474d5e3ff37b" title="Permalink"></a></header><div class="admonition-body"><p>This method is enabled when the JuMP and Ipopt packages are installed and loaded. Please first load the JuMP and Ipopt packages before using this method. The method is not available in the JMcDM module until the JuMP and Ipopt packages are loaded.</p></div></div></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/bestworst.jl#L16-L54">source</a></section></details></article><h3 id="DEMATEL"><a class="docs-heading-anchor" href="#DEMATEL">DEMATEL</a><a id="DEMATEL-1"></a><a class="docs-heading-anchor-permalink" href="#DEMATEL" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.DEMATEL.dematel"><a class="docstring-binding" href="#JMcDM.DEMATEL.dematel"><code>JMcDM.DEMATEL.dematel</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">    dematel(comparisonMat; threshold = nothing)</code></pre><p>Apply Dematel for a given comparison matrix.</p><p><strong>Arguments:</strong></p><ul><li><code>comparisonMat::Matrix</code>: n × n Matrix of input values where n is the number of criteria. Values are either 0, 1, 2, 3, or 4 which indicate the level of importance of the ith criterion relative to the jth criterion.</li><li><code>threshold::Union{Nothing, Float64}</code>: Optional threshold used in calculating values of influence matrix. It is calculated when the argument is omitted. </li></ul><p><strong>Description</strong></p><p>dematel() applies the Dematel method to calculate criteria weights, possibly for use in another multi-criteria decision making tool.</p><p><strong>Output</strong></p><ul><li><code>::DematelResult</code>: DematelResult object that holds many results including weights for each single criterion.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">julia&gt; K = [
+        0 3 0 2 0 0 0 0 3 0;
+        3 0 0 0 0 0 0 0 0 2;
+        4 1 0 2 1 3 1 2 3 2;
+        4 1 4 0 1 2 0 1 0 0;
+        3 2 3 1 0 3 0 2 0 0;
+        4 1 4 4 0 0 0 1 1 3;
+        3 0 0 0 0 2 0 0 0 0;
+        3 0 4 3 2 3 1 0 0 0;
+        4 3 2 0 0 1 0 0 0 2;
+        2 1 0 0 0 0 0 0 3 0
+    ];
+
+julia&gt; result = dematel(K);
+
+julia&gt; result.weights
+10-element Array{Float64,1}:
+ 0.1686568559124561
+ 0.07991375718719543
+ 0.14006200243438863
+ 0.10748052790517183
+ 0.08789022388276985
+ 0.12526272598854982
+ 0.03067915023486491
+ 0.10489168834828348
+ 0.092654758940811
+ 0.06250830916550884</code></pre><p><strong>References</strong></p><p>Celikbilek Yakup, Cok Kriterli Karar Verme Yontemleri, Aciklamali ve Karsilastirmali Saglik Bilimleri Uygulamalari ile. Editor: Muhlis Ozdemir, Nobel Kitabevi, Ankara, 2018</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/dematel.jl#L24-L74">source</a></section></details></article><h3 id="FUCOM"><a class="docs-heading-anchor" href="#FUCOM">FUCOM</a><a id="FUCOM-1"></a><a class="docs-heading-anchor-permalink" href="#FUCOM" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.FUCOM.fucom"><a class="docstring-binding" href="#JMcDM.FUCOM.fucom"><code>JMcDM.FUCOM.fucom</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">fucom(priorities)</code></pre><p>Apply FUCOM (Full Consistency Method) method for determining the weights of the criteria using the judgments of a decision maker.</p><p><strong>Arguments:</strong></p><ul><li><code>priorities::Vector</code>: m-vector of the priorities of the criteria. The priority of the most important criterion is 1 and  the priority of a criterion that is x times less important is x, e.g. in the scale of 1-9. The criteria can be in any order.</li></ul><p><strong>Description</strong></p><p>fucom() applies the FUCOM method to calculate subjective weights. The method minimizes the deviation from full consistency  (DFC) subject to the ratios of the weights of the consecutive criteria and their transitivity. The ratios are derived from  the priorities, so they are always transitive, DFC is zero, and the weights are proportional to the reciprocals  of the priorities. An optimization package is not required.</p><p>If the comparative priorities of the consecutive criteria are known, e.g. the first criterion is 1.08 times more important than  the second one, which is 1.25 times more important than the third one, use <code>fucom(cumprod([1, 1.08, 1.25]))</code>.</p><p><strong>Output</strong></p><ul><li><code>::FUCOMResult</code>: FUCOMResult object that holds multiple outputs including weights.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">julia&gt; result = fucom([2.1, 1, 3, 3, 7]);
+
+julia&gt; round.(result.w, digits = 3)
+5-element Vector{Float64}:
+ 0.208
+ 0.438
+ 0.146
+ 0.146
+ 0.062</code></pre><p><strong>References</strong></p><p>Pamučar, Dragan, Željko Stević, and Siniša Sremac. &quot;A new model for determining weight coefficients of criteria in MCDM  models: Full consistency method (FUCOM).&quot; Symmetry 10.9 (2018): 393. https://doi.org/10.3390/sym10090393</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/fucom.jl#L15-L54">source</a></section></details></article><h3 id="LBWA"><a class="docs-heading-anchor" href="#LBWA">LBWA</a><a id="LBWA-1"></a><a class="docs-heading-anchor-permalink" href="#LBWA" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.LBWA.lbwa"><a class="docstring-binding" href="#JMcDM.LBWA.lbwa"><code>JMcDM.LBWA.lbwa</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">lbwa(levels, values; elasticity)</code></pre><p>Apply LBWA (Level Based Weight Assessment) method for determining the weights of the criteria using the judgments of a decision maker.</p><p><strong>Arguments:</strong></p><ul><li><code>levels::Vector{Int}</code>: m-vector of the levels of the criteria. The level of a criterion is i if the most important criterion  is at least i times and less than i + 1 times more important than it.</li><li><code>values::Vector</code>: m-vector of the values that compare the criteria in the same level. The lower values are more important. The  most important criterion has the level 1 and the value 0.</li><li><code>elasticity::Real</code>: Optional elasticity coefficient (r₀). It must be greater than the number of criteria in the largest level (r).  The default is r + 1.</li></ul><p><strong>Description</strong></p><p>lbwa() applies the LBWA method to calculate subjective weights. The influence of a criterion in the level i with the value I is  r₀ / (i r₀ + I) and the weights are proportional to the influences. The values must be smaller than r₀, so a  criterion in a level is always more important than the criteria in the next levels.</p><p><strong>Output</strong></p><ul><li><code>::LBWAResult</code>: LBWAResult object that holds multiple outputs including weights.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">julia&gt; levels = [1, 1, 1, 2, 1, 1, 1, 2];
+
+julia&gt; values = [4, 0, 5, 2, 2, 4, 3, 1];
+
+julia&gt; result = lbwa(levels, values);
+
+julia&gt; round.(result.w, digits = 3)
+8-element Vector{Float64}:
+ 0.121
+ 0.191
+ 0.111
+ 0.084
+ 0.148
+ 0.121
+ 0.134
+ 0.089</code></pre><p><strong>References</strong></p><p>Žižović, Mališa, and Dragan Pamučar. &quot;New model for determining criteria weights: Level Based Weight Assessment (LBWA)  model.&quot; Decision Making: Applications in Management and Engineering 2.2 (2019): 126-137.  https://doi.org/10.31181/dmame1902102z</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/lbwa.jl#L17-L64">source</a></section></details></article><h3 id="PIPRECIA-S"><a class="docs-heading-anchor" href="#PIPRECIA-S">PIPRECIA-S</a><a id="PIPRECIA-S-1"></a><a class="docs-heading-anchor-permalink" href="#PIPRECIA-S" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.PIPRECIAS.piprecias"><a class="docstring-binding" href="#JMcDM.PIPRECIAS.piprecias"><code>JMcDM.PIPRECIAS.piprecias</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">piprecias(s)</code></pre><p>Apply PIPRECIA-S (Simplified Pivot Pairwise Relative Criteria Importance Assessment) method for determining the weights of the criteria using the judgments of a decision maker.</p><p><strong>Arguments:</strong></p><ul><li><code>s::Vector</code>: m-vector of the relative importance of the criteria with respect to the first criterion. The value is 1 for the  first criterion and the criteria with the same importance, in the interval of (1, 1.9] for the more important criteria, and in the  interval of [0.1, 1) for the less important criteria. </li></ul><p><strong>Description</strong></p><p>piprecias() applies the PIPRECIA-S method to calculate subjective weights. The weights are proportional to 1 / (2 - s[j]). The  criteria are not required to be sorted by importance. </p><p><strong>Output</strong></p><ul><li><code>::PIPRECIASResult</code>: PIPRECIASResult object that holds multiple outputs including weights.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">julia&gt; result = piprecias([1, 0.9, 0.8, 0.65, 0.6]);
+
+julia&gt; round.(result.w, digits = 2)
+5-element Vector{Float64}:
+ 0.24
+ 0.22
+ 0.2
+ 0.18
+ 0.17</code></pre><p><strong>References</strong></p><p>Stanujkic, Dragisa, et al. &quot;Simplified Pivot Pairwise Relative Criteria Importance Assessment (PIPRECIA-S) method.&quot;  Romanian Journal of Economic Forecasting 24.4 (2021): 141-154.</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/piprecias.jl#L15-L50">source</a></section></details></article><h3 id="RANCOM"><a class="docs-heading-anchor" href="#RANCOM">RANCOM</a><a id="RANCOM-1"></a><a class="docs-heading-anchor-permalink" href="#RANCOM" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.RANCOM.rancom"><a class="docstring-binding" href="#JMcDM.RANCOM.rancom"><code>JMcDM.RANCOM.rancom</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">rancom(ranks)</code></pre><p>Apply RANCOM (RANking COMparison) method for determining the weights of the criteria using the judgments of a decision maker.</p><p><strong>Arguments:</strong></p><ul><li><code>ranks::Vector</code>: m-vector of the ranks of the criteria. The most important criterion has the lowest rank. The criteria with the  same importance have the same rank.</li></ul><p><strong>Description</strong></p><p>rancom() applies the RANCOM method to calculate subjective weights. The matrix of ranking comparison is constructed using the  ranks. An element is 1 if the criterion in the row is more important than the criterion in the column, 0.5 if they are equally  important, and 0 otherwise. The weights are proportional to the row sums.</p><p><strong>Output</strong></p><ul><li><code>::RANCOMResult</code>: RANCOMResult object that holds multiple outputs including weights.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">julia&gt; result = rancom([1, 2, 4, 3]);
+
+julia&gt; result.w
+4-element Vector{Float64}:
+ 0.4375
+ 0.3125
+ 0.0625
+ 0.1875</code></pre><p><strong>References</strong></p><p>Więckowski, Jakub, et al. &quot;RANCOM: A novel approach to identifying criteria relevance based on inaccuracy expert  judgments.&quot; Engineering Applications of Artificial Intelligence 122 (2023): 106114.  https://doi.org/10.1016/j.engappai.2023.106114</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/rancom.jl#L15-L50">source</a></section><section><div><pre><code class="language-julia hljs">rancom(comparisonMatrix)</code></pre><p>Apply RANCOM (RANking COMparison) method for a given matrix of ranking comparison. </p><p><strong>Arguments:</strong></p><ul><li><code>comparisonMatrix::Matrix</code>: m × m matrix. The element in the row i and the column j is 1 if the criterion i is more important than  the criterion j, 0.5 if they are equally important, and 0 otherwise. The comparisons are not required to be transitive.</li></ul><p><strong>Output</strong></p><ul><li><code>::RANCOMResult</code>: RANCOMResult object that holds multiple outputs including weights.</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/rancom.jl#L56-L67">source</a></section></details></article><h3 id="SIWEC"><a class="docs-heading-anchor" href="#SIWEC">SIWEC</a><a id="SIWEC-1"></a><a class="docs-heading-anchor-permalink" href="#SIWEC" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.SIWEC.siwec"><a class="docstring-binding" href="#JMcDM.SIWEC.siwec"><code>JMcDM.SIWEC.siwec</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">siwec(ratings)</code></pre><p>Apply SIWEC (Simple Weight Calculation) method for determining the weights of the criteria using the judgments of a decision maker.</p><p><strong>Arguments:</strong></p><ul><li><code>ratings::Matrix</code>: k × m matrix of the ratings of k decision makers for m criteria. The higher ratings are more important.</li></ul><p><strong>Description</strong></p><p>siwec() applies the SIWEC method to calculate subjective weights. The ratings are divided by the largest one and multiplied by  the standard deviation of the ratings of the decision maker. The weights are proportional to the sums over the decision makers.  A decision maker that gives the same rating to all of the criteria has no effect. The weights are equal if all of  the decision makers do so.</p><p><strong>Output</strong></p><ul><li><code>::SIWECResult</code>: SIWECResult object that holds multiple outputs including weights.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">julia&gt; ratings = [
+           8 10 7 9 9 5 7 9 7 4 4
+           9 9 7 8 9 6 7 9 6 4 4
+           9 8 7 9 9 5 7 10 5 4 4
+           10 8 7 8 9 6 7 8 5 3 4
+           9 9 9 8 9 7 7 8 5 5 4
+           9 10 8 8 8 7 6 8 4 5 5
+           9 10 7 8 9 7 8 8 5 5 3
+       ];
+
+julia&gt; result = siwec(ratings);
+
+julia&gt; round.(result.w, digits = 3)
+11-element Vector{Float64}:
+ 0.116
+ 0.117
+ 0.095
+ 0.107
+ 0.114
+ 0.078
+ 0.09
+ 0.11
+ 0.068
+ 0.055
+ 0.051</code></pre><p><strong>References</strong></p><p>Puška, Adis, et al. &quot;Application of the new simple weight calculation (SIWEC) method in the case study in the sales channels of  agricultural products.&quot; MethodsX 13 (2024): 102930. https://doi.org/10.1016/j.mex.2024.102930</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/siwec.jl#L17-L68">source</a></section></details></article><h3 id="SWARA"><a class="docs-heading-anchor" href="#SWARA">SWARA</a><a id="SWARA-1"></a><a class="docs-heading-anchor-permalink" href="#SWARA" title="Permalink"></a></h3><article><details class="docstring" open="true"><summary id="JMcDM.SWARA.swara"><a class="docstring-binding" href="#JMcDM.SWARA.swara"><code>JMcDM.SWARA.swara</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">swara(s; order)</code></pre><p>Apply SWARA (Step-wise Weight Assessment Ratio Analysis) method for determining the weights of the criteria using the judgments of a decision maker.</p><p><strong>Arguments:</strong></p><ul><li><code>s::Vector</code>: m-vector of the comparative importance of the average value. The criteria are sorted from the most important  to the least important, and <code>s[j]</code> is how much the criterion j - 1 is more important than the criterion j, e.g. 0.35 for 35%. The  first element is 0, since the first criterion is not compared.</li><li><code>order::Vector{Int}</code>: Optional indices of the sorted criteria. <code>order[1]</code> is the index of the most important criterion. The  default is <code>1:m</code>, that is, the criteria of the problem are already sorted.</li></ul><p><strong>Description</strong></p><p>swara() applies the SWARA method to calculate subjective weights. The weight of the criterion j is the weight of the previous  criterion divided by 1 + s[j], and the weights are divided by their sum. The weights are returned in the original order  of the criteria, not in the sorted order.</p><p><strong>Output</strong></p><ul><li><code>::SWARAResult</code>: SWARAResult object that holds multiple outputs including weights.</li></ul><p><strong>Examples</strong></p><pre><code class="language-julia-repl hljs">julia&gt; result = swara([0, 0, 0.35, 0.2, 0.3, 0, 0.4]);
+
+julia&gt; round.(result.w, digits = 3)
+7-element Vector{Float64}:
+ 0.215
+ 0.215
+ 0.159
+ 0.133
+ 0.102
+ 0.102
+ 0.073</code></pre><p><strong>References</strong></p><p>Keršulienė, Violeta, Edmundas Kazimieras Zavadskas, and Zenonas Turskis. &quot;Selection of rational dispute resolution method  by applying new step‐wise weight assessment ratio analysis (SWARA).&quot; Journal of Business Economics and Management  11.2 (2010): 243-258. https://doi.org/10.3846/jbem.2010.12</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/jbytecode/JMcDM/blob/876877327b313e333cc453feba2c84c7d60c09db/src/swara.jl#L16-L57">source</a></section></details></article></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../mcdms/">« MCDM Methods</a><a class="docs-footer-nextpage" href="../normalizations/">Normalization Methods »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Thursday 31 December 2026 18:12">Thursday 31 December 2026</span>. Using Julia version 1.11.9.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
