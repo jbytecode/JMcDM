@@ -190,6 +190,9 @@ The following methods use the judgments of the decision makers instead of a deci
 - PROBID (Preference Ranking On the Basis of Ideal-average Distance)
 - WEDBA (Weighted Euclidean Distance Based Approach)
 - sPROBID (simplified PROBID)
+- MARA (Magnitude of the Area for the Ranking of Alternatives)
+- RAFSI (Ranking of Alternatives through Functional mapping of criterion sub-intervals into a Single Interval)
+- REGIME
 
 ### Fuzzy MCDM Tools
 
