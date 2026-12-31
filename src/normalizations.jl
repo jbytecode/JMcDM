@@ -186,6 +186,31 @@ end
 
 
 """
+    reversedividebycolumnmaxnormalization(mat::Matrix, fns)
+
+Divides the values by the maximums of the columns, `x / max`, for the maximized criteria. The scale is reversed for the 
+minimized criteria, as `1 - (x - min) / max`, so the best value is always 1.
+
+Default normalization method for CRITIC-M.
+"""
+function reversedividebycolumnmaxnormalization(mat::Matrix, fns)::Matrix
+    mat = floatifinteger(mat)
+    result = similar(mat)
+    for j = 1:size(mat, 2)
+        column = mat[:, j]
+        if fns[j] == maximum
+            result[:, j] = column ./ maximum(column)
+        elseif fns[j] == minimum
+            result[:, j] = 1 .- (column .- minimum(column)) ./ maximum(column)
+        else
+            throw(ArgumentError("the function of the criterion $j must be either maximum or minimum"))
+        end
+    end
+    return result
+end
+
+
+"""
     targetrangenormalization(mat::Matrix, fns)
 
 Normalizes the values by their distances to the ideal values `fns[j](mat[:, j])` relative to the ranges 
