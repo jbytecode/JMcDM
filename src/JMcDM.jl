@@ -158,6 +158,9 @@ include("swara.jl")
 include("piprecias.jl")
 include("siwec.jl")
 include("rancom.jl")
+include("roc.jl")
+include("rrw.jl")
+include("rsw.jl")
 include("multimoora.jl")
 include("ocra.jl")
 include("lmaw.jl")
@@ -187,6 +190,7 @@ include("wedba.jl")
 include("mara.jl")
 include("rafsi.jl")
 include("regime.jl")
+include("macbeth.jl")
 
 include("copeland.jl")
 include("borda.jl")
@@ -254,6 +258,9 @@ import .SWARA: swara, SWARAResult
 import .PIPRECIAS: piprecias, PIPRECIASResult
 import .SIWEC: siwec, SIWECResult
 import .RANCOM: rancom, RANCOMResult
+import .ROC: roc, ROCResult
+import .RRW: rrw, RRWResult
+import .RSW: rsw, RSWResult
 import .MULTIMOORA: multimoora, MULTIMOORAResult, MULTIMOORAMethod
 import .OCRA: ocra, OCRAResult, OCRAMethod
 import .LMAW: lmaw, LMAWResult, LMAWMethod
@@ -276,6 +283,7 @@ import .SPROBID: sprobid, SPROBIDResult, SPROBIDMethod
 import .MARA: mara, MARAResult, MARAMethod
 import .RAFSI: rafsi, RAFSIResult, RAFSIMethod
 import .REGIME: regime, REGIMEResult, REGIMEMethod
+import .MACBETH: macbeth, MACBETHResult, MACBETHMethod
 import .CRADIS: cradis, CradisMethod, CRADISResult
 import .Borda: borda
 
@@ -347,6 +355,7 @@ export SPROBIDMethod
 export MARAMethod
 export RAFSIMethod
 export REGIMEMethod
+export MACBETHMethod
 
 export MCDMSetting
 
@@ -408,6 +417,9 @@ export LBWAResult
 export SWARAResult
 export PIPRECIASResult
 export SIWECResult
+export ROCResult
+export RRWResult
+export RSWResult
 export RANCOMResult
 export MULTIMOORAResult
 export OCRAResult
@@ -433,6 +445,7 @@ export SPROBIDResult
 export MARAResult
 export RAFSIResult
 export REGIMEResult
+export MACBETHResult
 
 #  export SCDM types
 export SCDMResult
@@ -514,6 +527,9 @@ export swara
 export piprecias
 export siwec
 export rancom
+export roc
+export rrw
+export rsw
 export multimoora
 export ocra
 export lmaw
@@ -539,6 +555,7 @@ export sprobid
 export mara
 export rafsi
 export regime
+export macbeth
 
 #  export SCDM tools
 export laplace

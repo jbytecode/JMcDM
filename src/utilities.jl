@@ -122,6 +122,22 @@ criteria that have nonzero deviations.
 scorestoweights(scores::Vector, deviations::Vector)::Vector =
     iszero(sum(scores)) ? scorestoweights(float(.!iszero.(deviations))) : scorestoweights(scores)
 
+"""
+    rankstoweights(ranks, positionweights)
+
+Return the weights of the criteria for the given weights of the positions in the ranking. The criterion with the lowest 
+rank has the first position. The criteria with the same rank share the total weight of their positions equally.
+"""
+function rankstoweights(ranks::Vector{<:Real}, positionweights::Vector{Float64})::Vector{Float64}
+    order = sortperm(ranks)
+    w = zeros(Float64, length(ranks))
+    for rank in unique(ranks)
+        positions = findall(==(rank), ranks[order])
+        w[order[positions]] .= sum(positionweights[positions]) / length(positions)
+    end
+    return w
+end
+
 function normalize(v1::Vector)::Vector
     return v1 ./ euclidean(v1)
 end

@@ -83,6 +83,11 @@ JMcDM.lmaw
 JMcDM.mabac
 ```
 
+### MACBETH
+```@docs
+JMcDM.macbeth
+```
+
 ### MAIRCA
 ```@docs
 JMcDM.mairca
