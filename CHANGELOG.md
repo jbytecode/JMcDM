@@ -6,6 +6,7 @@
 - `mcdm` is implemented with multiple dispatch. Each ranking method defines its own `mcdm` method next to its type, so new methods can be added without changing the package
 - `mcdm` works with `RAMMethod`, `TODIMMethod`, and `CradisMethod`. `CradisMethod` was exported but not defined
 - `copeland` uses the options of the methods, which were ignored for most of them, so the results change if different options are given. It works with all of the ranking methods except `ElectreMethod`, and the keys are numbered if a method is used more than once, e.g. `"Moora"` and `"Moora2"`
+- `summary` is implemented with `mcdm`. `:ram`, `:todim`, `:cradis`, `:codas`, `:moosra`, `:piv`, `:psi`, `:lmaw`, `:ocra`, `:aroman`, and `:fuca` are also available
 - Implement CCSD (Correlation Coefficient and Standard Deviation) method for determining weights
 - Implement Angular (Angle) method for determining weights
 - Implement D-CRITIC (Distance Correlation-based CRITIC) method for determining weights

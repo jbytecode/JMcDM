@@ -1,4 +1,59 @@
 """
+    summarymethods()
+
+Return the ranking methods that can be used in `summary` with their default options. The methods with required 
+arguments, e.g. `PrometheeMethod`, are not included.
+"""
+summarymethods()::Dict{Symbol,MCDMMethod} = Dict{Symbol,MCDMMethod}(
+    :topsis => TopsisMethod(),
+    :electre => ElectreMethod(),
+    :cocoso => CocosoMethod(),
+    :copras => CoprasMethod(),
+    :moora => MooraMethod(),
+    :vikor => VikorMethod(),
+    :grey => GreyMethod(),
+    :aras => ArasMethod(),
+    :saw => SawMethod(),
+    :wpm => WPMMethod(),
+    :waspas => WaspasMethod(),
+    :edas => EdasMethod(),
+    :marcos => MarcosMethod(),
+    :mabac => MabacMethod(),
+    :mairca => MaircaMethod(),
+    :rov => ROVMethod(),
+    :wisp => WISPMethod(),
+    :raps => RAPSMethod(),
+    :mcrat => MCRATMethod(),
+    :cobra => COBRAMethod(),
+    :rawec => RAWECMethod(),
+    :rams => RAMSMethod(),
+    :ratmi => RATMIMethod(),
+    :syai => SYAIMethod(),
+    :probid => PROBIDMethod(),
+    :sprobid => SPROBIDMethod(),
+    :wedba => WEDBAMethod(),
+    :multimoora => MULTIMOORAMethod(),
+    :ram => RAMMethod(),
+    :todim => TODIMMethod(),
+    :cradis => CradisMethod(),
+    :codas => CodasMethod(),
+    :moosra => MoosraMethod(),
+    :piv => PIVMethod(),
+    :psi => PSIMethod(),
+    :lmaw => LMAWMethod(),
+    :ocra => OCRAMethod(),
+    :aroman => AROMANMethod(),
+    :fuca => FucaMethod(),
+)
+
+
+# The best index of ELECTRE is a tuple, since it can select more than one alternative
+bestalternatives(method::MCDMMethod, result::MCDMResult) =
+    hasproperty(result, :bestIndex) ? result.bestIndex :
+    findall(==(1), alternativeranks(method, result))
+
+
+"""
         summary(decisionMat, weights, fns, methods)
 
 Apply more methods for a given decision problem. The methods accept standard number of arguments.   
@@ -7,7 +62,7 @@ Apply more methods for a given decision problem. The methods accept standard num
  - `decisionMat::Matrix`: n × m matrix of objective values for n candidate (or strategy) and m criteria 
  - `weights::Array{Float64, 1}`: m-vector of weights that sum up to 1.0. If the sum of weights is not 1.0, it is automatically normalized.
  - `fns::Array{<:Function, 1}`: m-vector of function that are either minimize or maximize.
- - `methods::Array{Symbol, 1}`: Array of symbols. The elements can be :topsis, :electre, :cocoso, :copras, :moora, :vikor, :grey, :aras, :saw, :wpm, :waspas, :edas, :marcos, :mabac, :mairca, :rov, :wisp, :raps, :mcrat, :cobra, :rawec, :rams, :ratmi, :syai, :probid, :sprobid, :wedba, :multimoora
+ - `methods::Array{Symbol, 1}`: Array of symbols. The elements can be :topsis, :electre, :cocoso, :copras, :moora, :vikor, :grey, :aras, :saw, :wpm, :waspas, :edas, :marcos, :mabac, :mairca, :rov, :wisp, :raps, :mcrat, :cobra, :rawec, :rams, :ratmi, :syai, :probid, :sprobid, :wedba, :multimoora, :ram, :todim, :cradis, :codas, :moosra, :piv, :psi, :lmaw, :ocra, :aroman, :fuca
 
 # Description 
     This method outputs a summarized output using more than MCDM methods in a comparable way. 
@@ -50,192 +105,20 @@ function summary(
     methods::Array{Symbol,1},
 )::Dict where {F<:Function}
 
-    nmethods = length(methods)
-    nalternatives, _ = size(decisionMat)
+    nalternatives = size(decisionMat, 1)
+    available = summarymethods()
 
     resultdf = Dict()
 
-    check = " ✅ "
-
-    if :topsis in methods
-        topresult = topsis(decisionMat, weights, fns)
-        resultdf[:, :topsis] = map(x -> if topresult.bestIndex == x
-            check
-        else
-            " "
-        end, 1:nalternatives)
-    end
-
-    if :electre in methods
-        # electre best index is a tuple 
-        result = electre(decisionMat, weights, fns)
-        resultdf[:, :electre] = map(x -> if x in result.bestIndex
-            check
-        else
-            " "
-        end, 1:nalternatives)
-    end
-
-    if :cocoso in methods
-        result = cocoso(decisionMat, weights, fns)
-        resultdf[:, :cocoso] = map(x -> if result.bestIndex == x
-            check
-        else
-            " "
-        end, 1:nalternatives)
-    end
-
-    if :copras in methods
-        result = copras(decisionMat, weights, fns)
-        resultdf[:, :copras] = map(x -> if result.bestIndex == x
-            check
-        else
-            " "
-        end, 1:nalternatives)
-    end
-
-    if :moora in methods
-        result = moora(decisionMat, weights, fns)
-        resultdf[:, :moora] = map(x -> if result.bestIndex == x
-            check
-        else
-            " "
-        end, 1:nalternatives)
-    end
-
-    if :vikor in methods
-        result = vikor(decisionMat, weights, fns)
-        resultdf[:, :vikor] = map(x -> if result.bestIndex == x
-            check
-        else
-            " "
-        end, 1:nalternatives)
-    end
-
-    if :grey in methods
-        result = grey(decisionMat, weights, fns)
-        resultdf[:, :grey] = map(x -> if result.bestIndex == x
-            check
-        else
-            " "
-        end, 1:nalternatives)
-    end
-
-    if :aras in methods
-        result = aras(decisionMat, weights, fns)
-        resultdf[:, :aras] = map(x -> if result.bestIndex == x
-            check
-        else
-            " "
-        end, 1:nalternatives)
-    end
-
-    if :saw in methods
-        result = saw(decisionMat, weights, fns)
-        resultdf[:, :saw] = map(x -> if result.bestIndex == x
-            check
-        else
-            " "
-        end, 1:nalternatives)
-    end
-
-    if :wpm in methods
-        result = wpm(decisionMat, weights, fns)
-        resultdf[:, :wpm] = map(x -> if result.bestIndex == x
-            check
-        else
-            " "
-        end, 1:nalternatives)
-    end
-
-    if :waspas in methods
-        result = waspas(decisionMat, weights, fns)
-        resultdf[:, :waspas] = map(x -> if result.bestIndex == x
-            check
-        else
-            " "
-        end, 1:nalternatives)
-    end
-
-    if :edas in methods
-        result = edas(decisionMat, weights, fns)
-        resultdf[:, :edas] = map(x -> if result.bestIndex == x
-            check
-        else
-            " "
-        end, 1:nalternatives)
-    end
-
-    if :marcos in methods
-        result = marcos(decisionMat, weights, fns)
-        resultdf[:, :marcos] = map(x -> if result.bestIndex == x
-            check
-        else
-            " "
-        end, 1:nalternatives)
-    end
-
-    if :mabac in methods
-        result = mabac(decisionMat, weights, fns)
-        resultdf[:, :mabac] = map(x -> if result.bestIndex == x
-            check
-        else
-            " "
-        end, 1:nalternatives)
-    end
-
-    if :mairca in methods
-        result = mairca(decisionMat, weights, fns)
-        resultdf[:, :mairca] = map(x -> if result.bestIndex == x
-            check
-        else
-            " "
-        end, 1:nalternatives)
-    end
-
-    if :copras in methods
-        result = copras(decisionMat, weights, fns)
-        resultdf[:, :copras] = map(x -> if result.bestIndex == x
-            check
-        else
-            " "
-        end, 1:nalternatives)
-    end
-
-    if :rov in methods
-        result = rov(decisionMat, weights, fns)
-        resultdf[:, :rov] = map(x -> if result.bestIndex == x
-            check
-        else
-            " "
-        end, 1:nalternatives)
-    end
-
-    othermethods = (
-        :wisp => wisp,
-        :raps => raps,
-        :mcrat => mcrat,
-        :cobra => cobra,
-        :rawec => rawec,
-        :rams => rams,
-        :ratmi => ratmi,
-        :syai => syai,
-        :probid => probid,
-        :sprobid => sprobid,
-        :wedba => wedba,
-        :multimoora => multimoora,
-    )
-
-    for (name, method) in othermethods
-        if name in methods
-            result = method(decisionMat, weights, fns)
-            resultdf[:, name] =
-                map(x -> result.bestIndex == x ? check : " ", 1:nalternatives)
-        end
-    end
-
     for name in methods
-        haskey(resultdf, (:, name)) || @warn "summary() does not implement the method: $name"
+        if !haskey(available, name)
+            @warn "summary() does not implement the method: $name"
+            continue
+        end
+
+        method = available[name]
+        best = bestalternatives(method, mcdm(decisionMat, weights, fns, method))
+        resultdf[:, name] = map(x -> x in best ? " ✅ " : " ", 1:nalternatives)
     end
 
     return resultdf
@@ -251,7 +134,7 @@ Apply more methods for a given decision problem. The methods accept standard num
 
 # Arguments:
  - `setting::MCDMSetting`: MCDMSetting object. 
- - `methods::Array{Symbol, 1}`: Array of symbols. The elements can be :topsis, :electre, :cocoso, :copras, :moora, :vikor, :grey, :aras, :saw, :wpm, :waspas, :edas, :marcos, :mabac, :mairca, :rov, :wisp, :raps, :mcrat, :cobra, :rawec, :rams, :ratmi, :syai, :probid, :sprobid, :wedba, :multimoora
+ - `methods::Array{Symbol, 1}`: Array of symbols. The elements can be :topsis, :electre, :cocoso, :copras, :moora, :vikor, :grey, :aras, :saw, :wpm, :waspas, :edas, :marcos, :mabac, :mairca, :rov, :wisp, :raps, :mcrat, :cobra, :rawec, :rams, :ratmi, :syai, :probid, :sprobid, :wedba, :multimoora, :ram, :todim, :cradis, :codas, :moosra, :piv, :psi, :lmaw, :ocra, :aroman, :fuca
 
 # Description 
     This method outputs a summarized output using more than MCDM methods in a comparable way. 

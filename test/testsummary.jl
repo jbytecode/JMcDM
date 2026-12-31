@@ -69,7 +69,52 @@
         end
     end
 
+    @testset "Methods implemented in 0.8.9" begin
+        newmethods = [
+            :todim => todim,
+            :cradis => cradis,
+            :codas => codas,
+            :moosra => moosra,
+            :piv => piv,
+            :lmaw => lmaw,
+            :ocra => ocra,
+            :aroman => aroman,
+            :fuca => fuca,
+        ]
+
+        result = JMcDM.summary(dmat, weights, fns, [first.(newmethods); :ram; :psi])
+
+        @test length(result) == length(newmethods) + 2
+        for (name, method) in newmethods
+            best = method(dmat, weights, fns).bestIndex
+            @test findall(==(" ✅ "), result[(:, name)]) == [best]
+        end
+        @test findall(==(" ✅ "), result[(:, :ram)]) == [argmax(ram(dmat, weights, fns).scores)]
+        # PSI does not use the weights
+        @test findall(==(" ✅ "), result[(:, :psi)]) == [psi(dmat, fns).bestIndex]
+    end
+
+    @testset "Every ranking method with default options is available" begin
+        # These are the weighting methods and the methods with required arguments
+        excluded = [
+            CriticMethod, MERECMethod, LOPCOWMethod, MPSIMethod, LODECIMethod,
+            ERVDMethod, PrometheeMethod, RimMethod, SpotisMethod,
+        ]
+        # SECA is available only if JuMP and Ipopt are loaded. It finds the weights and the scores together.
+        methodnames = filter(n -> endswith(string(n), "Method") && n != :SECAMethod, names(JMcDM))
+        exported = map(n -> getfield(JMcDM, n), methodnames)
+        types = filter(T -> T isa Type && T <: MCDMMethod && T != MCDMMethod && !(T in excluded), exported)
+        available = JMcDM.summarymethods()
+        @test Set(types) == Set(typeof.(values(available)))
+
+        result = JMcDM.summary(MCDMSetting(dmat, weights, fns), collect(keys(available)))
+        @test length(result) == length(available)
+        @test all(x -> " ✅ " in x, values(result))
+    end
+
     @testset "Unknown method" begin
         @test_logs (:warn,) JMcDM.summary(dmat, weights, fns, [:unknownmethod])
+        result = @test_logs (:warn,) JMcDM.summary(dmat, weights, fns, [:unknownmethod, :topsis])
+        @test collect(keys(result)) == [(:, :topsis)]
     end
 end
