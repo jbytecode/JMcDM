@@ -101,6 +101,7 @@ Please check out the reference manual [here](https://jbytecode.github.io/JMcDM/)
 - CILOS (The Criterion Impact Loss Method)
 - CRISUS (CRiterion Importance based on SUm of Squares)
 - CRITIC (CRiteria Importance Through Intercriteria Correlation)
+- CRITIC-M (Modified CRITIC)
 - D-CRITIC (Distance Correlation-based CRITIC)
 - Entropy
 - GINI Coefficient Method
