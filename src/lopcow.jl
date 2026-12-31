@@ -32,6 +32,7 @@ Apply LOPCOW (LOgarithmic Percentage Change-driven Objective Weighting) method f
 # Description 
 lopcow() applies the LOPCOW method to calculate objective weights using a decision matrix with  
 n alternatives subject to m criteria which are supposed to be either maximized or minimized.
+A constant criterion has no weight and does not affect the others. The weights are equal if none of the criteria varies.
 
 # Output 
 - `::LOPCOWResult`: LOPCOWResult object that holds multiple outputs including weighting and best index.
@@ -85,19 +86,17 @@ function lopcow(
 
     zerotype = eltype(decisionMat[:, 1])
 
-    normalizedMat = normalization(decisionMat, fns)
+    normalizedMat = Utilities.zeroconstantcolumns(normalization(decisionMat, fns))
 
     PV = zeros(zerotype, col)
 
     for i = 1:col
+        # The percentage value of a constant criterion is not defined
+        all(iszero, normalizedMat[:,i]) && continue
         PV[i] = log(sqrt(sum(normalizedMat[:,i].*normalizedMat[:,i])/row)/std(normalizedMat[:,i]))*100
     end
 
-    w = zeros(zerotype, col)
-
-    for i = 1:col
-        w[i] = PV[i] ./ sum(PV)
-    end
+    w = Utilities.scorestoweights(PV)
 
     result = LOPCOWResult(decisionMat, w)
 

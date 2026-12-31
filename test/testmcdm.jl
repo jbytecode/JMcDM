@@ -69,5 +69,6 @@ include("mcdm/testtodim.jl")
 include("mcdm/testcradis.jl")
 include("mcdm/testspotis.jl")
 include("mcdm/testintegermatrix.jl")
+include("mcdm/testconstantcriteria.jl")
 	
 end

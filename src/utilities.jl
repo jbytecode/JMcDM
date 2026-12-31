@@ -113,6 +113,15 @@ function scorestoweights(scores::Vector)::Vector
     return iszero(total) ? fill(1 / length(scores), length(scores)) : scores ./ total
 end
 
+"""
+    scorestoweights(scores, deviations)
+
+Divide the scores of the criteria by their sum. If all of the scores are zero, the weights are shared equally by the 
+criteria that have nonzero deviations.
+"""
+scorestoweights(scores::Vector, deviations::Vector)::Vector =
+    iszero(sum(scores)) ? scorestoweights(float(.!iszero.(deviations))) : scorestoweights(scores)
+
 function normalize(v1::Vector)::Vector
     return v1 ./ euclidean(v1)
 end

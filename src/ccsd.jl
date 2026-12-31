@@ -96,7 +96,7 @@ function ccsd(
             # A perfect correlation can be slightly different from one because of the rounding errors
             distance < 1e-12 ? zero(distance) : sds[j] * sqrt(distance)
         end
-        updated = Utilities.scorestoweights(scores)
+        updated = Utilities.scorestoweights(scores, sds)
         converged = maximum(abs.(updated .- w)) <= tol
         # The weights can oscillate without averaging
         w = converged ? updated : (w .+ updated) ./ 2

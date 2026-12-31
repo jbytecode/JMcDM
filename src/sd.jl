@@ -30,6 +30,7 @@ Apply SD method for a given matrix and directions of optimization.
 
 # Description 
 sd() applies the SD method to calculate weights for a set of given criteria.
+A constant criterion has no weight and does not affect the others. The weights are equal if none of the criteria varies.
 
 # Output 
 - `::SDResult`: SDResult object that holds weights.
@@ -53,19 +54,11 @@ function sd(
 
     _, p = size(decisionMat)
 
-    decmat = decisionMat[:, :]
-    normalizedMat = similar(decmat)
-
-    normalizedMat = normalization(decisionMat, fns)
+    normalizedMat = Utilities.zeroconstantcolumns(normalization(decisionMat, fns))
 
     sds = map(ccol -> std(normalizedMat[:, ccol]), 1:p)
-    sumsds = sum(sds)
 
-    for i = 1:p
-        sds[i] = sds[i] / sumsds
-    end
-
-    return (SDResult(sds))
+    return SDResult(Utilities.scorestoweights(sds))
 end
 
 

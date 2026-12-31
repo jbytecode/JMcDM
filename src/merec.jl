@@ -119,9 +119,7 @@ function merec(
         end
     end
 
-    w = zeros(col)
-
-    w = E ./ sum(E)
+    w = Utilities.scorestoweights(E)
 
     result = MERECResult(decisionMat, w)
 
