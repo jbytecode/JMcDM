@@ -126,6 +126,11 @@ JMcDM.critic
 JMcDM.criticm
 ```
 
+## ROCOSD
+```@docs
+JMcDM.rocosd
+```
+
 
 ## CODAS
 ```@docs

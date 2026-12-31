@@ -32,6 +32,16 @@ function __init__()
             export BestWorstResult
         end
     end
+
+    # ROCOSD is a mixed-integer model, which is not supported by Ipopt
+    @require HiGHS = "87dc4568-4c63-4d18-b0c0-bb2238e4078b" begin
+        @require JuMP = "4076af6c-e467-56ae-b986-b466b2749572" begin
+            include("rocosd.jl")
+            import .ROCOSD: rocosd, ROCOSDResult
+            export rocosd
+            export ROCOSDResult
+        end
+    end
 end
 
 # Abstract Types
