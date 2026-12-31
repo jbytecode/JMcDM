@@ -130,6 +130,7 @@ include("promethee.jl")
 include("cocoso.jl")
 include("critic.jl")
 include("criticm.jl")
+include("gmdcritic.jl")
 include("entropy.jl")
 include("gini.jl")
 include("angular.jl")
@@ -220,6 +221,7 @@ import .COPRAS: copras, CoprasMethod, COPRASResult
 import .EDAS: edas, EdasMethod, EDASResult
 import .CRITIC: critic, CRITICResult, CriticMethod
 import .CRITICM: criticm, CRITICMResult
+import .GMDCRITIC: gmdcritic, GMDCRITICResult
 import .ELECTRE: electre, ElectreMethod, ElectreResult
 import .DEMATEL: dematel, DematelResult
 import .Entropy: entropy, EntropyResult
@@ -365,6 +367,7 @@ export PrometheeResult
 export CoCoSoResult
 export CRITICResult
 export CRITICMResult
+export GMDCRITICResult
 export EntropyResult
 export GiniResult
 export AngularResult
@@ -465,6 +468,7 @@ export promethee, prometLinear, prometVShape, prometUShape, prometQuasi, prometL
 export cocoso
 export critic
 export criticm
+export gmdcritic
 export entropy
 export gini
 export angular

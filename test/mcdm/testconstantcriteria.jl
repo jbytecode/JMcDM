@@ -7,6 +7,7 @@
     methods = [
         "critic" => critic,
         "criticm" => criticm,
+        "gmdcritic" => gmdcritic,
         "criticm without correlations" => (mat, fns) -> criticm(mat, fns, correlation = false),
         "dcritic" => dcritic,
         "ccsd" => ccsd,

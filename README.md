@@ -108,6 +108,7 @@ Please check out the reference manual [here](https://jbytecode.github.io/JMcDM/)
 - CRITIC (CRiteria Importance Through Intercriteria Correlation)
 - CRITIC-M (Modified CRITIC)
 - D-CRITIC (Distance Correlation-based CRITIC)
+- GMD-CRITIC (Gini's Mean Difference-based CRITIC)
 - Entropy
 - GINI Coefficient Method
 - IDOCRIW (Integrated Determination of Objective Criteria Weights)
