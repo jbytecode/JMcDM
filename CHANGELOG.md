@@ -15,6 +15,8 @@
 - Implement SMART (Simple Multi-Attribute Rating Technique) method with the geometric scale of Lootsma, and `smartweights` for determining the weights from the grades of the criteria
 - Implement ELECTRE I (`electre1`) with concordance and discordance thresholds and the kernel of the outranking graph, ELECTRE II (`electre2`) with strong and weak outranking relations, and ELECTRE III (`electre3`) with indifference, preference, and veto thresholds. `electre` is not changed
 - Implement ELECTRE Tri-B and ELECTRE Tri-nB (`electretrib`), and ELECTRE Tri-C and ELECTRE Tri-nC (`electretric`), which assign the alternatives to ordered categories using limiting and characteristic profiles
+- Implement WINGS (Weighted Influence Non-linear Gauge System) method for determining the weights of the criteria from their strengths and influences on each other
+- Implement OPA (Ordinal Priority Approach) for determining the weights of the experts, the criteria, and the alternatives from ranks. An LP solver is not required
 
 ### 0.9.0
 
