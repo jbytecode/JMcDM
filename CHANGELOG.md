@@ -14,6 +14,7 @@
 - Implement MAUT (Multi-Attribute Utility Theory) method with linear, exponential, logarithmic, quadratic, step, and user defined utility functions
 - Implement SMART (Simple Multi-Attribute Rating Technique) method with the geometric scale of Lootsma, and `smartweights` for determining the weights from the grades of the criteria
 - Implement ELECTRE I (`electre1`) with concordance and discordance thresholds and the kernel of the outranking graph, ELECTRE II (`electre2`) with strong and weak outranking relations, and ELECTRE III (`electre3`) with indifference, preference, and veto thresholds. `electre` is not changed
+- Implement ELECTRE Tri-B and ELECTRE Tri-nB (`electretrib`), and ELECTRE Tri-C and ELECTRE Tri-nC (`electretric`), which assign the alternatives to ordered categories using limiting and characteristic profiles
 
 ### 0.9.0
 

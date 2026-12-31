@@ -206,6 +206,8 @@ The following methods use the judgments of the decision makers instead of a deci
 
 The following methods assign the alternatives to ordered categories.
 
+- ELECTRE Tri-B and Tri-nB with limiting profiles
+- ELECTRE Tri-C and Tri-nC with characteristic profiles
 - FlowSort with limiting or central profiles
 
 ### Fuzzy MCDM Tools

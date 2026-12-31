@@ -234,4 +234,19 @@ function weightise(mat::Matrix, w::Vector)
     return newmat
 end
 
+# Check the reference profiles of the sorting methods, which are in the rows
+function checkprofiles(profiles::Matrix, fns, ncriteria::Int)
+    all(f -> f == maximum || f == minimum, fns) ||
+        throw(ArgumentError("The elements of fns must be either maximum or minimum"))
+    size(profiles, 2) == ncriteria || throw(ArgumentError("The profiles must have a value for each criterion"))
+    size(profiles, 1) > 0 || throw(ArgumentError("At least one profile is required"))
+
+    signs = map(f -> f == maximum ? 1 : -1, fns)
+    for h = 1:size(profiles, 1)-1
+        differences = signs .* (profiles[h, :] .- profiles[h+1, :])
+        all(>=(0), differences) && any(>(0), differences) ||
+            throw(ArgumentError("The profiles must be ordered from the best to the worst in all of the criteria"))
+    end
+end
+
 end # End of module Utilities

@@ -298,6 +298,16 @@ JMcDM.wpm
 
 These methods assign the alternatives to ordered categories.
 
+### ELECTRE Tri-B and Tri-nB
+```@docs
+JMcDM.electretrib
+```
+
+### ELECTRE Tri-C and Tri-nC
+```@docs
+JMcDM.electretric
+```
+
 ### FlowSort
 ```@docs
 JMcDM.flowsort

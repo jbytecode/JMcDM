@@ -114,6 +114,7 @@ include("outranking.jl")
 include("electre1.jl")
 include("electre2.jl")
 include("electre3.jl")
+include("electretri.jl")
 include("moora.jl")
 include("dematel.jl")
 include("ahp.jl")
@@ -223,6 +224,7 @@ import .PSI: psi, PSIMethod, PSIResult
 import .PROMETHEE: promethee, PrometheeMethod, PrometheeResult
 import .PROMETHEE: prometLinear, prometVShape, prometUShape, prometQuasi, prometLevel
 import .FLOWSORT: flowsort, FlowSortResult
+import .ELECTRETRI: electretrib, ElectreTriBResult, electretric, ElectreTriCResult
 import .NDS: nds, NDSResult
 import .MOOSRA: moosra, MoosraResult, MoosraMethod
 import .MOORA: moora, MooraMethod, MooraResult
@@ -409,6 +411,8 @@ export MAIRCAResult
 export COPRASResult
 export PrometheeResult
 export FlowSortResult
+export ElectreTriBResult
+export ElectreTriCResult
 export CoCoSoResult
 export CRITICResult
 export CRITICMResult
@@ -522,6 +526,7 @@ export mabac
 export mairca
 export copras
 export flowsort
+export electretrib, electretric
 export promethee, prometLinear, prometVShape, prometUShape, prometQuasi, prometLevel
 export cocoso
 export critic
