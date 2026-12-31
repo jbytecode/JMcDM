@@ -1,19 +1,11 @@
 module CCSD
 
-export ccsd, CCSDResult, CCSDMethod
+export ccsd, CCSDResult
 
-import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..MCDMResult, ..MCDMSetting
 import ..Normalizations
 import ..Utilities
 
-
-struct CCSDMethod <: MCDMMethod
-    tol::Float64
-    maxiter::Int
-    normalization::G where {G<:Function}
-end
-
-CCSDMethod() = CCSDMethod(1e-10, 1000, Normalizations.maxminrangenormalization)
 
 struct CCSDResult <: MCDMResult
     decisionMatrix::Matrix

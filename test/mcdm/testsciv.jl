@@ -17,11 +17,10 @@
     @test sum(result.w) ≈ 1
 
     @test sciv(MCDMSetting(decmat, w, fns)).w == result.w
-    @test mcdm(decmat, w, fns, SCIVMethod()).w == result.w
 
     # Custom normalization
     custom = JMcDM.Normalizations.dividebycolumnmaxminnormalization
-    @test mcdm(decmat, w, fns, SCIVMethod(custom)).w == sciv(decmat, fns, normalization = custom).w
+    @test sciv(MCDMSetting(decmat, w, fns), normalization = custom).w == sciv(decmat, fns, normalization = custom).w
 
     # Tied values have the mean of their ranks
     @test JMcDM.SCIV.midranks([0.1 + 0.2, 0.3, 0.1, 0.5]) == [2.5, 2.5, 1.0, 4.0]

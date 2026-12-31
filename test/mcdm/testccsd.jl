@@ -19,11 +19,10 @@
     @test sum(result.w) ≈ 1
 
     @test ccsd(MCDMSetting(decmat, w, fns)).w == result.w
-    @test mcdm(decmat, w, fns, CCSDMethod()).w == result.w
 
     # Custom normalization
     custom = JMcDM.Normalizations.dividebycolumnmaxminnormalization
-    @test mcdm(decmat, w, fns, CCSDMethod(1e-10, 1000, custom)).w ==
+    @test ccsd(MCDMSetting(decmat, w, fns), normalization = custom).w ==
           ccsd(decmat, fns, normalization = custom).w
     @test ccsd(decmat, fns, normalization = custom).w != result.w
 

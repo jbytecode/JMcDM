@@ -16,14 +16,13 @@
     @test sum(result.w) ≈ 1
 
     @test spc(MCDMSetting(decmat, w, fns)).w == result.w
-    @test mcdm(decmat, w, fns, SPCMethod()).w == result.w
 
     # The weights do not depend on the units and the directions of the criteria
     @test spc(decmat .* [1 10 100 1000], fill(minimum, 4)).w ≈ result.w
 
     # Custom normalization
     custom = JMcDM.Normalizations.logarithmicnormalization
-    @test mcdm(decmat .+ 1, w, fns, SPCMethod(custom)).w ==
+    @test spc(MCDMSetting(decmat .+ 1, w, fns), normalization = custom).w ==
           spc(decmat .+ 1, fns, normalization = custom).w
 
     @test_throws ArgumentError spc([0.0 1; 2 3], [maximum, maximum])

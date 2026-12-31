@@ -16,11 +16,10 @@
     @test sum(result.w) ≈ 1
 
     @test dcritic(MCDMSetting(decmat, w, fns)).w == result.w
-    @test mcdm(decmat, w, fns, DCRITICMethod()).w == result.w
 
     # Custom normalization
     custom = JMcDM.Normalizations.dividebycolumnmaxminnormalization
-    @test mcdm(decmat, w, fns, DCRITICMethod(custom)).w ==
+    @test dcritic(MCDMSetting(decmat, w, fns), normalization = custom).w ==
           dcritic(decmat, fns, normalization = custom).w
     @test dcritic(decmat, fns, normalization = custom).w != result.w
 

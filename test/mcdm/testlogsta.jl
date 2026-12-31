@@ -18,7 +18,6 @@
     @test sum(result.w) ≈ 1
 
     @test logsta(MCDMSetting(decmat, w, fns)).w == result.w
-    @test mcdm(decmat, w, fns, LOGSTAMethod()).w == result.w
 
     mixed = [minimum, maximum, minimum, maximum, minimum]
     @test all(isapprox.(logsta(decmat, fill(minimum, 5)).w, [0.3078, 0.1902, 0.0775, 0.2807, 0.1439], atol = 1e-4))
@@ -42,7 +41,7 @@
 
     # Custom normalization
     custom = JMcDM.Normalizations.dividebycolumnsumnormalization
-    @test mcdm(decmat, w, fns, LOGSTAMethod(custom)).w ==
+    @test logsta(MCDMSetting(decmat, w, fns), normalization = custom).w ==
           logsta(decmat, fns, normalization = custom).w
     @test logsta(decmat, fns, normalization = custom).w != result.w
 

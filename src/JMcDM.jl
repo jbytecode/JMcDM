@@ -206,16 +206,16 @@ import .PIV: piv, PIVResult, PIVMethod
 import .LOPCOW: lopcow, LOPCOWResult, LOPCOWMethod
 import .MPSI: mpsi, MPSIResult, MPSIMethod
 import .LODECI: lodeci, LODECIResult, LODECIMethod
-import .CCSD: ccsd, CCSDResult, CCSDMethod
-import .DCRITIC: dcritic, DCRITICResult, DCRITICMethod
-import .ITARA: itara, ITARAResult, ITARAMethod
-import .WENSLO: wenslo, WENSLOResult, WENSLOMethod
-import .SPC: spc, SPCResult, SPCMethod
-import .MAXC: maxc, MAXCResult, MAXCMethod
-import .LOGSTA: logsta, LOGSTAResult, LOGSTAMethod
-import .CRISUS: crisus, CRISUSResult, CRISUSMethod
-import .CENTROIDOUS: centroidous, CENTROIDOUSResult, CENTROIDOUSMethod
-import .SCIV: sciv, SCIVResult, SCIVMethod
+import .CCSD: ccsd, CCSDResult
+import .DCRITIC: dcritic, DCRITICResult
+import .ITARA: itara, ITARAResult
+import .WENSLO: wenslo, WENSLOResult
+import .SPC: spc, SPCResult
+import .MAXC: maxc, MAXCResult
+import .LOGSTA: logsta, LOGSTAResult
+import .CRISUS: crisus, CRISUSResult
+import .CENTROIDOUS: centroidous, CENTROIDOUSResult
+import .SCIV: sciv, SCIVResult
 import .MULTIMOORA: multimoora, MULTIMOORAResult, MULTIMOORAMethod
 import .OCRA: ocra, OCRAResult, OCRAMethod
 import .LMAW: lmaw, LMAWResult, LMAWMethod
@@ -282,16 +282,6 @@ export PIVMethod
 export LOPCOWMethod
 export MPSIMethod
 export LODECIMethod
-export CCSDMethod
-export DCRITICMethod
-export ITARAMethod
-export WENSLOMethod
-export SPCMethod
-export MAXCMethod
-export LOGSTAMethod
-export CRISUSMethod
-export CENTROIDOUSMethod
-export SCIVMethod
 export MULTIMOORAMethod
 export OCRAMethod
 export LMAWMethod

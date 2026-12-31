@@ -1,17 +1,11 @@
 module SCIV
 
-export sciv, SCIVResult, SCIVMethod
+export sciv, SCIVResult
 
-import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..MCDMResult, ..MCDMSetting
 import ..Normalizations
 import ..Utilities
 
-
-struct SCIVMethod <: MCDMMethod
-    normalization::G where {G<:Function}
-end
-
-SCIVMethod() = SCIVMethod(Normalizations.maxminrangenormalization)
 
 struct SCIVResult <: MCDMResult
     decisionMatrix::Matrix

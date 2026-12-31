@@ -18,11 +18,10 @@
     @test sum(result.w) ≈ 1
 
     @test centroidous(MCDMSetting(decmat, w, fns)).w == result.w
-    @test mcdm(decmat, w, fns, CENTROIDOUSMethod()).w == result.w
 
     # Custom normalization
     custom = JMcDM.Normalizations.dividebycolumnmaxminnormalization
-    @test mcdm(decmat, w, fns, CENTROIDOUSMethod(custom)).w ==
+    @test centroidous(MCDMSetting(decmat, w, fns), normalization = custom).w ==
           centroidous(decmat, fns, normalization = custom).w
     @test centroidous(decmat, fns, normalization = custom).w != result.w
 

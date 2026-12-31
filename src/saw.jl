@@ -81,7 +81,7 @@ personnel selection problem." International Journal of Innovation, Management an
 function saw(
     decisionMat::Matrix,
     weights::Array{Float64,1},
-    fns::Array{F,1},
+    fns::Array{F,1};
     normalization::G = Normalizations.dividebycolumnmaxminnormalization
 )::SawResult where {F<:Function, G<:Function}
 

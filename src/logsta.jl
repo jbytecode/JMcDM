@@ -1,17 +1,11 @@
 module LOGSTA
 
-export logsta, LOGSTAResult, LOGSTAMethod
+export logsta, LOGSTAResult
 
-import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..MCDMResult, ..MCDMSetting
 import ..Normalizations
 import ..Utilities
 
-
-struct LOGSTAMethod <: MCDMMethod
-    normalization::G where {G<:Function}
-end
-
-LOGSTAMethod() = LOGSTAMethod(Normalizations.logarithmicnormalization)
 
 struct LOGSTAResult <: MCDMResult
     decisionMatrix::Matrix

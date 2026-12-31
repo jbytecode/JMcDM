@@ -16,13 +16,12 @@
     @test sum(result.w) ≈ 1
 
     @test maxc(MCDMSetting(decmat, w, fns)).w == result.w
-    @test mcdm(decmat, w, fns, MAXCMethod()).w == result.w
 
     # MAXC2 weights of the same example
     vectornorm = JMcDM.Normalizations.vectornormnormalization
     maxc2 = maxc(decmat, fns, normalization = vectornorm)
     @test all(isapprox.(maxc2.w, [0.2712, 0.2062, 0.1968, 0.0639, 0.0991, 0.1628], atol = 1e-4))
-    @test mcdm(decmat, w, fns, MAXCMethod(vectornorm)).w == maxc2.w
+    @test maxc(MCDMSetting(decmat, w, fns), normalization = vectornorm).w == maxc2.w
 
     # MAXC2 can be used when the sum of a criterion is zero
     @test sum(maxc([-1.0 2; 0 3; 1 5], [maximum, maximum], normalization = vectornorm).w) ≈ 1

@@ -18,11 +18,10 @@
     @test sum(result.w) ≈ 1
 
     @test crisus(MCDMSetting(decmat, w, fns)).w == result.w
-    @test mcdm(decmat, w, fns, CRISUSMethod()).w == result.w
 
     # Custom normalization
     custom = JMcDM.Normalizations.dividebycolumnmaxminnormalization
-    @test mcdm(decmat, w, fns, CRISUSMethod(custom)).w ==
+    @test crisus(MCDMSetting(decmat, w, fns), normalization = custom).w ==
           crisus(decmat, fns, normalization = custom).w
     @test crisus(decmat, fns, normalization = custom).w != result.w
 

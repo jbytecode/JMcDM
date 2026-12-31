@@ -26,13 +26,12 @@
     @test sum(result.w) ≈ 1
 
     @test lodeci(MCDMSetting(decmat, w, fns)).w == result.w
-    @test mcdm(decmat, w, fns, LODECIMethod()).w == result.w
 
     # Weights of the same example using the max-min range normalization
     custom = JMcDM.Normalizations.maxminrangenormalization
     customw = [0.1524, 0.1439, 0.1515, 0.1410, 0.1372, 0.1388, 0.1352]
     @test all(isapprox.(lodeci(decmat, fns, normalization = custom).w, customw, atol = 1e-4))
-    @test mcdm(decmat, w, fns, LODECIMethod(custom)).w ==
+    @test lodeci(MCDMSetting(decmat, w, fns), normalization = custom).w ==
           lodeci(decmat, fns, normalization = custom).w
 
     # Integer decision matrix

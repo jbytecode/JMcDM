@@ -1,17 +1,11 @@
 module WENSLO
 
-export wenslo, WENSLOResult, WENSLOMethod
+export wenslo, WENSLOResult
 
-import ..MCDMMethod, ..MCDMResult, ..MCDMSetting
+import ..MCDMResult, ..MCDMSetting
 import ..Normalizations
 import ..Utilities
 
-
-struct WENSLOMethod <: MCDMMethod
-    normalization::G where {G<:Function}
-end
-
-WENSLOMethod() = WENSLOMethod(Normalizations.dividebycolumnsumnormalization)
 
 struct WENSLOResult <: MCDMResult
     decisionMatrix::Matrix
