@@ -50,8 +50,8 @@ Apply D-CRITIC (Distance Correlation-based CRITIC) method for a given matrix and
 dcritic() applies the D-CRITIC method to calculate objective weights using a decision matrix with  
 n alternatives subject to m criteria which are supposed to be either maximized or minimized.
 The method replaces the Pearson correlation of the CRITIC method with the distance correlation, which also 
-measures the nonlinear relations between the criteria. A constant criterion has no weight. The weights are equal 
-if none of the criteria varies.
+measures the nonlinear relations between the criteria. A constant criterion has no weight and does not affect the 
+others. The weights are equal if none of the criteria varies.
 
 # Output 
 - `::DCRITICResult`: DCRITICResult object that holds multiple outputs including weights.
@@ -94,16 +94,20 @@ function dcritic(
 
     centered = map(j -> centereddistances(normalizedMat[:, j]), 1:m)
 
+    sds = map(j -> Utilities.std(normalizedMat[:, j]), 1:m)
+
     scores = map(1:m) do j
         conflict = sum(1:m) do k
+            # The distance correlation with a constant criterion is not informative
+            iszero(sds[k]) && return zero(sds[k])
             distance = 1 - distancecorrelation(centered[j], centered[k])
             # A perfect correlation can be slightly different from one because of the rounding errors
             distance < 1e-12 ? zero(distance) : distance
         end
-        Utilities.std(normalizedMat[:, j]) * conflict
+        sds[j] * conflict
     end
 
-    w = Utilities.scorestoweights(scores)
+    w = Utilities.scorestoweights(scores, sds)
 
     return DCRITICResult(decisionMat, w)
 end

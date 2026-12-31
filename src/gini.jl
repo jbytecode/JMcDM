@@ -3,6 +3,7 @@ module Gini
 export gini, GiniResult
 
 import ..MCDMResult
+import ..Utilities
 
 struct GiniResult <: MCDMResult
     decisionMatrix::Matrix
@@ -23,7 +24,7 @@ Calculate objective criterion weights using the Gini coefficient method.
 For each criterion, `gini` calculates the mean pairwise absolute difference
 divided by twice the squared number of alternatives and the criterion mean.
 The resulting Gini coefficients quantify dispersion; they are normalized to
-produce the objective weights.
+produce the objective weights. The weights are equal if none of the criteria varies.
 
 # Output
 - `::GiniResult`: Holds the original decision matrix, the Gini coefficients,
@@ -54,13 +55,15 @@ function gini(decisionMat::Matrix)::GiniResult
 
     for criterion = 1:criteria
         values = decisionMat[:, criterion]
+        # The coefficient of a constant criterion is zero, also if its mean is zero
+        all(==(first(values)), values) && continue
         pairwiseDifference = sum(abs(values[i] - values[j])
             for i = 1:alternatives, j = 1:alternatives)
         coefficients[criterion] =
             pairwiseDifference / (2 * alternatives^2 * (sum(values) / alternatives))
     end
 
-    w = coefficients ./ sum(coefficients)
+    w = Utilities.scorestoweights(coefficients)
 
     return GiniResult(decisionMat, coefficients, w)
 end

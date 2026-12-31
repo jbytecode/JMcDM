@@ -37,6 +37,7 @@ Apply CRITIC (Combined Compromise Solution) method for a given matrix and criter
 # Description 
 critic() applies the CRITIC method to calculate weights using a decision matrix with  
 n alternatives subject to m criteria which are supposed to be either maximized or minimized.
+A constant criterion has no weight and does not affect the others. The weights are equal if none of the criteria varies.
 
 # Output 
 - `::CRITICResult`: CRITICResult object that holds multiple outputs including weighting and best index.
@@ -85,21 +86,27 @@ function critic(
 
     zerotype = eltype(decisionMat[:, 1])
 
-    normalizedMat = normalization(decisionMat, fns)
+    normalizedMat = Utilities.zeroconstantcolumns(normalization(decisionMat, fns))
 
     corMat = one(zerotype) .- cor(normalizedMat)
 
+    # The correlations of the constant criteria are not defined, so they are excluded from the sums
+    for j = 1:col
+        if all(iszero, normalizedMat[:, j])
+            corMat[:, j] .= zero(zerotype)
+            corMat[j, :] .= zero(zerotype)
+        end
+    end
+
     scores = zeros(zerotype, col)
 
-    for i = 1:col
-        scores[i] = sum(corMat[:, i]) .* std(normalizedMat[:, i])
-    end
-
-    w = zeros(zerotype, col)
+    sds = map(i -> std(normalizedMat[:, i]), 1:col)
 
     for i = 1:col
-        w[i] = scores[i] ./ sum(scores)
+        scores[i] = sum(corMat[:, i]) .* sds[i]
     end
+
+    w = Utilities.scorestoweights(scores, sds)
 
     result = CRITICResult(
         decisionMat,

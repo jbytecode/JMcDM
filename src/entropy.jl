@@ -22,6 +22,7 @@ Apply Entropy method for a given matrix and criteria types.
 
 # Description 
 entropy() applies the Entropy method to calculate objective weights which are obtained through multi-step calculations of the decision matrix constructed from the actual information about the evaluation criteria of the alternatives.
+The terms p * log(p) are zero for the zero values. A constant criterion has no weight. The weights are equal if none of the criteria varies.
 
 # Output 
 - `::EntropyResult`: EntropyResult object that holds multiple outputs including weighting and best index.
@@ -73,32 +74,19 @@ Ulutaş, A . (2019). Entropi ve MABAC Yöntemleri ile Personel Seçimi. OPUS Ulu
 function entropy(decisionMat::Matrix)::EntropyResult
 
     row, col = size(decisionMat)
-    normalizeDM = zeros(Float64, row, col)
-
-    for i = 1:col
-        normalizeDM[:, i] = decisionMat[:, i] ./ sum(decisionMat[:, i])
-    end
-
-    logMat = zeros(Float64, row, col)
-    for i = 1:row
-        for j = 1:col
-            logMat[i, j] = normalizeDM[i, j] .* log(normalizeDM[i, j])
-        end
-    end
 
     e = zeros(Float64, col)
 
     for i = 1:col
-        e[i] = 1 - sum(logMat[:, i]) ./ -log(row)
+        column = decisionMat[:, i]
+        # The entropy of a constant criterion is one, but it is calculated with rounding errors
+        all(==(first(column)), column) && continue
+        p = column ./ sum(column)
+        # p * log(p) goes to zero as p goes to zero
+        e[i] = 1 - sum(x -> iszero(x) ? 0.0 : x * log(x), p) / -log(row)
     end
 
-    w = zeros(Float64, col)
-
-    esum = sum(filter(x -> !isnan(x), e))
-
-    for i = 1:col
-        w[i] = e[i] ./ esum
-    end
+    w = Utilities.scorestoweights(e)
 
     result = EntropyResult(decisionMat, w)
 
