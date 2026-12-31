@@ -131,6 +131,7 @@ include("cocoso.jl")
 include("critic.jl")
 include("criticm.jl")
 include("gmdcritic.jl")
+include("iqrbow.jl")
 include("entropy.jl")
 include("gini.jl")
 include("angular.jl")
@@ -222,6 +223,7 @@ import .EDAS: edas, EdasMethod, EDASResult
 import .CRITIC: critic, CRITICResult, CriticMethod
 import .CRITICM: criticm, CRITICMResult
 import .GMDCRITIC: gmdcritic, GMDCRITICResult
+import .IQRBOW: iqrbow, IQRBOWResult
 import .ELECTRE: electre, ElectreMethod, ElectreResult
 import .DEMATEL: dematel, DematelResult
 import .Entropy: entropy, EntropyResult
@@ -368,6 +370,7 @@ export CoCoSoResult
 export CRITICResult
 export CRITICMResult
 export GMDCRITICResult
+export IQRBOWResult
 export EntropyResult
 export GiniResult
 export AngularResult
@@ -469,6 +472,7 @@ export cocoso
 export critic
 export criticm
 export gmdcritic
+export iqrbow
 export entropy
 export gini
 export angular

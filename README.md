@@ -112,6 +112,7 @@ Please check out the reference manual [here](https://jbytecode.github.io/JMcDM/)
 - Entropy
 - GINI Coefficient Method
 - IDOCRIW (Integrated Determination of Objective Criteria Weights)
+- IQRBOW (InterQuartile Range-Based Objective Weighting)
 - ITARA (Indifference Threshold-based Attribute Ratio Analysis)
 - LODECI (LOgarithmic DEcomposition of Criteria Importance)
 - LOGSTA (LOGarithmic normalization and STAndard deviation)

@@ -20,7 +20,7 @@
 
     @testset "weighting methods" begin
         for method in [cilos, critic, idocriw, lopcow, merec, psi, sd, ccsd, dcritic, itara, wenslo, spc,
-            maxc, logsta, crisus, centroidous, sciv, angular, criticm, gmdcritic]
+            maxc, logsta, crisus, centroidous, sciv, angular, criticm, gmdcritic, iqrbow]
             intresult = method(mat, fns)
             floatresult = method(float(mat), fns)
             field = first(intersect((:w, :weights, :scores), propertynames(intresult)))

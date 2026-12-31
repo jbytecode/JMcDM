@@ -191,7 +191,7 @@ end
 Divides the values by the maximums of the columns, `x / max`, for the maximized criteria. The scale is reversed for the 
 minimized criteria, as `1 - (x - min) / max`, so the best value is always 1.
 
-Default normalization method for CRITIC-M.
+Default normalization method for CRITIC-M and IQRBOW.
 """
 function reversedividebycolumnmaxnormalization(mat::Matrix, fns)::Matrix
     mat = floatifinteger(mat)
