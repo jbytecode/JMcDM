@@ -1,6 +1,7 @@
 ### 0.8.9 (Upcoming release)
 
 - Implement CCSD (Correlation Coefficient and Standard Deviation) method for determining weights
+- Implement Angular (Angle) method for determining weights
 - Implement D-CRITIC (Distance Correlation-based CRITIC) method for determining weights
 - Implement ITARA (Indifference Threshold-based Attribute Ratio Analysis) method for determining weights
 - Implement WENSLO (Weights by ENvelope and SLOpe) method for determining weights

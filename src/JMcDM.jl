@@ -116,6 +116,7 @@ include("cocoso.jl")
 include("critic.jl")
 include("entropy.jl")
 include("gini.jl")
+include("angular.jl")
 include("codas.jl")
 include("psi.jl")
 include("moosra.jl")
@@ -200,6 +201,7 @@ import .ELECTRE: electre, ElectreMethod, ElectreResult
 import .DEMATEL: dematel, DematelResult
 import .Entropy: entropy, EntropyResult
 import .Gini: gini, GiniResult
+import .ANGULAR: angular, AngularResult
 import .AHP: ahp, ahp_consistency, ahp_RI, AHPResult, AHPConsistencyResult
 import .MEREC: merec, MERECResult, MERECMethod
 import .PIV: piv, PIVResult, PIVMethod
@@ -341,6 +343,7 @@ export CoCoSoResult
 export CRITICResult
 export EntropyResult
 export GiniResult
+export AngularResult
 export CODASResult
 export SDResult
 export ROVResult
@@ -431,6 +434,7 @@ export cocoso
 export critic
 export entropy
 export gini
+export angular
 export codas
 export sd
 export rov

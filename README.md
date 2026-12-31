@@ -95,6 +95,7 @@ Please check out the reference manual [here](https://jbytecode.github.io/JMcDM/)
 ### Weighting methods
 
 - Custom Weights
+- Angular (Angle) Method
 - CCSD (Correlation Coefficient and Standard Deviation)
 - Centroidous Method
 - CILOS (The Criterion Impact Loss Method)
