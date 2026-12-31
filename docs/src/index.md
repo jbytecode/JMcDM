@@ -48,8 +48,25 @@ to start developing new methods.
 ## Package Dependencies
 
 Since the Julia package manager installs all of the dependencies automatically, a standard user doesn't need to
-install them manually. The package dependencies are listed below:
+install them manually. The only dependency for the main functionality is
 
-- DataFrames
-- GLPK
-- JuMP
+- Requires.jl
+
+Some of the methods are available only when the packages they depend on are installed and loaded by the user:
+
+| Packages | Methods |
+|:---------|:--------|
+| JuMP and Ipopt | zero-sum game solver, data envelopment analysis, SECA, and Best-Worst |
+| JuMP and HiGHS | ROCOSD |
+
+For example:
+
+```julia
+julia> using Pkg
+julia> Pkg.add(["JuMP", "HiGHS"])
+
+julia> using JMcDM, JuMP, HiGHS
+```
+
+The methods require a decision matrix in type of `Matrix`. A `DataFrame` can be converted using `Matrix(df)`, so DataFrames 
+is not required.

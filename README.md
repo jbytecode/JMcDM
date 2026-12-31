@@ -70,7 +70,7 @@ for the main functionality. You can also install the
 - JuMP
 - Ipopt
 
-for zero-sum game problem solving, data envelopment analysis, and the SECA method, 
+for zero-sum game problem solving, data envelopment analysis, and the SECA and Best-Worst methods, 
 
 - JuMP
 - HiGHS
