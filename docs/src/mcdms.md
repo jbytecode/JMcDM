@@ -88,6 +88,11 @@ JMcDM.mabac
 JMcDM.mairca
 ```
 
+### MARA
+```@docs
+JMcDM.mara
+```
+
 ### MARCOS
 ```@docs
 JMcDM.marcos
@@ -148,6 +153,11 @@ JMcDM.promethee
 JMcDM.psi
 ```
 
+### RAFSI
+```@docs
+JMcDM.rafsi
+```
+
 ### RAM
 ```@docs
 JMcDM.ram
@@ -171,6 +181,11 @@ JMcDM.ratmi
 ### RAWEC
 ```@docs
 JMcDM.rawec
+```
+
+### REGIME
+```@docs
+JMcDM.regime
 ```
 
 ### RIM

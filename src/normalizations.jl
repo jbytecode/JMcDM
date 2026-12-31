@@ -146,7 +146,7 @@ end
 """
     dividebycolumnmaxminnormalization(mat::Matrix, fns)
 
-Default normalization method for Codas, Psi, Raps, Mcrat, Rawec, Rams, Ratmi, Wedba, Mpsi, and Lodeci.
+Default normalization method for Codas, Psi, Raps, Mcrat, Rawec, Rams, Ratmi, Wedba, Mara, Mpsi, and Lodeci.
 The values are x / max(x) for the maximized and min(x) / x for the minimized criteria, so an `ArgumentError` 
 is thrown if a minimized criterion has zero values or the maximum of a maximized criterion is zero.
 """

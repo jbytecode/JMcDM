@@ -5,7 +5,8 @@
 
     @testset "ranking methods" begin
         methods = [aras, cocoso, codas, copras, cradis, edas, grey, lmaw, mabac,
-            mairca, marcos, moosra, ocra, piv, ram, rov, saw, topsis, vikor, waspas, wpm]
+            mairca, marcos, moosra, ocra, piv, ram, rov, saw, topsis, vikor, waspas, wpm,
+            mara, rafsi, regime]
 
         for method in methods
             @test method(mat, w, fns).scores ≈ method(float(mat), w, fns).scores

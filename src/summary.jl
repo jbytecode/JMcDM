@@ -46,6 +46,9 @@ summarymethods()::Dict{Symbol,MCDMMethod} = Dict{Symbol,MCDMMethod}(
     :fuca => FucaMethod(),
     :oreste => ORESTEMethod(),
     :eatwios => EATWIOSMethod(),
+    :mara => MARAMethod(),
+    :rafsi => RAFSIMethod(),
+    :regime => REGIMEMethod(),
 )
 
 
@@ -64,7 +67,7 @@ Apply more methods for a given decision problem. The methods accept standard num
  - `decisionMat::Matrix`: n × m matrix of objective values for n candidate (or strategy) and m criteria 
  - `weights::Array{Float64, 1}`: m-vector of weights that sum up to 1.0. If the sum of weights is not 1.0, it is automatically normalized.
  - `fns::Array{<:Function, 1}`: m-vector of function that are either minimize or maximize.
- - `methods::Array{Symbol, 1}`: Array of symbols. The elements can be :topsis, :electre, :cocoso, :copras, :moora, :vikor, :grey, :aras, :saw, :wpm, :waspas, :edas, :marcos, :mabac, :mairca, :rov, :wisp, :raps, :mcrat, :cobra, :rawec, :rams, :ratmi, :syai, :probid, :sprobid, :wedba, :multimoora, :ram, :todim, :cradis, :codas, :moosra, :piv, :psi, :lmaw, :ocra, :aroman, :fuca, :oreste, :eatwios
+ - `methods::Array{Symbol, 1}`: Array of symbols. The elements can be :topsis, :electre, :cocoso, :copras, :moora, :vikor, :grey, :aras, :saw, :wpm, :waspas, :edas, :marcos, :mabac, :mairca, :rov, :wisp, :raps, :mcrat, :cobra, :rawec, :rams, :ratmi, :syai, :probid, :sprobid, :wedba, :multimoora, :ram, :todim, :cradis, :codas, :moosra, :piv, :psi, :lmaw, :ocra, :aroman, :fuca, :oreste, :eatwios, :mara, :rafsi, :regime
 
 # Description 
     This method outputs a summarized output using more than MCDM methods in a comparable way. 
@@ -136,7 +139,7 @@ Apply more methods for a given decision problem. The methods accept standard num
 
 # Arguments:
  - `setting::MCDMSetting`: MCDMSetting object. 
- - `methods::Array{Symbol, 1}`: Array of symbols. The elements can be :topsis, :electre, :cocoso, :copras, :moora, :vikor, :grey, :aras, :saw, :wpm, :waspas, :edas, :marcos, :mabac, :mairca, :rov, :wisp, :raps, :mcrat, :cobra, :rawec, :rams, :ratmi, :syai, :probid, :sprobid, :wedba, :multimoora, :ram, :todim, :cradis, :codas, :moosra, :piv, :psi, :lmaw, :ocra, :aroman, :fuca, :oreste, :eatwios
+ - `methods::Array{Symbol, 1}`: Array of symbols. The elements can be :topsis, :electre, :cocoso, :copras, :moora, :vikor, :grey, :aras, :saw, :wpm, :waspas, :edas, :marcos, :mabac, :mairca, :rov, :wisp, :raps, :mcrat, :cobra, :rawec, :rams, :ratmi, :syai, :probid, :sprobid, :wedba, :multimoora, :ram, :todim, :cradis, :codas, :moosra, :piv, :psi, :lmaw, :ocra, :aroman, :fuca, :oreste, :eatwios, :mara, :rafsi, :regime
 
 # Description 
     This method outputs a summarized output using more than MCDM methods in a comparable way. 
