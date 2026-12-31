@@ -1,5 +1,16 @@
 ### 0.8.9 (Upcoming release)
 
+- Implement CCSD (Correlation Coefficient and Standard Deviation) method for determining weights
+- Implement D-CRITIC (Distance Correlation-based CRITIC) method for determining weights
+- Implement ITARA (Indifference Threshold-based Attribute Ratio Analysis) method for determining weights
+- Implement WENSLO (Weights by ENvelope and SLOpe) method for determining weights
+- Implement SPC (Symmetry Point of Criterion) method for determining weights
+- Implement MAXC (MAXimum of Criterion) method for determining weights. MAXC2 is available with `maxc(decisionMat, fns, normalization = Normalizations.vectornormnormalization)`
+- Implement LOGSTA (LOGarithmic normalization and STAndard deviation) method for determining weights
+- Implement CRISUS (CRiterion Importance based on SUm of Squares) method for determining weights
+- Implement Centroidous method for determining weights
+- Implement SCIV-Weight (Spearman Correlation and Importance Vector-based Weighting) method for determining weights
+- Add `Normalizations.complementvectornormnormalization` and `Normalizations.logarithmicnormalization`
 
 ### 0.8.8
 

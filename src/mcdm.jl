@@ -20,22 +20,29 @@ The method is one of the subtypes of MCDMMethod type. See examples.
 ```julia-repl
 
 julia> subtypes(MCDMMethod)
-40-element Vector{Any}:
+50-element Vector{Any}:
  ArasMethod
+ CCSDMethod
+ CENTROIDOUSMethod
  COBRAMethod
  CocosoMethod
  CodasMethod
  CoprasMethod
+ CRISUSMethod
  CriticMethod
+ DCRITICMethod
  EdasMethod
  ElectreMethod
  GreyMethod
+ ITARAMethod
  LMAWMethod
  LODECIMethod
+ LOGSTAMethod
  LOPCOWMethod
  MabacMethod
  MaircaMethod
  MarcosMethod
+ MAXCMethod
  MCRATMethod
  MERECMethod
  MooraMethod
@@ -53,12 +60,15 @@ julia> subtypes(MCDMMethod)
  RAWECMethod
  ROVMethod
  SawMethod
+ SCIVMethod
+ SPCMethod
  SPROBIDMethod
  SYAIMethod
  TopsisMethod
  VikorMethod
  WaspasMethod
  WEDBAMethod
+ WENSLOMethod
  WISPMethod
  WPMMethod
 
@@ -144,6 +154,26 @@ function mcdm(
         mpsi(df, fns, normalization=method.normalization)
     elseif method isa LODECIMethod
         lodeci(df, fns, normalization=method.normalization)
+    elseif method isa CCSDMethod
+        ccsd(df, fns, tol=method.tol, maxiter=method.maxiter, normalization=method.normalization)
+    elseif method isa DCRITICMethod
+        dcritic(df, fns, normalization=method.normalization)
+    elseif method isa ITARAMethod
+        itara(df, fns, thresholds=method.thresholds, p=method.p)
+    elseif method isa WENSLOMethod
+        wenslo(df, fns, normalization=method.normalization)
+    elseif method isa SPCMethod
+        spc(df, fns, normalization=method.normalization)
+    elseif method isa MAXCMethod
+        maxc(df, fns, normalization=method.normalization)
+    elseif method isa LOGSTAMethod
+        logsta(df, fns, normalization=method.normalization)
+    elseif method isa CRISUSMethod
+        crisus(df, fns, normalization=method.normalization)
+    elseif method isa CENTROIDOUSMethod
+        centroidous(df, fns, normalization=method.normalization)
+    elseif method isa SCIVMethod
+        sciv(df, fns, normalization=method.normalization)
     elseif method isa MULTIMOORAMethod
         multimoora(df, w, fns, normalization=method.normalization)
     elseif method isa OCRAMethod

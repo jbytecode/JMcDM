@@ -19,7 +19,8 @@
     end
 
     @testset "weighting methods" begin
-        for method in [cilos, critic, idocriw, lopcow, merec, psi, sd]
+        for method in [cilos, critic, idocriw, lopcow, merec, psi, sd, ccsd, dcritic, itara, wenslo, spc,
+            maxc, logsta, crisus, centroidous, sciv]
             intresult = method(mat, fns)
             floatresult = method(float(mat), fns)
             field = first(intersect((:w, :weights, :scores), propertynames(intresult)))
@@ -32,7 +33,8 @@
         for normalization in [N.dividebycolumnmaxminnormalization, N.dividebycolumnsumnormalization,
             N.groupeddividebymaxminnormalization, N.inversedividebycolumnmaxminnormalization,
             N.inversemaxminrangenormalization, N.marcosnormalization,
-            N.maxminrangenormalization, N.vectornormnormalization]
+            N.maxminrangenormalization, N.vectornormnormalization,
+            N.complementvectornormnormalization, N.logarithmicnormalization]
             @test normalization(mat, fns) ≈ normalization(float(mat), fns)
         end
     end

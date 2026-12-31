@@ -95,16 +95,26 @@ Please check out the reference manual [here](https://jbytecode.github.io/JMcDM/)
 ### Weighting methods
 
 - Custom Weights
+- CCSD (Correlation Coefficient and Standard Deviation)
+- Centroidous Method
 - CILOS (The Criterion Impact Loss Method)
+- CRISUS (CRiterion Importance based on SUm of Squares)
 - CRITIC (CRiteria Importance Through Intercriteria Correlation)
+- D-CRITIC (Distance Correlation-based CRITIC)
 - Entropy
+- GINI Coefficient Method
 - IDOCRIW (Integrated Determination of Objective Criteria Weights)
+- ITARA (Indifference Threshold-based Attribute Ratio Analysis)
 - LODECI (LOgarithmic DEcomposition of Criteria Importance)
+- LOGSTA (LOGarithmic normalization and STAndard deviation)
 - LOPCOW (LOgarithmic Percentage Change-driven Objective Weighting)
+- MAXC (MAXimum of Criterion) and MAXC2
 - MEREC (MEthod based on the Removal Effects of Criteria) for determining weights
 - MPSI (Modified Preference Selection Index)
+- SCIV-Weight (Spearman Correlation and Importance Vector-based Weighting)
 - SD Method for determining weights of criteria
-- GINI Coefficient Method
+- SPC (Symmetry Point of Criterion)
+- WENSLO (Weights by ENvelope and SLOpe)
 
 ### Classical MCDM Tools
 

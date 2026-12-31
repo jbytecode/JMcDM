@@ -21,6 +21,16 @@ topsis(data, weights, fns, normalization = Normalizations.dividebycolumnsumnorma
 JMcDM.Normalizations.vectornormnormalization
 ```
 
+## Complement Vector Norm Normalization
+```@docs
+JMcDM.Normalizations.complementvectornormnormalization
+```
+
+## Logarithmic Normalization
+```@docs
+JMcDM.Normalizations.logarithmicnormalization
+```
+
 ## Divide by Column Sums Normalization
 ```@docs
 JMcDM.Normalizations.dividebycolumnsumnormalization
