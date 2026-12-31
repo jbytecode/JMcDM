@@ -358,3 +358,8 @@ JMcDM.aroman
 ```@docs
 JMcDM.gini
 ```
+
+## Angular
+```@docs
+JMcDM.angular
+```

@@ -67,7 +67,7 @@ end
 """
     dividebycolumnsumnormalization(data::Matrix, fns)::Matrix
 
-Default normalization method for Aras, Copras, Wenslo, Maxc, and Centroidous
+Default normalization method for Aras, Copras, Wenslo, Maxc, Centroidous, and Angular
 """
 function dividebycolumnsumnormalization(data::Matrix, fns)::Matrix 
     data = floatifinteger(data)

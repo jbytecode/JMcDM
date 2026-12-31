@@ -4,6 +4,7 @@
 - `normalization` is a keyword argument in `saw`, as documented and as in the other methods. It was a positional argument
 - `mcdm` works only with the methods that rank the alternatives. It throws an `ArgumentError` for the weighting methods `CriticMethod`, `MERECMethod`, `LOPCOWMethod`, `MPSIMethod`, and `LODECIMethod`. Call `critic`, `merec`, `lopcow`, `mpsi`, and `lodeci` directly
 - Implement CCSD (Correlation Coefficient and Standard Deviation) method for determining weights
+- Implement Angular (Angle) method for determining weights
 - Implement D-CRITIC (Distance Correlation-based CRITIC) method for determining weights
 - Implement ITARA (Indifference Threshold-based Attribute Ratio Analysis) method for determining weights
 - Implement WENSLO (Weights by ENvelope and SLOpe) method for determining weights
