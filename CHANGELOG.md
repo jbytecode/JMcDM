@@ -1,11 +1,16 @@
-### 0.8.9 (Upcoming release)
+### 0.9.0
+
+#### Breaking changes
 
 - `mcdm` uses the normalization function of the method, e.g. `mcdm(df, w, fns, TopsisMethod(normalization))`. It was ignored and the default normalization was used for 18 ranking methods, so the results change if a different normalization is given
 - `normalization` is a keyword argument in `saw`, as documented and as in the other methods. It was a positional argument
 - `mcdm` works only with the methods that rank the alternatives. It throws an `ArgumentError` for the weighting methods `CriticMethod`, `MERECMethod`, `LOPCOWMethod`, `MPSIMethod`, and `LODECIMethod`. Call `critic`, `merec`, `lopcow`, `mpsi`, and `lodeci` directly
+- `copeland` uses the options of the methods, which were ignored for most of them, so the results change if different options are given. It works with all of the ranking methods except `ElectreMethod`, and the keys are numbered if a method is used more than once, e.g. `"Moora"` and `"Moora2"`
+
+#### Other changes
+
 - `mcdm` is implemented with multiple dispatch. Each ranking method defines its own `mcdm` method next to its type, so new methods can be added without changing the package
 - `mcdm` works with `RAMMethod`, `TODIMMethod`, and `CradisMethod`. `CradisMethod` was exported but not defined
-- `copeland` uses the options of the methods, which were ignored for most of them, so the results change if different options are given. It works with all of the ranking methods except `ElectreMethod`, and the keys are numbered if a method is used more than once, e.g. `"Moora"` and `"Moora2"`
 - `summary` is implemented with `mcdm`. `:ram`, `:todim`, `:cradis`, `:codas`, `:moosra`, `:piv`, `:psi`, `:lmaw`, `:ocra`, `:aroman`, and `:fuca` are also available
 - Implement CCSD (Correlation Coefficient and Standard Deviation) method for determining weights
 - Implement Angular (Angle) method for determining weights

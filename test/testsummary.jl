@@ -69,7 +69,7 @@
         end
     end
 
-    @testset "Methods implemented in 0.8.9" begin
+    @testset "Methods implemented in 0.9.0" begin
         newmethods = [
             :todim => todim,
             :cradis => cradis,
