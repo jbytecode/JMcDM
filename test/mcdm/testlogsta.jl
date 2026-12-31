@@ -35,9 +35,23 @@
     @test all(isapprox.(logsta(decmat2, fill(maximum, 6)).w, [0.2241, 0.2401, 0.1586, 0.0507, 0.1705, 0.1560], atol = 2e-4))
     @test all(isapprox.(logsta(decmat2, fill(minimum, 6)).w, [0.2251, 0.2412, 0.1581, 0.0502, 0.1699, 0.1555], atol = 2e-4))
 
-    # The normalized values are not positive
+    # The values of a criterion can be on both sides of one, since Eqs. (3) and (4) have absolute values.
+    # The expected weights are calculated from the equations of the paper outside of the package.
+    around = [0.5 5 2; 4 2 7; 3 4 3; 8 9 5]
+    @test all(isapprox.(logsta(around, fill(maximum, 3)).w, [0.4772, 0.2635, 0.2593], atol = 1e-4))
+    @test all(isapprox.(logsta(around, [minimum, maximum, minimum]).w, [0.4214, 0.4307, 0.1479], atol = 1e-4))
+    @test all(isapprox.(logsta([0.5 2; 4 3], [maximum, maximum]).w, [0.9017, 0.0983], atol = 1e-4))
+    @test all(>(0), JMcDM.Normalizations.logarithmicnormalization(around, fill(maximum, 3)))
+
+    # The values are not positive
     @test_throws ArgumentError logsta([0.0 1; 2 3], [maximum, maximum])
-    @test_throws ArgumentError logsta([0.5 2; 4 3], [maximum, maximum])
+    # The normalized value of one is zero
+    @test_throws ArgumentError logsta([1.0 2; 4 3], [maximum, maximum])
+    # The product of the values is one
+    @test_throws ArgumentError logsta([0.5 2; 2 3], [maximum, maximum])
+    @test_throws ArgumentError logsta([0.1 2; 2 3; 5 4], [maximum, maximum])
+    # All of the normalized values are one
+    @test_throws ArgumentError logsta([0.5 2; 2 3; 2 4], [maximum, maximum])
 
     # Custom normalization
     custom = JMcDM.Normalizations.dividebycolumnsumnormalization

@@ -45,8 +45,9 @@ end
 """
     logarithmicnormalization(data::Matrix, fns)::Matrix
 
-The values are p = log(x) / sum(log.(x)) for the maximized and (1 - p) / (n - 1) for the minimized criteria, 
-where n is the number of alternatives. An `ArgumentError` is thrown if the matrix has values that are not positive.
+The values are |p| for the maximized and |(1 - p) / (n - 1)| for the minimized criteria, where p = log(x) / sum(log.(x)) 
+and n is the number of alternatives. An `ArgumentError` is thrown if the matrix has values that are not positive or the 
+product of the values of a criterion is one, since the sum of the logarithms is zero.
 
 Default normalization method for Logsta.
 """
@@ -55,10 +56,15 @@ function logarithmicnormalization(data::Matrix, fns)::Matrix
     A = log.(data)
     n = size(A, 1)
     for j = 1:size(A, 2)
-        A[:, j] = A[:, j] ./ sum(A[:, j])
+        total = sum(A[:, j])
+        # The sum can be slightly different from zero because of the rounding errors
+        abs(total) <= 1e-12 * sum(abs, A[:, j]) &&
+            throw(ArgumentError("the product of the values of the criterion $j must not be one"))
+        A[:, j] = A[:, j] ./ total
         if fns[j] == minimum
             A[:, j] = (1 .- A[:, j]) ./ (n - 1)
         end
+        A[:, j] = abs.(A[:, j])
     end
     return A
 end
