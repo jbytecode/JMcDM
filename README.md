@@ -136,6 +136,7 @@ The following methods use the judgments of the decision makers instead of a deci
 - COPRAS (COmplex PRoportional ASsessment)
 - DEA (Data Envelopment Analysis)
 - DEMATEL (The Decision Making Trial and Evaluation Laboratory)
+- EATWOS and EATWIOS (Efficiency Analysis Technique With Input and Output Satisficing)
 - EDAS (Evaluation based on Distance from Average Solution)
 - ELECTRE (Elimination and Choice Translating Reality)
 - GRA (Grey Relational Analysis)
@@ -149,6 +150,7 @@ The following methods use the judgments of the decision makers instead of a deci
 - MOOSRA (Multi-Objective Optimization on the basis of Simple Ratio Analysis) Method
 - Non-dominated Sorting
 - OCRA (Operational Competitiveness RAting) 
+- ORESTE (Organisation, Rangement Et Synthèse De Données Relationnelles)
 - PIV (Proximity Indexed Value) method
 - PROMETHEE (Preference Ranking Organization METHod for Enrichment of Evaluations)
 - PSI (Preference Selection Index) Method

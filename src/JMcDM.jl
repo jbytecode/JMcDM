@@ -95,6 +95,8 @@ include("utilities.jl")
 include("normalizations.jl")
 include("topsis.jl")
 include("fuca.jl")
+include("oreste.jl")
+include("eatwios.jl")
 include("ervd.jl")
 include("vikor.jl")
 include("electre.jl")
@@ -179,6 +181,8 @@ include("fuzzy/fuzzy.jl")
 # imports from modules
 import .Topsis: topsis, TopsisMethod, TopsisResult
 import .FUCA: fuca, FucaMethod, FUCAResult
+import .ORESTE: oreste, ORESTEMethod, ORESTEResult
+import .EATWIOS: eatwios, EATWIOSMethod, EATWIOSResult
 import .ERVD: ervd, ERVDMethod, ERVDResult
 import .SPOTIS: spotis, SpotisMethod, SPOTISResult
 import .WPM: wpm, WPMResult, WPMMethod
@@ -284,6 +288,8 @@ export PrometheeMethod
 export SawMethod
 export TopsisMethod
 export FucaMethod
+export ORESTEMethod
+export EATWIOSMethod
 export ERVDMethod
 export VikorMethod
 export WPMMethod
@@ -323,6 +329,8 @@ export MCDMSetting
 export MCDMResult
 export TopsisResult
 export FUCAResult
+export ORESTEResult
+export EATWIOSResult
 export ERVDResult
 export VikorResult
 export ElectreResult
@@ -420,6 +428,8 @@ export makegrey
 #  export MCDM tools
 export topsis
 export fuca
+export oreste
+export eatwios
 export ervd
 export vikor
 export electre
