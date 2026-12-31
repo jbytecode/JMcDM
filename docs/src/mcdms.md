@@ -1,420 +1,258 @@
-# Multiple Criteria Decision Making Tools
+# MCDM Methods
 
+The methods in this page rank the alternatives using a decision matrix, the weights of the criteria, and the directions of 
+optimization. The weights can be determined using one of the [Weighting Methods](@ref).
 
-## Copeland
-```@docs
-JMcDM.copeland
-```
+SECA and PSI determine the weights themselves. [AHP](@ref) can also rank the alternatives, but it is in the page of the 
+weighting methods.
 
-## Borda Count
-```@docs
-JMcDM.borda
-```
+## Ranking Methods
 
-
-## TOPSIS
-```@docs
-JMcDM.topsis
-```
-
-
-## ELECTRE
-```@docs
-JMcDM.electre
-```
-
-
-## DEMATEL
-```@docs
-JMcDM.dematel
-```
-
-
-## MOORA
-```@docs
-JMcDM.moora
-```
-
-
-## VIKOR
-```@docs
-JMcDM.vikor
-```
-
-
-## AHP
-```@docs
-JMcDM.ahp
-```
-
-
-## Grey Relational Analysis
-```@docs
-JMcDM.grey
-```
-
-## Non-dominated Sorting
-```@docs
-JMcDM.nds
-```
-
-## SAW
-```@docs
-JMcDM.saw
-```
-
-## ARAS
+### ARAS
 ```@docs
 JMcDM.aras
 ```
 
-## WPM
-```@docs
-JMcDM.wpm
-```
-
-## WASPAS
-```@docs
-JMcDM.waspas
-```
-
-
-## EDAS
-```@docs
-JMcDM.edas
-```
-
-## MARCOS
-```@docs
-JMcDM.marcos
-```
-
-## MABAC
-```@docs
-JMcDM.mabac
-```
-
-## MAIRCA
-```@docs
-JMcDM.mairca
-```
-
-
-## COPRAS
-```@docs
-JMcDM.copras
-```
-
-## PROMETHEE
-```@docs
-JMcDM.promethee
-```
-
-
-## CoCoSo
-```@docs
-JMcDM.cocoso
-```
-
-## Critic
-```@docs
-JMcDM.critic
-```
-
-## GMD-CRITIC
-```@docs
-JMcDM.gmdcritic
-```
-
-## CRITIC-M
-```@docs
-JMcDM.criticm
-```
-
-## ROCOSD
-```@docs
-JMcDM.rocosd
-```
-
-
-## CODAS
-```@docs
-JMcDM.codas
-```
-
-## MEREC
-```@docs
-JMcDM.merec
-```
-
-## PIV 
-```@docs
-JMcDM.piv
-```
-
-## PSI
-```@docs
-JMcDM.psi
-```
-
-## ROV
-```@docs
-JMcDM.rov
-```
-
-## MOOSRA
-```@docs
-JMcDM.moosra
-```
-
-## SD
-```@docs
-JMcDM.sd
-```
-
-## SECA
-```@docs
-JMcDM.seca
-```
-
-
-## LMAW
-```@docs
-JMcDM.lmaw
-```
-
-## MPSI
-```@docs
-JMcDM.mpsi
-```
-
-## MULTIMOORA
-```@docs
-JMcDM.multimoora
-```
-
-## LODECI
-```@docs
-JMcDM.lodeci
-```
-
-## CCSD
-```@docs
-JMcDM.ccsd
-```
-
-## D-CRITIC
-```@docs
-JMcDM.dcritic
-```
-
-## ITARA
-```@docs
-JMcDM.itara
-```
-
-## WENSLO
-```@docs
-JMcDM.wenslo
-```
-
-## SPC
-```@docs
-JMcDM.spc
-```
-
-## MAXC
-```@docs
-JMcDM.maxc
-```
-
-## LOGSTA
-```@docs
-JMcDM.logsta
-```
-
-## CRISUS
-```@docs
-JMcDM.crisus
-```
-
-## Centroidous
-```@docs
-JMcDM.centroidous
-```
-
-## SCIV-Weight
-```@docs
-JMcDM.sciv
-```
-
-## FUCOM
-```@docs
-JMcDM.fucom
-```
-
-## LBWA
-```@docs
-JMcDM.lbwa
-```
-
-## SWARA
-```@docs
-JMcDM.swara
-```
-
-## PIPRECIA-S
-```@docs
-JMcDM.piprecias
-```
-
-## SIWEC
-```@docs
-JMcDM.siwec
-```
-
-## RANCOM
-```@docs
-JMcDM.rancom
-```
-
-## LOPCOW
-```@docs
-JMcDM.lopcow
-```
-
-
-## OCRA
-```@docs
-JMcDM.ocra
-```
-
-## ORESTE
-```@docs
-JMcDM.oreste
-```
-
-## EATWOS and EATWIOS
-```@docs
-JMcDM.eatwios
-```
-
-## TODIM
-```@docs
-JMcDM.todim
-```
-
-## CILOS
-```@docs 
-JMcDM.cilos
-```
-
-## IDOCRIW
-```@docs 
-JMcDM.idocriw
-```
-
-## Best-Worst
-```@docs
-JMcDM.bestworst
-```
-
-## RAM 
-```@docs
-JMcDM.ram
-```
-
-## CRADIS
-```@docs
-JMcDM.cradis    
-```
-
-## SPOTIS
-```@docs
-JMcDM.spotis    
-```
-
-## WISP
-```@docs
-JMcDM.wisp
-```
-
-## RAPS
-```@docs
-JMcDM.raps
-```
-
-## MCRAT
-```@docs
-JMcDM.mcrat
-```
-
-## COBRA
-```@docs
-JMcDM.cobra
-```
-
-## RAWEC
-```@docs
-JMcDM.rawec
-```
-
-## RAMS
-```@docs
-JMcDM.rams
-```
-
-## RATMI
-```@docs
-JMcDM.ratmi
-```
-
-## SYAI
-```@docs
-JMcDM.syai
-```
-
-## PROBID
-```@docs
-JMcDM.probid
-```
-
-## sPROBID
-```@docs
-JMcDM.sprobid
-```
-
-## WEDBA
-```@docs
-JMcDM.wedba
-```
-
-## RIM
-```@docs
-JMcDM.rim    
-```
-
-## ERVD
-```@docs
-JMcDM.ervd    
-```
-
-## FUCA
-```@docs
-JMcDM.fuca
-```
-
-## AROMAN
+### AROMAN
 ```@docs
 JMcDM.aroman
 ```
 
-## Gini Coefficient
+### COBRA
 ```@docs
-JMcDM.gini
+JMcDM.cobra
 ```
 
-## Angular
+### CoCoSo
 ```@docs
-JMcDM.angular
+JMcDM.cocoso
+```
+
+### CODAS
+```@docs
+JMcDM.codas
+```
+
+### COPRAS
+```@docs
+JMcDM.copras
+```
+
+### CRADIS
+```@docs
+JMcDM.cradis
+```
+
+### EATWOS and EATWIOS
+```@docs
+JMcDM.eatwios
+```
+
+### EDAS
+```@docs
+JMcDM.edas
+```
+
+### ELECTRE
+```@docs
+JMcDM.electre
+```
+
+### ERVD
+```@docs
+JMcDM.ervd
+```
+
+### FUCA
+```@docs
+JMcDM.fuca
+```
+
+### Grey Relational Analysis
+```@docs
+JMcDM.grey
+```
+
+### LMAW
+```@docs
+JMcDM.lmaw
+```
+
+### MABAC
+```@docs
+JMcDM.mabac
+```
+
+### MAIRCA
+```@docs
+JMcDM.mairca
+```
+
+### MARCOS
+```@docs
+JMcDM.marcos
+```
+
+### MCRAT
+```@docs
+JMcDM.mcrat
+```
+
+### MOORA
+```@docs
+JMcDM.moora
+```
+
+### MOOSRA
+```@docs
+JMcDM.moosra
+```
+
+### MULTIMOORA
+```@docs
+JMcDM.multimoora
+```
+
+### Non-dominated Sorting
+```@docs
+JMcDM.nds
+```
+
+### OCRA
+```@docs
+JMcDM.ocra
+```
+
+### ORESTE
+```@docs
+JMcDM.oreste
+```
+
+### PIV
+```@docs
+JMcDM.piv
+```
+
+### PROBID
+```@docs
+JMcDM.probid
+```
+
+### PROMETHEE
+```@docs
+JMcDM.promethee
+```
+
+### PSI
+```@docs
+JMcDM.psi
+```
+
+### RAM
+```@docs
+JMcDM.ram
+```
+
+### RAMS
+```@docs
+JMcDM.rams
+```
+
+### RAPS
+```@docs
+JMcDM.raps
+```
+
+### RATMI
+```@docs
+JMcDM.ratmi
+```
+
+### RAWEC
+```@docs
+JMcDM.rawec
+```
+
+### RIM
+```@docs
+JMcDM.rim
+```
+
+### ROV
+```@docs
+JMcDM.rov
+```
+
+### SAW
+```@docs
+JMcDM.saw
+```
+
+### SECA
+```@docs
+JMcDM.seca
+```
+
+### SPOTIS
+```@docs
+JMcDM.spotis
+```
+
+### sPROBID
+```@docs
+JMcDM.sprobid
+```
+
+### SYAI
+```@docs
+JMcDM.syai
+```
+
+### TODIM
+```@docs
+JMcDM.todim
+```
+
+### TOPSIS
+```@docs
+JMcDM.topsis
+```
+
+### VIKOR
+```@docs
+JMcDM.vikor
+```
+
+### WASPAS
+```@docs
+JMcDM.waspas
+```
+
+### WEDBA
+```@docs
+JMcDM.wedba
+```
+
+### WISP
+```@docs
+JMcDM.wisp
+```
+
+### WPM
+```@docs
+JMcDM.wpm
+```
+
+## Combining Rankings
+
+These methods combine the results of other methods.
+
+### Borda Count
+```@docs
+JMcDM.borda
+```
+
+### Copeland
+```@docs
+JMcDM.copeland
 ```
