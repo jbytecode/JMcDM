@@ -176,6 +176,11 @@ JMcDM.fucom
 JMcDM.lbwa
 ```
 
+### OPA
+```@docs
+JMcDM.opa
+```
+
 ### PIPRECIA-S
 ```@docs
 JMcDM.piprecias
@@ -219,4 +224,9 @@ JMcDM.smartweights
 ### SWARA
 ```@docs
 JMcDM.swara
+```
+
+### WINGS
+```@docs
+JMcDM.wings
 ```

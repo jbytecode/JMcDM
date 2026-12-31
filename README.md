@@ -130,6 +130,7 @@ The following methods use the judgments of the decision makers instead of a deci
 
 - FUCOM (Full Consistency Method)
 - LBWA (Level Based Weight Assessment)
+- OPA (Ordinal Priority Approach), which also ranks the alternatives
 - PIPRECIA-S (Simplified PIvot Pairwise RElative Criteria Importance Assessment)
 - RANCOM (RANking COMparison)
 - ROC (Rank Order Centroid)
@@ -138,6 +139,7 @@ The following methods use the judgments of the decision makers instead of a deci
 - SBWM (Simplified Best-Worst Method)
 - SIWEC (SImple WEight Calculation)
 - SWARA (Step-wise Weight Assessment Ratio Analysis)
+- WINGS (Weighted Influence Non-linear Gauge System)
 
 ### Classical MCDM Tools
 

@@ -168,6 +168,8 @@ include("roc.jl")
 include("rrw.jl")
 include("rsw.jl")
 include("sbwm.jl")
+include("wings.jl")
+include("opa.jl")
 include("multimoora.jl")
 include("ocra.jl")
 include("lmaw.jl")
@@ -276,6 +278,8 @@ import .ROC: roc, ROCResult
 import .RRW: rrw, RRWResult
 import .RSW: rsw, RSWResult
 import .SBWM: sbwm, SBWMResult
+import .WINGS: wings, WINGSResult
+import .OPA: opa, OPAResult
 import .MULTIMOORA: multimoora, MULTIMOORAResult, MULTIMOORAMethod
 import .OCRA: ocra, OCRAResult, OCRAMethod
 import .LMAW: lmaw, LMAWResult, LMAWMethod
@@ -450,6 +454,8 @@ export ROCResult
 export RRWResult
 export RSWResult
 export SBWMResult
+export WINGSResult
+export OPAResult
 export RANCOMResult
 export MULTIMOORAResult
 export OCRAResult
@@ -566,6 +572,8 @@ export roc
 export rrw
 export rsw
 export sbwm
+export wings
+export opa
 export multimoora
 export ocra
 export lmaw
