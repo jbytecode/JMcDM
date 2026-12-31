@@ -17,6 +17,12 @@
 - Implement CRISUS (CRiterion Importance based on SUm of Squares) method for determining weights
 - Implement Centroidous method for determining weights
 - Implement SCIV-Weight (Spearman Correlation and Importance Vector-based Weighting) method for determining weights
+- Implement FUCOM (Full Consistency Method) method for determining subjective weights
+- Implement LBWA (Level Based Weight Assessment) method for determining subjective weights
+- Implement SWARA (Step-wise Weight Assessment Ratio Analysis) method for determining subjective weights
+- Implement PIPRECIA-S (Simplified PIvot Pairwise RElative Criteria Importance Assessment) method for determining subjective weights
+- Implement SIWEC (SImple WEight Calculation) method for determining subjective weights
+- Implement RANCOM (RANking COMparison) method for determining subjective weights
 - Add `Normalizations.complementvectornormnormalization` and `Normalizations.logarithmicnormalization`
 - Fix the NaN weights of `critic`, `sd`, and `lopcow` for the constant criteria. A constant criterion has no weight and does not affect the others. The weights are equal in these methods, `gini`, and `merec` if none of the criteria varies
 - Fix the NaN weights of `entropy` for the criteria with zero values, which also affected `idocriw`
