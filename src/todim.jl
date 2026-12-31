@@ -151,13 +151,13 @@ julia> A = AMatConstructor(mat, [maximum, minimum]);
 
 julia> using JMcDM.Normalizations
 
-julia> A = Normalizations.maxminrangenormalization(A, [maximum, minimum]);
+julia> A = Normalizations.maxminrangenormalization(A, [maximum, maximum]);
 
 julia> dominanceEvaluator(A, w2)
 3x3 Matrix{Float64}:
-  0.0       -0.714286  -0.142857
-  0.714286   0.0        0.571429
-  0.142857  -0.571429   0.0
+  0.0       0.885714   0.542857
+ -0.885714  0.0       -0.342857
+ -0.542857  0.342857   0.0
 ```
 """
 function dominanceEvaluator(AMatrix::Matrix, aᵣ::Vector)::Matrix
@@ -185,6 +185,8 @@ end
 function rankEvaluator(dominanceMatrix::Matrix)::Vector
     Ϛ          = sum(dominanceMatrix, dims=2) |> vec
     min_, max_ = extrema(Ϛ)
+    # None of the alternatives dominates the others
+    min_ == max_ && return zeros(length(Ϛ))
     return (Ϛ .- min_)/(max_-min_)
 end
 
@@ -202,7 +204,9 @@ in the columns and alternatives are in the rows.
 
 ## Keyword Arguments
 - `normalization{<:Function}`: Optional normalization function. Default is min-max 
-  normalization (available as `Normalizations.maxminrangenormalization`).
+  normalization (available as `Normalizations.maxminrangenormalization`). It is applied to 
+  the A matrix, in which higher values are better for all of the criteria, so it is called 
+  with `maximum` for each criterion.
 
 # Returns
 - `TODIMResult`: A TODIMResult object that holds multiple outputs including scores and best 
@@ -224,8 +228,20 @@ julia> fns = [maximum, minimum];
 
 julia> w = [2, 3];
 
-julia> result = todim(mat, w, fns)
-TODIMResult([1.0 0.9925; 0.8696 0.8271; … ; 0.6087 0.8346; 0.913 0.185], [2.0, 3.0], [1.0, 0.4285714285714285, 0.5952380952380951, 0.0, 0.5714285714285714, 0.30952380952380953, 0.3095238095238094], [1, 3, 5, 2, 6, 7, 4], 1)
+julia> result = todim(mat, w, fns);
+
+julia> result.scores
+7-element Vector{Float64}:
+ 0.19354838709677424
+ 0.5806451612903226
+ 0.22580645161290328
+ 0.38709677419354843
+ 0.0
+ 0.22580645161290328
+ 1.0
+
+julia> result.bestIndex
+7
 ```
 
 # References
@@ -241,7 +257,14 @@ function todim(
 ) where {F<:Function, G<:Function}
 
     AMatrix    = AMatConstructor(decisionMat, fns)
-    ANorm      = normalization(AMatrix, fns)
+    # The A matrix holds the directions of the criteria: higher values are always better
+    ANorm      = normalization(AMatrix, fill(maximum, length(fns)))
+    # A constant criterion does not make any difference between the alternatives
+    for j in axes(AMatrix, 2)
+        if all(==(AMatrix[1, j]), AMatrix[:, j])
+            ANorm[:, j] .= 0
+        end
+    end
     aᵣ         = criteriaWeights(weights)
     aDominance = dominanceEvaluator(ANorm, aᵣ)
     scores     = rankEvaluator(aDominance)

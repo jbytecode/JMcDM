@@ -1,3 +1,8 @@
+### 0.9.1 (Upcoming release)
+
+- Fix the direction of the minimized criteria in `todim`. They were reversed twice, so higher costs were better. The results change if at least one of the criteria is minimized
+- `todim` returns finite scores if a criterion is constant or all of the alternatives are the same. The scores were `NaN`
+
 ### 0.9.0
 
 #### Breaking changes
