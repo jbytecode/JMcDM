@@ -117,6 +117,15 @@ Please check out the reference manual [here](https://jbytecode.github.io/JMcDM/)
 - SPC (Symmetry Point of Criterion)
 - WENSLO (Weights by ENvelope and SLOpe)
 
+The following methods use the judgments of the decision makers instead of a decision matrix:
+
+- FUCOM (Full Consistency Method)
+- LBWA (Level Based Weight Assessment)
+- PIPRECIA-S (Simplified PIvot Pairwise RElative Criteria Importance Assessment)
+- RANCOM (RANking COMparison)
+- SIWEC (SImple WEight Calculation)
+- SWARA (Step-wise Weight Assessment Ratio Analysis)
+
 ### Classical MCDM Tools
 
 - AHP (Analytic Hierarchy Process)

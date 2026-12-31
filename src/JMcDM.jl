@@ -137,6 +137,12 @@ include("logsta.jl")
 include("crisus.jl")
 include("centroidous.jl")
 include("sciv.jl")
+include("fucom.jl")
+include("lbwa.jl")
+include("swara.jl")
+include("piprecias.jl")
+include("siwec.jl")
+include("rancom.jl")
 include("multimoora.jl")
 include("ocra.jl")
 include("lmaw.jl")
@@ -219,6 +225,12 @@ import .LOGSTA: logsta, LOGSTAResult
 import .CRISUS: crisus, CRISUSResult
 import .CENTROIDOUS: centroidous, CENTROIDOUSResult
 import .SCIV: sciv, SCIVResult
+import .FUCOM: fucom, FUCOMResult
+import .LBWA: lbwa, LBWAResult
+import .SWARA: swara, SWARAResult
+import .PIPRECIAS: piprecias, PIPRECIASResult
+import .SIWEC: siwec, SIWECResult
+import .RANCOM: rancom, RANCOMResult
 import .MULTIMOORA: multimoora, MULTIMOORAResult, MULTIMOORAMethod
 import .OCRA: ocra, OCRAResult, OCRAMethod
 import .LMAW: lmaw, LMAWResult, LMAWMethod
@@ -355,6 +367,12 @@ export LOGSTAResult
 export CRISUSResult
 export CENTROIDOUSResult
 export SCIVResult
+export FUCOMResult
+export LBWAResult
+export SWARAResult
+export PIPRECIASResult
+export SIWECResult
+export RANCOMResult
 export MULTIMOORAResult
 export OCRAResult
 export LMAWResult
@@ -446,6 +464,12 @@ export logsta
 export crisus
 export centroidous
 export sciv
+export fucom
+export lbwa
+export swara
+export piprecias
+export siwec
+export rancom
 export multimoora
 export ocra
 export lmaw

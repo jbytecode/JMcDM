@@ -233,6 +233,36 @@ JMcDM.centroidous
 JMcDM.sciv
 ```
 
+## FUCOM
+```@docs
+JMcDM.fucom
+```
+
+## LBWA
+```@docs
+JMcDM.lbwa
+```
+
+## SWARA
+```@docs
+JMcDM.swara
+```
+
+## PIPRECIA-S
+```@docs
+JMcDM.piprecias
+```
+
+## SIWEC
+```@docs
+JMcDM.siwec
+```
+
+## RANCOM
+```@docs
+JMcDM.rancom
+```
+
 ## LOPCOW
 ```@docs
 JMcDM.lopcow
