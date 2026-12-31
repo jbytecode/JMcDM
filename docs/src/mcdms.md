@@ -58,6 +58,21 @@ JMcDM.edas
 JMcDM.electre
 ```
 
+### ELECTRE I
+```@docs
+JMcDM.electre1
+```
+
+### ELECTRE II
+```@docs
+JMcDM.electre2
+```
+
+### ELECTRE III
+```@docs
+JMcDM.electre3
+```
+
 ### ERVD
 ```@docs
 JMcDM.ervd

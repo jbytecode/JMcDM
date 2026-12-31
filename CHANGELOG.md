@@ -13,6 +13,7 @@
 - Implement SBWM (Simplified Best-Worst Method) for determining subjective weights. JuMP and Ipopt are not required
 - Implement MAUT (Multi-Attribute Utility Theory) method with linear, exponential, logarithmic, quadratic, step, and user defined utility functions
 - Implement SMART (Simple Multi-Attribute Rating Technique) method with the geometric scale of Lootsma, and `smartweights` for determining the weights from the grades of the criteria
+- Implement ELECTRE I (`electre1`) with concordance and discordance thresholds and the kernel of the outranking graph, ELECTRE II (`electre2`) with strong and weak outranking relations, and ELECTRE III (`electre3`) with indifference, preference, and veto thresholds. `electre` is not changed
 
 ### 0.9.0
 

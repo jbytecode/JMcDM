@@ -7,6 +7,8 @@ arguments, e.g. `PrometheeMethod`, are not included.
 summarymethods()::Dict{Symbol,MCDMMethod} = Dict{Symbol,MCDMMethod}(
     :topsis => TopsisMethod(),
     :electre => ElectreMethod(),
+    :electre1 => Electre1Method(),
+    :electre2 => Electre2Method(),
     :cocoso => CocosoMethod(),
     :copras => CoprasMethod(),
     :moora => MooraMethod(),
@@ -54,7 +56,7 @@ summarymethods()::Dict{Symbol,MCDMMethod} = Dict{Symbol,MCDMMethod}(
 )
 
 
-# The best index of ELECTRE is a tuple, since it can select more than one alternative
+# The best index of ELECTRE and ELECTRE I is a tuple, since they can select more than one alternative
 bestalternatives(method::MCDMMethod, result::MCDMResult) =
     hasproperty(result, :bestIndex) ? result.bestIndex :
     findall(==(1), alternativeranks(method, result))
@@ -69,7 +71,7 @@ Apply more methods for a given decision problem. The methods accept standard num
  - `decisionMat::Matrix`: n × m matrix of objective values for n candidate (or strategy) and m criteria 
  - `weights::Array{Float64, 1}`: m-vector of weights that sum up to 1.0. If the sum of weights is not 1.0, it is automatically normalized.
  - `fns::Array{<:Function, 1}`: m-vector of function that are either minimize or maximize.
- - `methods::Array{Symbol, 1}`: Array of symbols. The elements can be :topsis, :electre, :cocoso, :copras, :moora, :vikor, :grey, :aras, :saw, :wpm, :waspas, :edas, :marcos, :mabac, :mairca, :rov, :wisp, :raps, :mcrat, :cobra, :rawec, :rams, :ratmi, :syai, :probid, :sprobid, :wedba, :multimoora, :ram, :todim, :cradis, :codas, :moosra, :piv, :psi, :lmaw, :ocra, :aroman, :fuca, :oreste, :eatwios, :mara, :rafsi, :regime, :macbeth, :maut
+ - `methods::Array{Symbol, 1}`: Array of symbols. The elements can be :topsis, :electre, :cocoso, :copras, :moora, :vikor, :grey, :aras, :saw, :wpm, :waspas, :edas, :marcos, :mabac, :mairca, :rov, :wisp, :raps, :mcrat, :cobra, :rawec, :rams, :ratmi, :syai, :probid, :sprobid, :wedba, :multimoora, :ram, :todim, :cradis, :codas, :moosra, :piv, :psi, :lmaw, :ocra, :aroman, :fuca, :oreste, :eatwios, :mara, :rafsi, :regime, :macbeth, :maut, :electre1, :electre2
 
 # Description 
     This method outputs a summarized output using more than MCDM methods in a comparable way. 
@@ -141,7 +143,7 @@ Apply more methods for a given decision problem. The methods accept standard num
 
 # Arguments:
  - `setting::MCDMSetting`: MCDMSetting object. 
- - `methods::Array{Symbol, 1}`: Array of symbols. The elements can be :topsis, :electre, :cocoso, :copras, :moora, :vikor, :grey, :aras, :saw, :wpm, :waspas, :edas, :marcos, :mabac, :mairca, :rov, :wisp, :raps, :mcrat, :cobra, :rawec, :rams, :ratmi, :syai, :probid, :sprobid, :wedba, :multimoora, :ram, :todim, :cradis, :codas, :moosra, :piv, :psi, :lmaw, :ocra, :aroman, :fuca, :oreste, :eatwios, :mara, :rafsi, :regime, :macbeth, :maut
+ - `methods::Array{Symbol, 1}`: Array of symbols. The elements can be :topsis, :electre, :cocoso, :copras, :moora, :vikor, :grey, :aras, :saw, :wpm, :waspas, :edas, :marcos, :mabac, :mairca, :rov, :wisp, :raps, :mcrat, :cobra, :rawec, :rams, :ratmi, :syai, :probid, :sprobid, :wedba, :multimoora, :ram, :todim, :cradis, :codas, :moosra, :piv, :psi, :lmaw, :ocra, :aroman, :fuca, :oreste, :eatwios, :mara, :rafsi, :regime, :macbeth, :maut, :electre1, :electre2
 
 # Description 
     This method outputs a summarized output using more than MCDM methods in a comparable way. 
