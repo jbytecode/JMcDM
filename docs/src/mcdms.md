@@ -121,6 +121,11 @@ JMcDM.cocoso
 JMcDM.critic
 ```
 
+## GMD-CRITIC
+```@docs
+JMcDM.gmdcritic
+```
+
 ## CRITIC-M
 ```@docs
 JMcDM.criticm
