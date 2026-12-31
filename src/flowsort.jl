@@ -96,15 +96,9 @@ function flowsort(
     n, m = size(decisionMatrix)
     k = size(profiles, 1)
 
-    size(profiles, 2) == m || throw(ArgumentError("The profiles must have a value for each criterion"))
     k > 1 || throw(ArgumentError("At least two profiles are required"))
 
-    directions = [f([-1, 1]) for f in fns]
-    for h = 1:k-1
-        differences = directions .* (profiles[h, :] .- profiles[h+1, :])
-        all(>=(0), differences) && any(>(0), differences) ||
-            throw(ArgumentError("The profiles must be ordered from the best to the worst in all of the criteria"))
-    end
+    Utilities.checkprofiles(profiles, fns, m)
 
     w = Utilities.unitize(weights)
 

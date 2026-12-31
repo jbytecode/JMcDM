@@ -88,4 +88,26 @@ function intersection(ranks1::Vector{Int}, ranks2::Vector{Int})::Matrix{Symbol}
     end
 end
 
+# A threshold is either a constant or a function of the performance
+threshold(t::Real, performance) = t
+threshold(t::Function, performance) = t(performance)
+
+# The concordance and the credibility of "a is at least as good as b" for pseudo-criteria. Higher values of a and b are better
+function pairindices(a::Vector, b::Vector, w::Vector, qs::Vector, ps::Vector, vs::Vector)
+    partial = zeros(length(w))
+    discordance = zeros(length(w))
+    for j in eachindex(w)
+        q, p, v = qs[j], ps[j], vs[j]
+        0 <= q <= p <= v || throw(ArgumentError("The thresholds must satisfy 0 <= q <= p <= v"))
+
+        advantage = b[j] - a[j]
+        partial[j] = advantage <= q ? 1 : advantage >= p ? 0 : (p - advantage) / (p - q)
+        discordance[j] = advantage <= p ? 0 : advantage >= v ? 1 : isinf(v) ? 0 : (advantage - p) / (v - p)
+    end
+    # The sum of the weights can be slightly different from 1
+    concordance = min(sum(w .* partial), 1.0)
+    credibility = concordance * prod((1 - d) / (1 - concordance) for d in discordance if d > concordance; init = 1.0)
+    return concordance, credibility
+end
+
 end # end of module Outranking

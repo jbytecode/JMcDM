@@ -33,35 +33,20 @@ struct Electre3Result <: MCDMResult
 end
 
 
-# A threshold is either a constant or a function of the performance
-threshold(t::Real, performance) = t
-threshold(t::Function, performance) = t(performance)
-
 function indices(decisionMat::Matrix, w::Vector, fns, qs, ps, vs)
     n, m = size(decisionMat)
     benefits = Outranking.benefitmatrix(decisionMat, fns)
 
     concordance = ones(n, n)
     credibility = ones(n, n)
-    for a = 1:n, b = 1:n
-        a == b && continue
-        partial = zeros(m)
-        discordance = zeros(m)
-        for j = 1:m
-            q = threshold(qs[j], decisionMat[a, j])
-            p = threshold(ps[j], decisionMat[a, j])
-            v = isnothing(vs) ? Inf : threshold(vs[j], decisionMat[a, j])
-            0 <= q <= p <= v || throw(ArgumentError("The thresholds must satisfy 0 <= q <= p <= v"))
-
-            # Advantage of b over a
-            advantage = benefits[b, j] - benefits[a, j]
-            partial[j] = advantage <= q ? 1 : advantage >= p ? 0 : (p - advantage) / (p - q)
-            discordance[j] = advantage <= p ? 0 : advantage >= v ? 1 : isinf(v) ? 0 : (advantage - p) / (v - p)
+    for a = 1:n
+        q = [Outranking.threshold(qs[j], decisionMat[a, j]) for j = 1:m]
+        p = [Outranking.threshold(ps[j], decisionMat[a, j]) for j = 1:m]
+        v = [isnothing(vs) ? Inf : Outranking.threshold(vs[j], decisionMat[a, j]) for j = 1:m]
+        for b = 1:n
+            a == b && continue
+            concordance[a, b], credibility[a, b] = Outranking.pairindices(benefits[a, :], benefits[b, :], w, q, p, v)
         end
-        # The sum of the weights can be slightly different from 1
-        total = min(sum(w .* partial), 1.0)
-        concordance[a, b] = total
-        credibility[a, b] = total * prod((1 - x) / (1 - total) for x in discordance if x > total; init = 1.0)
     end
     return concordance, credibility
 end
