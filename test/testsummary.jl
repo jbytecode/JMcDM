@@ -98,7 +98,7 @@
         # These are the weighting methods and the methods with required arguments
         excluded = [
             CriticMethod, MERECMethod, LOPCOWMethod, MPSIMethod, LODECIMethod,
-            ERVDMethod, PrometheeMethod, RimMethod, SpotisMethod,
+            ERVDMethod, PrometheeMethod, RimMethod, SpotisMethod, SMARTMethod,
         ]
         # SECA is available only if JuMP and Ipopt are loaded. It finds the weights and the scores together.
         methodnames = filter(n -> endswith(string(n), "Method") && n != :SECAMethod, names(JMcDM))

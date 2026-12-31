@@ -162,6 +162,7 @@ include("rancom.jl")
 include("roc.jl")
 include("rrw.jl")
 include("rsw.jl")
+include("sbwm.jl")
 include("multimoora.jl")
 include("ocra.jl")
 include("lmaw.jl")
@@ -192,6 +193,8 @@ include("mara.jl")
 include("rafsi.jl")
 include("regime.jl")
 include("macbeth.jl")
+include("maut.jl")
+include("smart.jl")
 
 include("copeland.jl")
 include("borda.jl")
@@ -263,6 +266,7 @@ import .RANCOM: rancom, RANCOMResult
 import .ROC: roc, ROCResult
 import .RRW: rrw, RRWResult
 import .RSW: rsw, RSWResult
+import .SBWM: sbwm, SBWMResult
 import .MULTIMOORA: multimoora, MULTIMOORAResult, MULTIMOORAMethod
 import .OCRA: ocra, OCRAResult, OCRAMethod
 import .LMAW: lmaw, LMAWResult, LMAWMethod
@@ -286,6 +290,9 @@ import .MARA: mara, MARAResult, MARAMethod
 import .RAFSI: rafsi, RAFSIResult, RAFSIMethod
 import .REGIME: regime, REGIMEResult, REGIMEMethod
 import .MACBETH: macbeth, MACBETHResult, MACBETHMethod
+import .MAUT: maut, MAUTResult, MAUTMethod
+import .MAUT: mautLinear, mautExp, mautLog, mautLn, mautQuadratic, mautStep
+import .SMART: smart, smartweights, SMARTResult, SMARTMethod
 import .CRADIS: cradis, CradisMethod, CRADISResult
 import .Borda: borda
 
@@ -358,6 +365,8 @@ export MARAMethod
 export RAFSIMethod
 export REGIMEMethod
 export MACBETHMethod
+export MAUTMethod
+export SMARTMethod
 
 export MCDMSetting
 
@@ -423,6 +432,7 @@ export SIWECResult
 export ROCResult
 export RRWResult
 export RSWResult
+export SBWMResult
 export RANCOMResult
 export MULTIMOORAResult
 export OCRAResult
@@ -449,6 +459,8 @@ export MARAResult
 export RAFSIResult
 export REGIMEResult
 export MACBETHResult
+export MAUTResult
+export SMARTResult
 
 #  export SCDM types
 export SCDMResult
@@ -534,6 +546,7 @@ export rancom
 export roc
 export rrw
 export rsw
+export sbwm
 export multimoora
 export ocra
 export lmaw
@@ -560,6 +573,8 @@ export mara
 export rafsi
 export regime
 export macbeth
+export maut, mautLinear, mautExp, mautLog, mautLn, mautQuadratic, mautStep
+export smart, smartweights
 
 #  export SCDM tools
 export laplace

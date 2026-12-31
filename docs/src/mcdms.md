@@ -103,6 +103,17 @@ JMcDM.mara
 JMcDM.marcos
 ```
 
+### MAUT
+```@docs
+JMcDM.maut
+JMcDM.mautLinear
+JMcDM.mautExp
+JMcDM.mautLog
+JMcDM.mautLn
+JMcDM.mautQuadratic
+JMcDM.mautStep
+```
+
 ### MCRAT
 ```@docs
 JMcDM.mcrat
@@ -211,6 +222,11 @@ JMcDM.saw
 ### SECA
 ```@docs
 JMcDM.seca
+```
+
+### SMART
+```@docs
+JMcDM.smart
 ```
 
 ### SPOTIS

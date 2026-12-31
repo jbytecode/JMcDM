@@ -135,6 +135,7 @@ The following methods use the judgments of the decision makers instead of a deci
 - ROC (Rank Order Centroid)
 - RRW (Rank Reciprocal Weighting)
 - RSW (Rank Sum Weighting)
+- SBWM (Simplified Best-Worst Method)
 - SIWEC (SImple WEight Calculation)
 - SWARA (Step-wise Weight Assessment Ratio Analysis)
 
@@ -197,6 +198,8 @@ The following methods use the judgments of the decision makers instead of a deci
 - RAFSI (Ranking of Alternatives through Functional mapping of criterion sub-intervals into a Single Interval)
 - REGIME
 - MACBETH (Measuring Attractiveness by a Categorical Based Evaluation TecHnique) with quantitative data
+- MAUT (Multi-Attribute Utility Theory)
+- SMART (Simple Multi-Attribute Rating Technique)
 
 ### Sorting Tools
 

@@ -10,6 +10,9 @@
 - `promethee` also returns the positive and negative flows, and the partial ranking of PROMETHEE I in `relations`
 - `promethee` normalizes the weights as documented. The scores change if the sum of the weights is not 1, the ranking does not
 - Implement FlowSort method, which assigns the alternatives to ordered categories using limiting or central profiles
+- Implement SBWM (Simplified Best-Worst Method) for determining subjective weights. JuMP and Ipopt are not required
+- Implement MAUT (Multi-Attribute Utility Theory) method with linear, exponential, logarithmic, quadratic, step, and user defined utility functions
+- Implement SMART (Simple Multi-Attribute Rating Technique) method with the geometric scale of Lootsma, and `smartweights` for determining the weights from the grades of the criteria
 
 ### 0.9.0
 

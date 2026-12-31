@@ -189,13 +189,42 @@
         end
     end
 
+    @testset "SBWM" begin
+        # Examples 1 and 2 of Amiri et al. (2021), https://doi.org/10.3390/su13084487
+        result = sbwm([1, 4, 5, 9], [9, 3, 2, 1])
+        @test result isa SBWMResult
+        @test all(isapprox.(result.weightsToBest, [0.641, 0.160, 0.128, 0.071], atol = 1e-3))
+        @test all(isapprox.(result.weightsToWorst, [0.600, 0.200, 0.133, 0.0667], atol = 1e-3))
+        @test all(isapprox.(result.w, [0.620, 0.180, 0.131, 0.068], atol = 1e-3))
+        @test isapprox(result.consistency, 0.090, atol = 1e-3)
+        @test sum(result.w) ≈ 1
+
+        result = sbwm([3, 8, 4, 1, 5], [3, 1, 2, 8, 2])
+        @test all(isapprox.(result.w, [0.181, 0.064, 0.128, 0.512, 0.115], atol = 1e-3))
+        @test isapprox(result.consistency, 0.066, atol = 2e-3)
+
+        # Fully consistent judgments
+        result = sbwm([1, 2, 4, 8], [8, 4, 2, 1])
+        @test isapprox(result.consistency, 0, atol = 1e-12)
+        @test result.w ≈ [8, 4, 2, 1] ./ 15
+
+        @test sbwm([1, 4, 5, 9], [9, 3, 2, 1], alpha = 1).w ≈ [1, 1 / 4, 1 / 5, 1 / 9] ./ (1 + 1 / 4 + 1 / 5 + 1 / 9)
+        @test sbwm([1, 4, 5, 9], [9, 3, 2, 1], alpha = 0).w ≈ [9, 3, 2, 1] ./ 15
+
+        @test_throws ArgumentError sbwm([1, 2], [2, 1, 3])
+        @test_throws ArgumentError sbwm([2, 3], [3, 1])
+        @test_throws ArgumentError sbwm([1, 3], [3, 2])
+        @test_throws ArgumentError sbwm([1, 3], [3, 1], alpha = 1.5)
+        @test_throws ArgumentError sbwm(Int[], Int[])
+    end
+
     @testset "Weights in a ranking method" begin
         df = [21.0 5 3; 14 9 8; 17 2 5]
         fns = [maximum, minimum, maximum]
         for result in [
             fucom([1, 2, 3]), lbwa([1, 1, 2], [0, 1, 1]), swara([0, 0.2, 0.3]),
             piprecias([1, 0.9, 1.2]), siwec([5 7 9; 4 8 8]), rancom([2, 1, 3]),
-            roc([2, 1, 3]), rrw([2, 1, 3]), rsw([2, 1, 3]),
+            roc([2, 1, 3]), rrw([2, 1, 3]), rsw([2, 1, 3]), sbwm([2, 1, 4], [2, 4, 1]),
         ]
             @test topsis(df, result.w, fns).bestIndex in 1:3
         end
