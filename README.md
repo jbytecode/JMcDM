@@ -164,7 +164,7 @@ The following methods use the judgments of the decision makers instead of a deci
 - OCRA (Operational Competitiveness RAting) 
 - ORESTE (Organisation, Rangement Et Synthèse De Données Relationnelles)
 - PIV (Proximity Indexed Value) method
-- PROMETHEE (Preference Ranking Organization METHod for Enrichment of Evaluations)
+- PROMETHEE I and II (Preference Ranking Organization METHod for Enrichment of Evaluations)
 - PSI (Preference Selection Index) Method
 - ROV (Range of Value) Method
 - SAW (Simple Additive Weighting) (aka WSM)
@@ -197,6 +197,12 @@ The following methods use the judgments of the decision makers instead of a deci
 - RAFSI (Ranking of Alternatives through Functional mapping of criterion sub-intervals into a Single Interval)
 - REGIME
 - MACBETH (Measuring Attractiveness by a Categorical Based Evaluation TecHnique) with quantitative data
+
+### Sorting Tools
+
+The following methods assign the alternatives to ordered categories.
+
+- FlowSort with limiting or central profiles
 
 ### Fuzzy MCDM Tools
 

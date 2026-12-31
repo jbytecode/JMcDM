@@ -127,6 +127,7 @@ include("mabac.jl")
 include("mairca.jl")
 include("copras.jl")
 include("promethee.jl")
+include("flowsort.jl")
 include("cocoso.jl")
 include("critic.jl")
 include("criticm.jl")
@@ -214,6 +215,7 @@ import .ROV: rov, ROVMethod, ROVResult
 import .PSI: psi, PSIMethod, PSIResult
 import .PROMETHEE: promethee, PrometheeMethod, PrometheeResult
 import .PROMETHEE: prometLinear, prometVShape, prometUShape, prometQuasi, prometLevel
+import .FLOWSORT: flowsort, FlowSortResult
 import .NDS: nds, NDSResult
 import .MOOSRA: moosra, MoosraResult, MoosraMethod
 import .MOORA: moora, MooraMethod, MooraResult
@@ -384,6 +386,7 @@ export MABACResult
 export MAIRCAResult
 export COPRASResult
 export PrometheeResult
+export FlowSortResult
 export CoCoSoResult
 export CRITICResult
 export CRITICMResult
@@ -492,6 +495,7 @@ export marcos
 export mabac
 export mairca
 export copras
+export flowsort
 export promethee, prometLinear, prometVShape, prometUShape, prometQuasi, prometLevel
 export cocoso
 export critic

@@ -263,6 +263,15 @@ JMcDM.wisp
 JMcDM.wpm
 ```
 
+## Sorting Methods
+
+These methods assign the alternatives to ordered categories.
+
+### FlowSort
+```@docs
+JMcDM.flowsort
+```
+
 ## Combining Rankings
 
 These methods combine the results of other methods.
