@@ -201,9 +201,19 @@ JMcDM.rrw
 JMcDM.rsw
 ```
 
+### SBWM
+```@docs
+JMcDM.sbwm
+```
+
 ### SIWEC
 ```@docs
 JMcDM.siwec
+```
+
+### SMART Weights
+```@docs
+JMcDM.smartweights
 ```
 
 ### SWARA
