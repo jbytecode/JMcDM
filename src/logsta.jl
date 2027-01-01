@@ -28,9 +28,10 @@ Apply LOGSTA (LOGarithmic normalization and STAndard deviation) method for a giv
 logsta() applies the LOGSTA method to calculate objective weights using a decision matrix with  
 n alternatives subject to m criteria which are supposed to be either maximized or minimized.
 The weight of a criterion is proportional to the ratio of the standard deviation of its normalized values to the 
-absolute sum of their logarithms. The normalized values must be positive, so the values of a maximized criterion must 
-be either all greater than one or all between zero and one for the default normalization. Otherwise, an `ArgumentError` 
-is thrown. A constant criterion has no weight. The weights are equal if none of the criteria varies.
+absolute sum of their logarithms. The normalized values must be positive, so a maximized criterion must not have a value 
+that is equal to one for the default normalization. An `ArgumentError` is thrown if the logarithms of the normalized values 
+are not defined or their sum is zero. A constant criterion has no weight. The weights are equal if none of the criteria 
+varies.
 
 # Output 
 - `::LOGSTAResult`: LOGSTAResult object that holds multiple outputs including weights.
@@ -78,7 +79,11 @@ function logsta(
     deviations = Utilities.zeroconstantcolumns(normalizedMat)
 
     scores = map(1:size(normalizedMat, 2)) do j
-        Utilities.std(deviations[:, j]) / abs(sum(log.(normalizedMat[:, j])))
+        logs = log.(normalizedMat[:, j])
+        total = abs(sum(logs))
+        total <= 1e-12 * max(1, sum(abs, logs)) &&
+            throw(ArgumentError("the sum of the logarithms of the normalized values of the criterion $j must not be zero"))
+        Utilities.std(deviations[:, j]) / total
     end
 
     w = Utilities.scorestoweights(scores)

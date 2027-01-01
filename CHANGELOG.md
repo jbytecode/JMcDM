@@ -1,3 +1,7 @@
+### 0.9.2 (Upcoming release)
+
+- Use the absolute values in the normalization of `logsta`, as in the original paper. The values of a criterion can be on both sides of one, which caused an `ArgumentError`. The other results do not change
+
 ### 0.9.1
 
 - Fix the direction of the minimized criteria in `todim`. They were reversed twice, so higher costs were better. The results change if at least one of the criteria is minimized
