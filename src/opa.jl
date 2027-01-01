@@ -142,7 +142,8 @@ Apply OPA (Ordinal Priority Approach) for a single expert.
 # Output 
 - `::OPAResult`: OPAResult object that holds multiple outputs including the weights of the criteria and the alternatives.
 """
+# permutedims() does not return a Matrix for a vector with missing values before Julia 1.12
 opa(criteriaRanks::Vector, alternativeRanks::Matrix)::OPAResult =
-    opa([1], permutedims(criteriaRanks), [alternativeRanks])
+    opa([1], Matrix(permutedims(criteriaRanks)), [alternativeRanks])
 
 end # end of module OPA
