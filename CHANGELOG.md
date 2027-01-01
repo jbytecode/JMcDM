@@ -1,6 +1,7 @@
-### 0.9.2 (Upcoming release)
+### 0.9.2
 
 - Use the absolute values in the normalization of `logsta`, as in the original paper. The values of a criterion can be on both sides of one, which caused an `ArgumentError`. The other results do not change
+- Fix the `MethodError` in `opa` for a single expert if the ranks of the criteria have `missing` values. Julia versions before 1.12 were affected
 
 ### 0.9.1
 
